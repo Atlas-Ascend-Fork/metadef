@@ -151,6 +151,144 @@ TEST_F(OpDefParamUT, DependParamTest) {
   EXPECT_EQ(desc.Input("x1").IsScalarList(), false);
   EXPECT_EQ(desc.Output("y").IsOutputShapeDependOnCompute(), true);
 }
+
+TEST_F(OpDefParamUT, NonContiguousBehaviorParamTest) {
+  OpParamTrunk desc;
+  desc.Input("x")
+      .ParamType(Option::OPTIONAL)
+      .DataType({ge::DT_FLOAT16})
+      .Format({ge::FORMAT_ND})
+      .IgnoreContiguous()
+      .AutoContiguous()
+      .NonContiguousBehavior(NonContiguousBehaviorType::REJECT);
+  desc.Input("y")
+      .ParamType(Option::OPTIONAL)
+      .DataType({ge::DT_FLOAT16})
+      .Format({ge::FORMAT_ND})
+      .NonContiguousBehavior(NonContiguousBehaviorType::AUTO_CONTIGUOUS)
+      .NonContiguousBehavior(NonContiguousBehaviorType::PASSTHROUGH);
+  desc.Output("z")
+      .ParamType(Option::OPTIONAL)
+      .DataType({ge::DT_FLOAT16})
+      .Format({ge::FORMAT_ND});
+
+  EXPECT_EQ(desc.Input("x").GetNonContiguousBehavior(), NonContiguousBehaviorType::REJECT);
+  EXPECT_TRUE(desc.Input("x").IsNonContiguousBehaviorSet());
+  EXPECT_EQ(desc.Input("x").GetIgnoreContiguous(), true);
+  EXPECT_EQ(desc.Input("x").GetAutoContiguous(), true);
+  EXPECT_EQ(desc.Input("y").GetNonContiguousBehavior(), NonContiguousBehaviorType::PASSTHROUGH);
+  EXPECT_TRUE(desc.Input("y").IsNonContiguousBehaviorSet());
+  EXPECT_EQ(desc.Input("y").GetIgnoreContiguous(), false);
+  EXPECT_EQ(desc.Input("y").GetAutoContiguous(), false);
+  EXPECT_EQ(desc.Output("z").GetNonContiguousBehavior(), NonContiguousBehaviorType::REJECT);
+  EXPECT_FALSE(desc.Output("z").IsNonContiguousBehaviorSet());
+
+  OpParamDef copied(desc.Input("y"));
+  EXPECT_EQ(copied.GetNonContiguousBehavior(), NonContiguousBehaviorType::PASSTHROUGH);
+  EXPECT_TRUE(copied.IsNonContiguousBehaviorSet());
+
+  OpParamDef assigned("assigned");
+  assigned = desc.Input("x");
+  EXPECT_EQ(assigned.GetNonContiguousBehavior(), NonContiguousBehaviorType::REJECT);
+  EXPECT_TRUE(assigned.IsNonContiguousBehaviorSet());
+
+  OpParamDef overwritten("overwritten");
+  overwritten.NonContiguousBehavior(NonContiguousBehaviorType::REJECT)
+      .NonContiguousBehavior(NonContiguousBehaviorType::AUTO_CONTIGUOUS);
+  EXPECT_EQ(overwritten.GetNonContiguousBehavior(), NonContiguousBehaviorType::AUTO_CONTIGUOUS);
+  EXPECT_TRUE(overwritten.IsNonContiguousBehaviorSet());
+  EXPECT_EQ(overwritten.GetIgnoreContiguous(), false);
+  EXPECT_EQ(overwritten.GetAutoContiguous(), false);
+}
+
+TEST_F(OpDefParamUT, NonContiguousBehaviorMergeTest) {
+  OpDef opDef("NonContiguousBehaviorMergeTest");
+  opDef.Input("x")
+      .ParamType(Option::REQUIRED)
+      .DataType({ge::DT_FLOAT16})
+      .Format({ge::FORMAT_ND})
+      .NonContiguousBehavior(NonContiguousBehaviorType::REJECT);
+
+  OpAICoreConfig inheritConfig;
+  inheritConfig.Input("x").ParamType(Option::OPTIONAL).DataType({ge::DT_FLOAT}).Format({ge::FORMAT_ND});
+  std::vector<OpParamDef> inputs = opDef.GetMergeInputs(inheritConfig);
+  ASSERT_EQ(inputs.size(), 1U);
+  EXPECT_EQ(inputs[0].GetNonContiguousBehavior(), NonContiguousBehaviorType::REJECT);
+  EXPECT_TRUE(inputs[0].IsNonContiguousBehaviorSet());
+
+  OpAICoreConfig overrideConfig;
+  overrideConfig.Input("x")
+      .ParamType(Option::OPTIONAL)
+      .DataType({ge::DT_FLOAT})
+      .Format({ge::FORMAT_ND})
+      .IgnoreContiguous()
+      .AutoContiguous()
+      .NonContiguousBehavior(NonContiguousBehaviorType::PASSTHROUGH);
+  inputs = opDef.GetMergeInputs(overrideConfig);
+  ASSERT_EQ(inputs.size(), 1U);
+  EXPECT_EQ(inputs[0].GetNonContiguousBehavior(), NonContiguousBehaviorType::PASSTHROUGH);
+  EXPECT_TRUE(inputs[0].IsNonContiguousBehaviorSet());
+  EXPECT_EQ(inputs[0].GetIgnoreContiguous(), true);
+  EXPECT_EQ(inputs[0].GetAutoContiguous(), true);
+
+  OpAICoreConfig emptyConfig;
+  emptyConfig.Input("x").ParamType(Option::OPTIONAL).DataType({ge::DT_FLOAT}).Format({ge::FORMAT_ND});
+  inputs = opDef.GetMergeInputs(emptyConfig);
+  ASSERT_EQ(inputs.size(), 1U);
+  EXPECT_EQ(inputs[0].GetNonContiguousBehavior(), NonContiguousBehaviorType::REJECT);
+  EXPECT_TRUE(inputs[0].IsNonContiguousBehaviorSet());
+}
+
+TEST_F(OpDefParamUT, NonContiguousBehaviorUnsetMergeTest) {
+  OpDef opDef("NonContiguousBehaviorUnsetMergeTest");
+  opDef.Input("x")
+      .ParamType(Option::REQUIRED)
+      .DataType({ge::DT_FLOAT16})
+      .Format({ge::FORMAT_ND});
+
+  OpAICoreConfig unsetConfig;
+  unsetConfig.Input("x").ParamType(Option::OPTIONAL).DataType({ge::DT_FLOAT}).Format({ge::FORMAT_ND});
+  std::vector<OpParamDef> inputs = opDef.GetMergeInputs(unsetConfig);
+  ASSERT_EQ(inputs.size(), 1U);
+  EXPECT_EQ(inputs[0].GetNonContiguousBehavior(), NonContiguousBehaviorType::REJECT);
+  EXPECT_FALSE(inputs[0].IsNonContiguousBehaviorSet());
+
+  OpAICoreConfig setConfig;
+  setConfig.Input("x")
+      .ParamType(Option::OPTIONAL)
+      .DataType({ge::DT_FLOAT})
+      .Format({ge::FORMAT_ND})
+      .NonContiguousBehavior(NonContiguousBehaviorType::PASSTHROUGH);
+  inputs = opDef.GetMergeInputs(setConfig);
+  ASSERT_EQ(inputs.size(), 1U);
+  EXPECT_EQ(inputs[0].GetNonContiguousBehavior(), NonContiguousBehaviorType::PASSTHROUGH);
+  EXPECT_TRUE(inputs[0].IsNonContiguousBehaviorSet());
+}
+
+TEST_F(OpDefParamUT, NonContiguousBehaviorLegacyBaseMergeTest) {
+  OpDef opDef("NonContiguousBehaviorLegacyBaseMergeTest");
+  opDef.Input("x")
+      .ParamType(Option::REQUIRED)
+      .DataType({ge::DT_FLOAT16})
+      .Format({ge::FORMAT_ND})
+      .AutoContiguous();
+
+  OpAICoreConfig behaviorConfig;
+  behaviorConfig.Input("x")
+      .ParamType(Option::OPTIONAL)
+      .DataType({ge::DT_FLOAT})
+      .Format({ge::FORMAT_ND})
+      .NonContiguousBehavior(NonContiguousBehaviorType::PASSTHROUGH);
+  std::vector<OpParamDef> inputs = opDef.GetMergeInputs(behaviorConfig);
+  ASSERT_EQ(inputs.size(), 1U);
+  EXPECT_EQ(inputs[0].GetNonContiguousBehavior(), NonContiguousBehaviorType::PASSTHROUGH);
+  EXPECT_TRUE(inputs[0].IsNonContiguousBehaviorSet());
+  EXPECT_EQ(inputs[0].GetAutoContiguous(), false);
+
+  EXPECT_TRUE(opDef.Input("x").GetAutoContiguous());
+  EXPECT_FALSE(opDef.Input("x").IsNonContiguousBehaviorSet());
+}
+
 TEST_F(OpDefParamUT, FollowParamTest) {
   OpParamTrunk desc;
   desc.Input("x1")

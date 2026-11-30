@@ -116,6 +116,10 @@ OpParamDef &OpParamDef::AutoContiguous() {
   return this->impl_->AutoContiguous(this);
 }
 
+OpParamDef &OpParamDef::NonContiguousBehavior(NonContiguousBehaviorType type) {
+  return this->impl_->NonContiguousBehavior(this, type);
+}
+
 OpParamDef &OpParamDef::Scalar() {
   return this->impl_->Scalar(this);
 }
@@ -226,6 +230,14 @@ bool OpParamDef::GetIgnoreContiguous(void) {
 }
 bool OpParamDef::GetAutoContiguous(void) {
   return this->impl_->auto_contiguous;
+}
+
+NonContiguousBehaviorType OpParamDef::GetNonContiguousBehavior(void) const {
+  return this->impl_->non_contiguous_behavior;
+}
+
+bool OpParamDef::IsNonContiguousBehaviorSet(void) const {
+  return this->impl_->non_contiguous_behavior_set;
 }
 bool OpParamDef::IsScalar(void) const {
   return this->impl_->is_scalar;
