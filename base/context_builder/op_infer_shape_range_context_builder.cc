@@ -63,6 +63,9 @@ OpInferShapeRangeContextBuilder &OpInferShapeRangeContextBuilder::InputTensorsRa
   GE_CHECK_NOTNULL_EXEC(impl_, return *this);
   std::vector<void *> tmp_inputs;
   for (size_t i = 0; i < inputs.size(); ++i) {
+    GE_CHECK_NOTNULL_EXEC(inputs[i], return *this);
+    GE_CHECK_NOTNULL_EXEC(inputs[i]->GetMin(), return *this);
+    GE_CHECK_NOTNULL_EXEC(inputs[i]->GetMax(), return *this);
     if (inputs[i]->GetMin()->GetDataType() != inputs[i]->GetMax()->GetDataType() ||
         inputs[i]->GetMin()->GetFormat() != inputs[i]->GetMax()->GetFormat() ||
         inputs[i]->GetMin()->GetStorageFormat() != inputs[i]->GetMax()->GetStorageFormat() ||

@@ -122,6 +122,9 @@ class GE_FUNC_VISIBILITY StringUtils {
   ///  @return string after replacement
   ///
   static std::string ReplaceAll(std::string str, const std::string &old_value, const std::string &new_value) {
+    if (old_value.empty()) {
+      return str;
+    }
     std::string::size_type cur_pos = 0U;
     const std::string::size_type old_length = old_value.length();
     const std::string::size_type new_length = new_value.length();

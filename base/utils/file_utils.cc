@@ -260,8 +260,8 @@ ge::graphStatus WriteBinToFile(const int32_t fd, const ge::char_t *const data, s
   do {
     const size_t copy_size = remain_size > kMaxWriteSize ? kMaxWriteSize : remain_size;
     write_count = mmWrite(fd, seek, static_cast<uint32_t>(copy_size));
-    GE_ASSERT_TRUE(((write_count != EN_INVALID_PARAM) && (write_count != EN_ERROR)),
-                   "Write data failed, data_len: %llu", data_len);
+    GE_ASSERT_TRUE((write_count > 0), "Write data failed, write_count: %lld, data_len: %llu",
+                   static_cast<long long>(write_count), data_len);
     seek = ge::PtrAdd<uint8_t>(ge::PtrToPtr<void, uint8_t>(seek), remain_size, static_cast<size_t>(write_count));
     remain_size -= static_cast<size_t>(write_count);
   } while (remain_size > 0U);

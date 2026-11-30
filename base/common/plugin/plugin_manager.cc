@@ -684,6 +684,7 @@ ge::Status PluginManager::LoadSoWithFlags(const std::string &path, const int32_t
 
   std::vector<std::string> path_vec;
   SplitPath(path, path_vec);
+  std::unordered_set<std::string> loaded_paths;
   for (const auto &single_path : path_vec) {
     GE_IF_BOOL_EXEC(single_path.length() >= static_cast<ULONG>(MMPA_MAX_PATH),
                     GELOGE(ge::PARAM_INVALID, "The shared library file path is too long! path:%s, len:%zu, max:%d",
@@ -702,6 +703,10 @@ ge::Status PluginManager::LoadSoWithFlags(const std::string &path, const int32_t
     const std::string file_path_dlopen = RealPath(single_path.c_str());
     if (file_path_dlopen.empty()) {
       GELOGW("Failed to get realpath of %s!", single_path.c_str());
+      continue;
+    }
+    if (!loaded_paths.emplace(file_path_dlopen).second) {
+      GELOGW("The shared library %s has already been loaded, skip it.", file_path_dlopen.c_str());
       continue;
     }
 
@@ -723,6 +728,17 @@ ge::Status PluginManager::LoadSoWithFlags(const std::string &path, const int32_t
       const ge::char_t *error = mmDlerror();
       GE_IF_BOOL_EXEC(error == nullptr, error = "");
       GELOGW("[DLOpen][SharedLibraryPath]Failed, path[%s]. Message[%s]!", file_path_dlopen.c_str(), error);
+      continue;
+    }
+    const auto duplicated =
+        std::find_if(handles_.begin(), handles_.end(), [handle](const auto &item) { return item.second == handle; });
+    if (duplicated != handles_.end()) {
+      GELOGW("The shared library %s is the same as %s, skip it.", file_path_dlopen.c_str(), duplicated->first.c_str());
+      if (mmDlclose(handle) != 0) {
+        const ge::char_t *error = mmDlerror();
+        GE_IF_BOOL_EXEC(error == nullptr, error = "");
+        GELOGE(ge::FAILED, "[DLClose][Handle]Failed. errmsg:%s", error);
+      }
       continue;
     }
 
@@ -753,7 +769,11 @@ ge::Status PluginManager::LoadSoWithFlags(const std::string &path, const int32_t
     // add file to list
     size_of_loaded_so += file_size;
     (void)so_list_.emplace_back(file_name);
-    handles_[std::string(file_name)] = handle;
+    std::string handle_key = file_name;
+    if (handles_.find(handle_key) != handles_.end()) {
+      handle_key = file_path_dlopen;
+    }
+    handles_[handle_key] = handle;
     num_of_loaded_so++;
   }
 
@@ -813,6 +833,7 @@ ge::Status PluginManager::LoadWithFlags(const std::string &path, const int32_t f
   const std::string ext = kExt;
   so_list_.clear();
   ClearHandles_();
+  std::unordered_set<std::string> loaded_paths;
 
   ge::char_t err_buf[kMaxErrorStrLen + 1U] = {};
   ge::char_t canonical_path[MMPA_MAX_PATH] = {};
@@ -867,6 +888,10 @@ ge::Status PluginManager::LoadWithFlags(const std::string &path, const int32_t f
       GELOGW("failed to get realpath of %s", canonical_path_str.c_str());
       continue;
     }
+    if (!loaded_paths.emplace(file_path_dlopen).second) {
+      GELOGW("The shared library %s has already been loaded, skip it.", file_path_dlopen.c_str());
+      continue;
+    }
 
     int64_t file_size = 0;
     if (ValidateSo(file_path_dlopen, size_of_loaded_so, file_size) != ge::SUCCESS) {
@@ -883,6 +908,17 @@ ge::Status PluginManager::LoadWithFlags(const std::string &path, const int32_t f
       const ge::char_t *error = mmDlerror();
       GE_IF_BOOL_EXEC(error == nullptr, error = "");
       GELOGW("Failed in dlopen %s!", error);
+      continue;
+    }
+    const auto duplicated =
+        std::find_if(handles_.begin(), handles_.end(), [handle](const auto &item) { return item.second == handle; });
+    if (duplicated != handles_.end()) {
+      GELOGW("The shared library %s is the same as %s, skip it.", file_path_dlopen.c_str(), duplicated->first.c_str());
+      if (mmDlclose(handle) != 0) {
+        const ge::char_t *error = mmDlerror();
+        GE_IF_BOOL_EXEC(error == nullptr, error = "");
+        GELOGE(ge::FAILED, "[DLClose][Handle]Failed. errmsg:%s", error);
+      }
       continue;
     }
 
@@ -911,7 +947,11 @@ ge::Status PluginManager::LoadWithFlags(const std::string &path, const int32_t f
     // add file to list
     size_of_loaded_so += file_size;
     (void)so_list_.emplace_back(file_name);
-    handles_[std::string(file_name)] = handle;
+    std::string handle_key = file_name;
+    if (handles_.find(handle_key) != handles_.end()) {
+      handle_key = file_path_dlopen;
+    }
+    handles_[handle_key] = handle;
     num_of_loaded_so++;
   }
   mmScandirFree(entries, ret);

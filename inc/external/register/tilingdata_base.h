@@ -43,8 +43,8 @@ class StructSizeInfoBase {
   }
 
  private:
-  StructSizeInfoBase(){};
-  ~StructSizeInfoBase(){};
+  StructSizeInfoBase() {};
+  ~StructSizeInfoBase() {};
   StructSizeInfoBase(const StructSizeInfoBase &);
   StructSizeInfoBase &operator=(const StructSizeInfoBase &);
   std::map<const char *, size_t, CharPtrCmp> structSizeInfo;
@@ -108,8 +108,8 @@ class CTilingDataClassFactory {
   std::shared_ptr<TilingDef> CreateTilingDataInstance(const char *op_type);
 
  private:
-  CTilingDataClassFactory(){};
-  ~CTilingDataClassFactory(){};
+  CTilingDataClassFactory() {};
+  ~CTilingDataClassFactory() {};
   CTilingDataClassFactory(const CTilingDataClassFactory &);
   CTilingDataClassFactory &operator=(const CTilingDataClassFactory &);
   std::map<const char *, TilingDataConstructor, CharPtrCmp> instance_;
@@ -124,8 +124,8 @@ class TilingDataStructBase {
   uint32_t __attribute__((weak)) RecordTilingStruct(const char *name, const char *file, uint32_t line);
 
  private:
-  TilingDataStructBase(){};
-  ~TilingDataStructBase(){};
+  TilingDataStructBase() {};
+  ~TilingDataStructBase() {};
   TilingDataStructBase(const TilingDataStructBase &);
   TilingDataStructBase &operator=(const TilingDataStructBase &);
   std::map<const char *, std::pair<const char *, uint32_t>, CharPtrCmp> records;
@@ -192,10 +192,15 @@ REGISTER_TILING_DATA_CLASS(MaxPool, MaxPoolTilingData)
  public:                                                                                                    \
   void set_##field_name(data_type field_name) {                                                             \
     field_name##_ = field_name;                                                                             \
-    *((data_type *)(data_ptr_ + field_name##_offset_)) = field_name;                                        \
+    if (data_ptr_ != nullptr) {                                                                             \
+      *((data_type *)(data_ptr_ + field_name##_offset_)) = field_name;                                      \
+    }                                                                                                       \
   }                                                                                                         \
   data_type get_##field_name() {                                                                            \
-    return field_name##_;                                                                                   \
+    if (data_ptr_ == nullptr) {                                                                             \
+      return field_name##_;                                                                                 \
+    }                                                                                                       \
+    return *((data_type *)(data_ptr_ + field_name##_offset_));                                              \
   }                                                                                                         \
                                                                                                             \
  private:                                                                                                   \
