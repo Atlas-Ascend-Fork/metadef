@@ -77,7 +77,7 @@ int32_t GenOnesData(vector<int64_t> shapes, Tensor &input_tensor, TensorDesc &in
   for (uint32_t i = 0; i < shapes.size(); i++) {
     size *= shapes[i];
   }
-  uint32_t data_len = size * GetDataTypeSize(data_type);
+  size_t data_len = size * GetDataTypeSize(data_type);
   std::vector<uint8_t> pData(data_len, static_cast<uint8_t>(value));
   input_tensor = Tensor(input_tensor_desc, pData.data(), data_len);
   return SUCCESS;
@@ -89,107 +89,12 @@ int32_t WriteDataToFile(string bin_file, uint64_t data_size, uint8_t *inputData)
     printf("%s - ERROR - [XIR]: Open file %s failed\n", GetTime().c_str(), bin_file.c_str());
     return FAILED;
   }
-  fwrite(inputData, sizeof(uint8_t), data_size, fp);
-  fclose(fp);
-  return SUCCESS;
-}
-
-int32_t LoadDataFromFile(string bin_file, vector<int64_t> shapes, Tensor &input_tensor, TensorDesc &input_tensor_desc,
-                         DataType data_type) {
-  size_t size = 1;
-  for (uint32_t i = 0; i < shapes.size(); i++) {
-    size *= shapes[i];
-  }
-  uint32_t data_size = size * GetDataTypeSize(data_type);
-  FILE *fp = fopen(bin_file.c_str(), "r");
-  if (fp == nullptr) {
-    printf("%s - ERROR - [XIR]: Open file %s failed\n", GetTime().c_str(), bin_file.c_str());
+  if (fwrite(inputData, sizeof(uint8_t), data_size, fp) != data_size) {
+    printf("%s - ERROR - [XIR]: Write file %s failed\n", GetTime().c_str(), bin_file.c_str());
+    fclose(fp);
     return FAILED;
   }
-  uint32_t *memory = (uint32_t *)malloc(data_size * sizeof(uint32_t));
-  fread(memory, sizeof(uint32_t), data_size, fp);
   fclose(fp);
-  uint8_t *inputData = (uint8_t *)memory;
-  input_tensor_desc.SetRealDimCnt(shapes.size());
-  input_tensor = Tensor(input_tensor_desc, inputData, data_size);
-  return SUCCESS;
-}
-
-int32_t GenOnesDataInt64(vector<int64_t> shapes, Tensor &input_tensor, TensorDesc &input_tensor_desc, int64_t value) {
-  input_tensor_desc.SetRealDimCnt(shapes.size());
-  size_t size = 1;
-  for (uint32_t i = 0; i < shapes.size(); i++) {
-    size *= shapes[i];
-  }
-  uint32_t data_len = size * 8;  // int64: 8 bytes
-  int64_t *pData = nullptr;
-  pData = new int64_t[size];
-  for (int i = 0; i < size; ++i) {
-    *(pData + i) = value;
-  }
-  input_tensor = Tensor(input_tensor_desc, (uint8_t *)pData, data_len);
-  return SUCCESS;
-}
-
-int32_t GenOnesDataUint64(vector<int64_t> shapes, Tensor &input_tensor, TensorDesc &input_tensor_desc, uint64_t value) {
-  input_tensor_desc.SetRealDimCnt(shapes.size());
-  size_t size = 1;
-  for (uint32_t i = 0; i < shapes.size(); i++) {
-    size *= shapes[i];
-  }
-  uint32_t data_len = size * 8;  // uint64: 8 bytes
-  uint64_t *pData = nullptr;
-  pData = new uint64_t[size];
-  for (int i = 0; i < size; ++i) {
-    *(pData + i) = value;
-  }
-  input_tensor = Tensor(input_tensor_desc, (uint8_t *)pData, data_len);
-  return SUCCESS;
-}
-
-int32_t GenOnesDataInt32(vector<int64_t> shapes, Tensor &input_tensor, TensorDesc &input_tensor_desc, int32_t value) {
-  input_tensor_desc.SetRealDimCnt(shapes.size());
-  size_t size = 1;
-  for (uint32_t i = 0; i < shapes.size(); i++) {
-    size *= shapes[i];
-  }
-  uint32_t data_len = size * 4;  // int32: 4 bytes
-  int32_t *pData = new (std::nothrow) int32_t[size];
-  for (uint32_t i = 0; i < size; ++i) {
-    *(pData + i) = value;
-  }
-  input_tensor = Tensor(input_tensor_desc, reinterpret_cast<uint8_t *>(pData), data_len);
-  return SUCCESS;
-}
-
-int32_t GenOnesDataInt8(vector<int64_t> shapes, Tensor &input_tensor, TensorDesc &input_tensor_desc, int8_t value) {
-  input_tensor_desc.SetRealDimCnt(shapes.size());
-  size_t size = 1;
-  for (uint32_t i = 0; i < shapes.size(); i++) {
-    size *= shapes[i];
-  }
-  uint32_t data_len = size * 1;  // int8: 1 byte
-  int8_t *pData = new (std::nothrow) int8_t[data_len];
-  for (uint32_t i = 0; i < size; ++i) {
-    *(pData + i) = value;
-  }
-  input_tensor = Tensor(input_tensor_desc, reinterpret_cast<uint8_t *>(pData), data_len);
-  return SUCCESS;
-}
-
-int32_t GenOnesDataFloat32(vector<int64_t> shapes, Tensor &input_tensor, TensorDesc &input_tensor_desc, float value) {
-  input_tensor_desc.SetRealDimCnt(shapes.size());
-  size_t size = 1;
-  for (uint32_t i = 0; i < shapes.size(); i++) {
-    size *= shapes[i];
-  }
-  uint32_t data_len = size * 4;  // float32: 4 bytes
-  float *pData = nullptr;
-  pData = new float[size];
-  for (int i = 0; i < size; ++i) {
-    *(pData + i) = value;
-  }
-  input_tensor = Tensor(input_tensor_desc, (uint8_t *)pData, data_len);
   return SUCCESS;
 }
 // this for function op gragh
@@ -314,6 +219,18 @@ static gert::StorageShape ToStorageShape(const ge::Shape &shape) {
   return storage_shape;
 }
 
+static void FreeDeviceTensors(std::vector<gert::Tensor> &tensors) {
+  for (auto &tensor : tensors) {
+    void *addr = tensor.GetAddr();
+    if (addr != nullptr) {
+      (void)aclrtFree(addr);
+      // clear addr to keep this function idempotent: PrepareInputTensors failure
+      // paths and the main exit both call it on the same vector
+      (void)tensor.MutableTensorData().SetAddr(nullptr, nullptr);
+    }
+  }
+}
+
 static Status PrepareInputTensors(const std::vector<ge::Tensor> &input, std::vector<gert::Tensor> &input_device,
                                   aclrtStream stream) {
   input_device.resize(input.size());
@@ -328,12 +245,15 @@ static Status PrepareInputTensors(const std::vector<ge::Tensor> &input, std::vec
     void *inputdevBuffer = nullptr;
     aclError aclRet = aclrtMalloc(&inputdevBuffer, input_size, ACL_MEM_MALLOC_NORMAL_ONLY);
     if (aclRet != ACL_SUCCESS) {
-      printf("[ACL run log] - INFO - [XIR]: malloc input dev buffer fail\n");
+      printf("[ACL run log] - ERROR - [XIR]: malloc input dev buffer fail\n");
+      FreeDeviceTensors(input_device);
       return FAILED;
     }
     aclRet = aclrtMemcpy(inputdevBuffer, input_size, input_buffer, input_size, ACL_MEMCPY_HOST_TO_DEVICE);
     if (aclRet != ACL_SUCCESS) {
-      printf("[ACL run log] - INFO - [XIR]: acl memcpy input to dev failed\n");
+      printf("[ACL run log] - ERROR - [XIR]: acl memcpy input to dev failed\n");
+      (void)aclrtFree(inputdevBuffer);
+      FreeDeviceTensors(input_device);
       return FAILED;
     }
     printf("[ACL run log] - INFO - [XIR]: acl memcpy input host to device success\n");
@@ -397,8 +317,21 @@ static Status ExecuteGraphAndSaveOutput(ge::Session &sess, uint32_t graph_id, ac
     auto output_size1 = output[i].GetSize();
     void *output1_hostBuffer = nullptr;
     aclRet = aclrtMallocHost(&output1_hostBuffer, output_size1);
-    aclrtMemcpy(output1_hostBuffer, output_size1, output1_addr, output_size1, ACL_MEMCPY_DEVICE_TO_HOST);
-    WriteDataToFile((const char *)output1_file.c_str(), output_size1, (uint8_t *)output1_hostBuffer);
+    if (aclRet != ACL_SUCCESS) {
+      printf("[ACL run log] - ERROR - [XIR]: malloc output host buffer fail\n");
+      return FAILED;
+    }
+    aclRet = aclrtMemcpy(output1_hostBuffer, output_size1, output1_addr, output_size1, ACL_MEMCPY_DEVICE_TO_HOST);
+    if (aclRet != ACL_SUCCESS) {
+      printf("[ACL run log] - ERROR - [XIR]: acl memcpy output to host failed\n");
+      aclrtFreeHost(output1_hostBuffer);
+      return FAILED;
+    }
+    if (WriteDataToFile((const char *)output1_file.c_str(), output_size1, (uint8_t *)output1_hostBuffer) != SUCCESS) {
+      printf("[IR run log] - ERROR - [XIR]: write output file %s failed\n", output1_file.c_str());
+      aclrtFreeHost(output1_hostBuffer);
+      return FAILED;
+    }
     aclrtFreeHost(output1_hostBuffer);
   }
 
@@ -453,6 +386,8 @@ int main(int argc, char *argv[]) {
   }
 
   ret = ExecuteGraphAndSaveOutput(sess, 9, stream, input, input_device, output);  // graph id 为9
+  FreeDeviceTensors(input_device);
+  FreeDeviceTensors(output);
   if (ret != SUCCESS) {
     Cleanup();
     return FAILED;

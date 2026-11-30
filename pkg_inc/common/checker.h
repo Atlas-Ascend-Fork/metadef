@@ -57,8 +57,13 @@ inline std::vector<char> CreateErrorMsg(const char *format, ...) {
   va_start(args, format);
   va_list args_copy;
   va_copy(args_copy, args);
-  const size_t len = static_cast<size_t>(vsnprintf(nullptr, 0, format, args_copy));
+  const int n = vsnprintf(nullptr, 0, format, args_copy);
   va_end(args_copy);
+  if (n < 0) {
+    va_end(args);
+    return {};
+  }
+  const size_t len = static_cast<size_t>(n);
   std::vector<char> msg(len + 1U, '\0');
   const auto ret = vsnprintf_s(msg.data(), len + 1U, len, format, args);
   va_end(args);
