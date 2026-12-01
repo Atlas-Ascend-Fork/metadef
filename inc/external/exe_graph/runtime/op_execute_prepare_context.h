@@ -193,6 +193,9 @@ class OpExecutePrepareContext : public ExtendedKernelContext {
     auto workspace_size = workspace_size_chain->GetPointer<TypedContinuousVector<size_t>>();
     if (workspace_size == nullptr) {
       auto size_vec = ContinuousVector::Create<size_t>(ws_sizes.size());
+      if (size_vec == nullptr) {
+        return ge::GRAPH_FAILED;
+      }
       workspace_size = reinterpret_cast<TypedContinuousVector<size_t> *>(size_vec.release());
       workspace_size_chain->SetWithDefaultDeleter<uint8_t[]>(workspace_size);
     }

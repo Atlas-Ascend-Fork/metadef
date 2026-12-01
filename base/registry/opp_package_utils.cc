@@ -43,6 +43,10 @@ OppSoDesc &OppSoDesc::operator=(const OppSoDesc &other) {
   if (this == &other) {
     return *this;
   }
+  if (other.impl_ == nullptr) {
+    impl_.reset();
+    return *this;
+  }
   impl_ = ge::ComGraphMakeUnique<OppSoDescImpl>(other.impl_->so_paths, other.impl_->package_name);
   return *this;
 }

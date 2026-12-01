@@ -1320,7 +1320,7 @@ void OpParamTrunk::FollowListDataImpl(const OpDef::DfsParam &dfs_param, std::vec
     if (op_param_def.IsSetFormatForBin()) {
       std::vector<ge::Format> data_formats_for_bin;
       for (uint32_t format_idx = 0; format_idx < dfs_param.full_formats.size(); ++format_idx) {
-        idx = dfs_param.full_formats[format_idx][input.size() + target_index].first;
+        idx = dfs_param.full_formats[format_idx][target_index].first;
         data_formats_for_bin.emplace_back(op_param_def.impl_->formats_for_bin[idx]);
       }
       op_param_def.impl_->formats_for_bin = data_formats_for_bin;

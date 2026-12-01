@@ -111,6 +111,8 @@ ge::graphStatus ContextBuilderImpl::CreateComputeNodeInfo(ContextHolderImpl &hol
   size_t total_size = 0U;
   holder.compute_node_info_holder_ =
       CreateComputeNodeInfoImpl(attr_buf, attr_size, op_info_, holder.string_pool_, total_size);
+  GE_ASSERT_NOTNULL(holder.compute_node_info_holder_, "Create compute node info failed, op_name: %s, op_type: %s.",
+                    op_info_.op_name.c_str(), op_info_.op_type.c_str());
   return ge::GRAPH_SUCCESS;
 }
 ge::graphStatus ContextBuilderImpl::BuildCtx(ContextHolderImpl &holder) {

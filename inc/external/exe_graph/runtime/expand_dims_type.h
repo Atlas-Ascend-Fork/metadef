@@ -76,10 +76,11 @@ class ExpandDimsType {
     if (reshape_type_mask == 0) {
       return;
     }
-    size_ = static_cast<uint64_t>(static_cast<uint64_t>(reshape_type_mask) >> kMaxExpandSize);
-    if (size_ > kMaxExpandSize) {
+    const auto size = static_cast<uint64_t>(static_cast<uint64_t>(reshape_type_mask) >> kMaxExpandSize);
+    if (size > kMaxExpandSize) {
       return;
     }
+    size_ = size;
     mask_ = static_cast<uint64_t>(static_cast<uint64_t>(reshape_type_mask) & 0x00FFFFFFFFFFFFFFULL);
   }
   /**

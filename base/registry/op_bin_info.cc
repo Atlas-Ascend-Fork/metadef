@@ -355,7 +355,7 @@ uint32_t OpBinInfo::Generate(ge::AscendString *opLibPath, const std::string &tar
 }
 
 bool OpBinInfo::Check(const std::string &path) {
-  Elf64_Ehdr ehdr;
+  Elf64_Ehdr ehdr{};
   std::ifstream file(path, std::ios::binary);
   const std::streamsize sizeEhdr = static_cast<std::streamsize>(sizeof(ehdr));
   file.read(reinterpret_cast<char *>(&ehdr), sizeEhdr);

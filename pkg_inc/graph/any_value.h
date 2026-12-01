@@ -222,12 +222,22 @@ using GeAttrValue = AnyValue;
 
 template <typename T>
 void AnyValue::AllocateOperations<T>::Construct(const T &value, AnyValue *const av) {
-  av->holder_.pointer = new (std::nothrow) T(value);
+  auto *const pointer = new (std::nothrow) T(value);
+  if (pointer == nullptr) {
+    // Allocation failed, keep av empty (operate_ stays nullptr) instead of
+    // installing a bad value whose pointer is null
+    return;
+  }
+  av->holder_.pointer = pointer;
   av->operate_ = AnyValue::AllocateOperations<T>::Operate;
 }
 template <typename T>
 void AnyValue::AllocateOperations<T>::Construct(T &&value, AnyValue *const av) {
-  av->holder_.pointer = ::new (std::nothrow) T(std::forward<T>(value));
+  auto *const pointer = ::new (std::nothrow) T(std::forward<T>(value));
+  if (pointer == nullptr) {
+    return;
+  }
+  av->holder_.pointer = pointer;
   av->operate_ = AnyValue::AllocateOperations<T>::Operate;
 }
 template <typename T>
@@ -244,11 +254,19 @@ void AnyValue::AllocateOperations<T>::Operate(const AnyValue::OperateType ot, co
     case OperateType::kOpGetAddr:
       *PtrToPtr<void, void *>(out) = const_cast<void *>(av->holder_.pointer);
       break;
-    case OperateType::kOpClone:
-      PtrToPtr<void, AnyValue>(out)->holder_.pointer =
-          new (std::nothrow) T(*PtrToPtr<const void, const T>(av->holder_.pointer));
-      PtrToPtr<void, AnyValue>(out)->operate_ = av->operate_;
+    case OperateType::kOpClone: {
+      auto *const av_p = PtrToPtr<void, AnyValue>(out);
+      if (av->holder_.pointer == nullptr) {
+        break;
+      }
+      auto *const pointer = new (std::nothrow) T(*PtrToPtr<const void, const T>(av->holder_.pointer));
+      if (pointer == nullptr) {
+        break;
+      }
+      av_p->holder_.pointer = pointer;
+      av_p->operate_ = av->operate_;
       break;
+    }
     case OperateType::kOpMove: {
       auto *const av_p = PtrToPtr<void, AnyValue>(out);
       av_p->holder_.pointer = av->holder_.pointer;
