@@ -28,6 +28,8 @@
 
 - [InferShapeRangeContext](infershaperangecontext/InferShapeRangeContext.md)
 
+- [InferSymbolContext](infersymbolcontext/InferSymbolContext.md)
+
 - [OpCheckContext](opcheckcontext/OpCheckContext.md)
 
 - [OpContextBuilderBase](opcontextbuilderbase/OpContextBuilderBase.md)
@@ -59,6 +61,10 @@
 - [StreamInfo](StreamInfo.md)
 
 - [Stride](stride/Stride.md)
+
+- [SymbolShape](symbolshape/SymbolShape.md)
+
+- [SymbolTensor](symboltensor/SymbolTensor.md)
 
 - [SyncResInfo](SyncResInfo.md)
 
