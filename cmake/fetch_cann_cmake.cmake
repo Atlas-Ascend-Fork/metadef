@@ -12,8 +12,8 @@ if(NOT PROJECT_SOURCE_DIR)
         include("${CANN_3RD_LIB_PATH}/cann-cmake/function/prepare.cmake")
     else()
         include(FetchContent)
-        set(CANN_CMAKE_TAG "master-065") # CANN_CMAKE_TAG变量会在scripts/download_third_party_source.sh中用到，确保这个变量存在
-        set(CANN_CMAKE_SHA256 "1a23489ab56862479a4b88627ec20fd863ab0ff5c4b5879caff2ed0d0febc8dc")
+        set(CANN_CMAKE_TAG "master-066") # CANN_CMAKE_TAG变量会在scripts/download_third_party_source.sh中用到，确保这个变量存在
+        set(CANN_CMAKE_SHA256 "dc3b4b2af23dfac66cf39760efc475181fc2d57844312d846c1dab5818c9e509")
         if(CANN_3RD_LIB_PATH AND EXISTS "${CANN_3RD_LIB_PATH}/cmake-${CANN_CMAKE_TAG}.tar.gz")
             FetchContent_Declare(
                 cann-cmake

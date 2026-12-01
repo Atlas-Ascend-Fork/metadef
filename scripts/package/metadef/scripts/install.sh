@@ -651,7 +651,6 @@ install_run() {
         bash "${curpath}/run_metadef_install.sh" "install" "${metadef_input_install_path}" "${metadef_install_type}" \
             "${is_quiet}" "${pylocal}" "${input_setenv}" "${docker_root}" "${in_install_for_all}" "$pkg_version_dir"
         if [ $? -eq 0 ]; then
-            update_version_info_version
             log "INFO" "metadef package installed successfully! The new version takes effect immediately."
             log_operation "${operation}" "succeeded"
             chmod_end
@@ -692,7 +691,6 @@ upgrade_run() {
         bash "${curpath}/run_metadef_upgrade.sh" "upgrade" "${metadef_input_install_path}" "${metadef_install_type}" \
             "${is_quiet}" "${pylocal}" "${input_setenv}" "${docker_root}" "${in_install_for_all}" "$pkg_version_dir"
         if [ $? -eq 0 ]; then
-            update_version_info_version
             log "INFO" "metadef package upgraded successfully! The new version takes effect immediately."
             log_operation "${operation}" "succeeded"
             chmod_end
