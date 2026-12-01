@@ -108,10 +108,19 @@ class ContextBuilderImpl {
   }
 
   void SetTilingData(const void *tiling_data, gert::Chain::Deleter deleter) {
-    if (tiling_info_.tiling_data_.first != nullptr && tiling_info_.tiling_data_.second != nullptr) {
-      tiling_info_.tiling_data_.second(const_cast<void *>(tiling_info_.tiling_data_.first));
+    auto &current_data = tiling_info_.tiling_data_;
+    const auto new_data = std::make_pair(tiling_data, deleter);
+    if (current_data == new_data) {
+      return;
     }
-    tiling_info_.tiling_data_ = {tiling_data, deleter};
+    if (current_data.first != nullptr && current_data.second != nullptr) {
+      if (current_data.first == tiling_data) {
+        GELOGE(ge::PARAM_INVALID, "Cannot change the deleter of owned TilingData at the same address");
+        return;
+      }
+      current_data.second(const_cast<void *>(current_data.first));
+    }
+    current_data = new_data;
   }
 
   void SetWorkspace(const gert::ContinuousVector *workspace) {
@@ -138,8 +147,14 @@ class ContextBuilderImpl {
     }
   }
 
+  bool SetInputTensorValues(const std::vector<gert::Tensor *> &tensors);
+  bool SetOutputTensorValues(const std::vector<gert::Tensor *> &tensors);
+
  protected:
+  using SlotValues = std::vector<std::pair<const void *, gert::Chain::Deleter>>;
+
   ge::graphStatus BuildCtx(ContextHolderImpl &holder);
+  static ge::graphStatus BuildCtx(ContextHolderImpl &holder, const SlotValues &inputs, const SlotValues &outputs);
   ge::graphStatus InitCompileTimeTD(ComputeNodeInfo &compute_node_info);
   std::unique_ptr<uint8_t[]> CreateComputeNodeInfoImpl(const std::unique_ptr<uint8_t[]> &attr_buf, size_t attr_size,
                                                        const OpInfo &op_info, std::vector<std::string> &string_pool,
@@ -151,10 +166,13 @@ class ContextBuilderImpl {
   OpInfo op_info_;
   TilingInfo tiling_info_;
   TilingParseInfo tiling_parse_info_;
-  std::vector<std::pair<const void *, gert::Chain::Deleter>> input_values_;
-  std::vector<std::pair<const void *, gert::Chain::Deleter>> output_values_;
+  SlotValues input_values_;
+  SlotValues output_values_;
+  bool input_tensors_valid_{true};
+  bool output_tensors_valid_{true};
 
  private:
+  static bool AppendTensorValues(const std::vector<gert::Tensor *> &tensors, const char *kind, SlotValues &values);
   bool use_data_type_ptr_{false};
 };
 }  // namespace gert
