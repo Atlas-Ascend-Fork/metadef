@@ -113,9 +113,39 @@ ge::graphStatus ContextBuilderImpl::CreateComputeNodeInfo(ContextHolderImpl &hol
       CreateComputeNodeInfoImpl(attr_buf, attr_size, op_info_, holder.string_pool_, total_size);
   return ge::GRAPH_SUCCESS;
 }
+
+bool ContextBuilderImpl::AppendTensorValues(const std::vector<gert::Tensor *> &tensors, const char *kind,
+                                            SlotValues &values) {
+  for (size_t i = 0; i < tensors.size(); ++i) {
+    if (tensors[i] == nullptr) {
+      GELOGE(ge::PARAM_INVALID, "%s tensor at index %zu is nullptr", kind, i);
+      return false;
+    }
+  }
+  for (const auto *tensor : tensors) {
+    (void)values.emplace_back(tensor, nullptr);
+  }
+  return true;
+}
+
+bool ContextBuilderImpl::SetInputTensorValues(const std::vector<gert::Tensor *> &tensors) {
+  input_tensors_valid_ = AppendTensorValues(tensors, "input", input_values_);
+  return input_tensors_valid_;
+}
+
+bool ContextBuilderImpl::SetOutputTensorValues(const std::vector<gert::Tensor *> &tensors) {
+  output_tensors_valid_ = AppendTensorValues(tensors, "output", output_values_);
+  return output_tensors_valid_;
+}
+
 ge::graphStatus ContextBuilderImpl::BuildCtx(ContextHolderImpl &holder) {
-  const auto in_size = input_values_.size();
-  const auto out_size = output_values_.size();
+  return BuildCtx(holder, input_values_, output_values_);
+}
+
+ge::graphStatus ContextBuilderImpl::BuildCtx(ContextHolderImpl &holder, const SlotValues &inputs,
+                                             const SlotValues &outputs) {
+  const auto in_size = inputs.size();
+  const auto out_size = outputs.size();
   const uint64_t io_size = in_size + out_size;
   const uint64_t size = sizeof(KernelRunContext) + sizeof(Chain *) * (io_size);
   holder.context_holder_ = std::make_unique<uint8_t[]>(size);
@@ -131,12 +161,11 @@ ge::graphStatus ContextBuilderImpl::BuildCtx(ContextHolderImpl &holder) {
   for (size_t i = 0UL; i < holder.value_holder_.size(); ++i) {
     kernel_run_context->values[i] = ge::PtrToPtr<Chain, AsyncAnyValue>(&holder.value_holder_[i]);
   }
-  for (size_t i = 0UL; i < input_values_.size(); ++i) {
-    holder.value_holder_[i].Set(const_cast<void *>(input_values_[i].first), input_values_[i].second);
+  for (size_t i = 0UL; i < in_size; ++i) {
+    holder.value_holder_[i].Set(const_cast<void *>(inputs[i].first), inputs[i].second);
   }
-  for (size_t i = 0UL; i < output_values_.size(); ++i) {
-    holder.value_holder_[input_values_.size() + i].Set(const_cast<void *>(output_values_[i].first),
-                                                       output_values_[i].second);
+  for (size_t i = 0UL; i < out_size; ++i) {
+    holder.value_holder_[in_size + i].Set(const_cast<void *>(outputs[i].first), outputs[i].second);
   }
   return ge::GRAPH_SUCCESS;
 }

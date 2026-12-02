@@ -36,33 +36,47 @@ namespace gert {
 class OpTilingContextBuilderImpl : public ContextBuilderImpl {
  public:
   using ContextBuilderImpl::ContextBuilderImpl;
-  ~OpTilingContextBuilderImpl() override = default;
+  ~OpTilingContextBuilderImpl() override {
+    SetTilingData(nullptr, nullptr);
+  }
 
   std::unique_ptr<ContextHolderImpl> BuildTilingContext() {
     GE_ASSERT_NOTNULL(tiling_info_.compile_info_, "Compile info is nullptr");
     GE_ASSERT_NOTNULL(tiling_info_.platform_info_, "Platform info is nullptr");
+    GE_ASSERT_TRUE(input_tensors_valid_ && output_tensors_valid_, "Invalid tiling tensor configuration");
+    GE_ASSERT_TRUE(input_values_.size() <= op_info_.input_instance_num, "Expected at most %u input tensors, got %zu",
+                   op_info_.input_instance_num, input_values_.size());
+    GE_ASSERT_TRUE(output_values_.size() <= op_info_.output_instance_num, "Expected at most %u output tensors, got %zu",
+                   op_info_.output_instance_num, output_values_.size());
 
     auto holder = ge::ComGraphMakeUnique<ContextHolderImpl>();
     GE_ASSERT_NOTNULL(holder, "Create ContextHolderImpl failed.");
     GE_ASSERT_SUCCESS(CreateComputeNodeInfo(*holder), "Create compute node info failed.");
-    for (auto &outvaue : output_values_) {
-      (void)input_values_.emplace_back(outvaue.first, outvaue.second);
+    SlotValues inputs;
+    const size_t tensor_slot_count = static_cast<size_t>(op_info_.input_instance_num) + op_info_.output_instance_num;
+    inputs.reserve(tensor_slot_count + 6U);
+    // Keep supplied tensors in order and pad only at the end of each list to preserve CNI offsets.
+    (void)inputs.insert(inputs.end(), input_values_.begin(), input_values_.end());
+    inputs.resize(op_info_.input_instance_num);
+    (void)inputs.insert(inputs.end(), output_values_.begin(), output_values_.end());
+    inputs.resize(tensor_slot_count);
+    (void)inputs.emplace_back(tiling_info_.compile_info_, nullptr);   // TilingCompileInfo
+    (void)inputs.emplace_back(tiling_info_.platform_info_, nullptr);  // PlatformInfo
+    (void)inputs.emplace_back(nullptr, nullptr);                      // PrepareTilingFrameworkData
+    (void)inputs.emplace_back(reinterpret_cast<void *>(tiling_info_.deterministic_), nullptr);  // Deterministic
+    (void)inputs.emplace_back(reinterpret_cast<void *>(tiling_info_.deterministic_level_),
+                              nullptr);  // DeterministicLevel
+    (void)inputs.emplace_back(reinterpret_cast<void *>(static_cast<uintptr_t>(tiling_info_.pcie_through_flag_)),
+                              nullptr);  // PcieThroughFlag
+    SlotValues outputs(TilingContext::kOutputNum);
+    outputs[TilingContext::kOutputTilingData] = tiling_info_.tiling_data_;
+    outputs[TilingContext::kOutputWorkspace] = std::make_pair(tiling_info_.workspace_, nullptr);
+    outputs[TilingContext::kOutputSimtBlockDim] = std::make_pair(tiling_info_.simt_block_dim, nullptr);
+    outputs[TilingContext::kOutputSimtGridDim] = std::make_pair(tiling_info_.simt_grid_dim, nullptr);
+    GE_ASSERT_SUCCESS(BuildCtx(*holder, inputs, outputs), "BuildCtx failed.");
+    if (tiling_info_.tiling_data_.second != nullptr) {
+      tiling_info_.tiling_data_ = {nullptr, nullptr};
     }
-    (void)input_values_.emplace_back(tiling_info_.compile_info_, nullptr);   // TilingCompileInfo
-    (void)input_values_.emplace_back(tiling_info_.platform_info_, nullptr);  // PlatformInfo
-    (void)input_values_.emplace_back(nullptr, nullptr);                      // PrepareTilingFrameworkData
-    (void)input_values_.emplace_back(reinterpret_cast<void *>(tiling_info_.deterministic_), nullptr);  // Deterministic
-    (void)input_values_.emplace_back(reinterpret_cast<void *>(tiling_info_.deterministic_level_),
-                                     nullptr);  // DeterministicLevel
-    (void)input_values_.emplace_back(reinterpret_cast<void *>(static_cast<uintptr_t>(tiling_info_.pcie_through_flag_)),
-                                     nullptr);  // PcieThroughFlag
-    output_values_.resize(TilingContext::kOutputNum);
-    output_values_[TilingContext::kOutputTilingData] =
-        std::make_pair(tiling_info_.tiling_data_.first, tiling_info_.tiling_data_.second);
-    output_values_[TilingContext::kOutputWorkspace] = std::make_pair(tiling_info_.workspace_, nullptr);
-    output_values_[TilingContext::kOutputSimtBlockDim] = std::make_pair(tiling_info_.simt_block_dim, nullptr);
-    output_values_[TilingContext::kOutputSimtGridDim] = std::make_pair(tiling_info_.simt_grid_dim, nullptr);
-    GE_ASSERT_SUCCESS(BuildCtx(*holder), "BuildCtx failed.");
     return holder;
   }
 };
@@ -151,29 +165,29 @@ OpTilingContextBuilder &OpTilingContextBuilder::SimtGridDim(const gert::Dim3 *gr
 
 OpTilingContextBuilder &OpTilingContextBuilder::InputTensors(const std::vector<gert::Tensor *> &inputs) {
   GE_CHECK_NOTNULL_EXEC(impl_, return *this);
-  std::vector<void *> tmp_inputs;
+  if (!impl_->SetInputTensorValues(inputs)) {
+    return *this;
+  }
   for (size_t i = 0; i < inputs.size(); ++i) {
     MutableInputDataType(i) = inputs[i]->GetDataType();
     MutableInputOriginalFormat(i) = inputs[i]->GetOriginFormat();
     MutableInputStorageFormat(i) = inputs[i]->GetStorageFormat();
     MutableInputExpandDimsType(i) = inputs[i]->GetExpandDimsType();
-    (void)tmp_inputs.emplace_back(inputs[i]);
   }
-  impl_->Inputs(std::move(tmp_inputs));
   return *this;
 }
 
 OpTilingContextBuilder &OpTilingContextBuilder::OutputTensors(const std::vector<gert::Tensor *> &outputs) {
   GE_CHECK_NOTNULL_EXEC(impl_, return *this);
-  std::vector<void *> tmp_outputs;
+  if (!impl_->SetOutputTensorValues(outputs)) {
+    return *this;
+  }
   for (size_t i = 0; i < outputs.size(); ++i) {
     MutableOutputDataType(i) = outputs[i]->GetDataType();
     MutableOutputOriginalFormat(i) = outputs[i]->GetOriginFormat();
     MutableOutputStorageFormat(i) = outputs[i]->GetStorageFormat();
     MutableOutputExpandDimsType(i) = outputs[i]->GetExpandDimsType();
-    (void)tmp_outputs.emplace_back(outputs[i]);
   }
-  impl_->Outputs(std::move(tmp_outputs));
   return *this;
 }
 
