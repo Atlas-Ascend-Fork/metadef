@@ -32,7 +32,7 @@ None
 
 ```cpp
 ge::graphStatus Tiling4ConcatD(TilingContext* context) {
-  const Shape *shape_bias = context->GetOptionalInputShape(kBatchMatMulBiasIdx);
+  const StorageShape *shape_bias = context->GetOptionalInputShape(kBatchMatMulBiasIdx);
   ...
 }
 ```
