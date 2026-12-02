@@ -9,5 +9,5 @@ InferFormatContext继承关系图如下：
 ## 需要包含的头文件
 
 ```cpp
-#include <infer_format_context.h>
+#include <graph/infer_format_context.h>
 ```
