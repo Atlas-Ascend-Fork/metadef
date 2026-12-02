@@ -906,7 +906,10 @@ TEST_F(UtestContextBuilder, CreateTilingContextTilingDataSizeOK) {
                     .Build();
 
   auto ctx = holder.GetContext();
-  EXPECT_NE(ctx, nullptr);
+  ASSERT_NE(ctx, nullptr);
+  EXPECT_EQ(ctx->GetInputShape(0), nullptr);
+  EXPECT_EQ(ctx->GetOutputShape(0), nullptr);
+  EXPECT_EQ(ctx->GetCompileInfo(), tmp_compile_info);
   EXPECT_NE(ctx->GetRawTilingData(), nullptr);
   EXPECT_EQ(ctx->GetRawTilingData()->GetCapacity(), 100);
 
@@ -936,7 +939,7 @@ TEST_F(UtestContextBuilder, CreateTilingContextTilingDataSizeOK) {
                 .TilingDataSize(100)
                 .Workspace(ws_ptr)
                 .Build();
-  ctx = holder.GetContext();
+  ctx = holder2.GetContext();
   EXPECT_NE(ctx, nullptr);
   EXPECT_NE(ctx->GetRawTilingData(), nullptr);
   EXPECT_EQ(ctx->GetRawTilingData()->GetCapacity(), 100);
@@ -1269,4 +1272,186 @@ TEST_F(UtestContextBuilder, GetRawTilingDataReturnsNullWhenOutputSlotIsMissing) 
   auto *ctx = reinterpret_cast<TilingContext *>(holder.GetContext());
   ASSERT_NE(ctx, nullptr);
   EXPECT_EQ(ctx->GetRawTilingData(), nullptr);
+}
+
+TEST_F(UtestContextBuilder, TilingRejectsMismatchedTensorCountsWithMatchingTotal) {
+  int compile_info = 0;
+  int platform_info = 0;
+  gert::Tensor tensor({}, {ge::FORMAT_ND, ge::FORMAT_ND, {}}, ge::DT_FLOAT);
+  OpTilingContextBuilder builder;
+  builder.OpType("DIY")
+      .OpName("tmp")
+      .IOInstanceNum({0, 2}, {1})
+      .CompileInfo(&compile_info)
+      .PlatformInfo(&platform_info);
+  EXPECT_EQ(builder.InputTensors({&tensor}).OutputTensors({&tensor, &tensor}).Build().GetContext(), nullptr);
+}
+
+TEST_F(UtestContextBuilder, TilingPadsShortTensorListsAndAppendsExplicitInputs) {
+  int compile_info = 0;
+  int platform_info = 0;
+  gert::Tensor first({{1}, {1}}, {ge::FORMAT_ND, ge::FORMAT_ND, {}}, ge::DT_FLOAT);
+  gert::Tensor second({{2}, {2}}, {ge::FORMAT_ND, ge::FORMAT_ND, {}}, ge::DT_FLOAT);
+  gert::Tensor output({{3}, {3}}, {ge::FORMAT_ND, ge::FORMAT_ND, {}}, ge::DT_FLOAT);
+  OpTilingContextBuilder builder;
+  builder.OpType("DIY")
+      .OpName("tmp")
+      .IOInstanceNum({0, 2}, {2})
+      .CompileInfo(&compile_info)
+      .PlatformInfo(&platform_info);
+
+  auto empty = builder.InputTensors({}).OutputTensors({}).Build();
+  ASSERT_NE(empty.GetContext(), nullptr);
+  EXPECT_EQ(empty.GetContext()->GetInputShape(0), nullptr);
+  EXPECT_EQ(empty.GetContext()->GetOutputShape(0), nullptr);
+  EXPECT_EQ(empty.GetContext()->GetCompileInfo(), &compile_info);
+
+  auto partial = builder.InputTensors({&first}).OutputTensors({&output}).Build();
+  ASSERT_NE(partial.GetContext(), nullptr);
+  EXPECT_EQ(partial.GetContext()->GetInputShape(0), &first.GetShape());
+  EXPECT_EQ(partial.GetContext()->GetInputShape(1), nullptr);
+  EXPECT_EQ(partial.GetContext()->GetOutputShape(0), &output.GetShape());
+  EXPECT_EQ(partial.GetContext()->GetOutputShape(1), nullptr);
+  EXPECT_EQ(partial.GetContext()->GetCompileInfo(), &compile_info);
+  EXPECT_EQ(static_cast<const void *>(partial.GetContext()->GetPlatformInfo()), &platform_info);
+
+  auto holder = builder.InputTensors({&second}).Build();
+  ASSERT_NE(holder.GetContext(), nullptr);
+  EXPECT_EQ(holder.GetContext()->GetInputShape(0), &first.GetShape());
+  EXPECT_EQ(holder.GetContext()->GetInputShape(1), &second.GetShape());
+  EXPECT_EQ(holder.GetContext()->GetOutputShape(0), &output.GetShape());
+  EXPECT_EQ(holder.GetContext()->GetOutputShape(1), nullptr);
+}
+
+TEST_F(UtestContextBuilder, FailedTilingBuildReleasesOwnedDataOnBuilderDestruction) {
+  int compile_info = 0;
+  int platform_info = 0;
+  auto storage = gert::TilingData::CreateCap(8);
+  auto *tiling_data = reinterpret_cast<gert::TilingData *>(storage.get());
+  auto deleter = [](void *data) {
+    auto *tiling = static_cast<gert::TilingData *>(data);
+    tiling->SetDataSize(tiling->GetDataSize() + 1U);
+  };
+  {
+    OpTilingContextBuilder builder;
+    auto holder = builder.OpType("DIY")
+                      .OpName("tmp")
+                      .IONum(1, 1)
+                      .CompileInfo(&compile_info)
+                      .PlatformInfo(&platform_info)
+                      .TilingData(tiling_data, deleter)
+                      .InputTensors({nullptr})
+                      .Build();
+    EXPECT_EQ(holder.GetContext(), nullptr);
+    EXPECT_EQ(tiling_data->GetDataSize(), 0U);
+  }
+  EXPECT_EQ(tiling_data->GetDataSize(), 1U);
+}
+
+TEST_F(UtestContextBuilder, TilingCanReapplyOwnedDataAfterFailedBuild) {
+  int compile_info = 0;
+  int platform_info = 0;
+  gert::Tensor tensor({}, {ge::FORMAT_ND, ge::FORMAT_ND, {}}, ge::DT_FLOAT);
+  auto storage = gert::TilingData::CreateCap(8);
+  auto *tiling_data = reinterpret_cast<gert::TilingData *>(storage.get());
+  auto deleter = [](void *data) {
+    auto *tiling = static_cast<gert::TilingData *>(data);
+    tiling->SetDataSize(tiling->GetDataSize() + 1U);
+  };
+  OpTilingContextBuilder builder;
+  builder.OpType("DIY").OpName("tmp").IONum(1, 1).CompileInfo(&compile_info).PlatformInfo(&platform_info);
+  EXPECT_EQ(builder.TilingData(tiling_data, deleter).InputTensors({nullptr}).Build().GetContext(), nullptr);
+  {
+    auto holder = builder.InputTensors({&tensor}).OutputTensors({&tensor}).TilingData(tiling_data, deleter).Build();
+    ASSERT_NE(holder.GetContext(), nullptr);
+    EXPECT_EQ(holder.GetContext()->GetRawTilingData(), tiling_data);
+    EXPECT_EQ(tiling_data->GetDataSize(), 0U);
+  }
+  EXPECT_EQ(tiling_data->GetDataSize(), 1U);
+}
+
+TEST_F(UtestContextBuilder, TilingHandlesDeleterChangesAtTheSameAddress) {
+  auto storage = gert::TilingData::CreateCap(8);
+  auto *tiling_data = reinterpret_cast<gert::TilingData *>(storage.get());
+  auto deleter = [](void *data) {
+    auto *tiling = static_cast<gert::TilingData *>(data);
+    tiling->SetDataSize(tiling->GetDataSize() + 1U);
+  };
+  auto other_deleter = [](void *data) {
+    auto *tiling = static_cast<gert::TilingData *>(data);
+    tiling->SetDataSize(tiling->GetDataSize() + 2U);
+  };
+  {
+    OpTilingContextBuilder builder;
+    builder.TilingData(tiling_data, deleter).TilingData(tiling_data, other_deleter).TilingData(tiling_data);
+    EXPECT_EQ(tiling_data->GetDataSize(), 0U);
+  }
+  EXPECT_EQ(tiling_data->GetDataSize(), 1U);
+  {
+    OpTilingContextBuilder builder;
+    builder.TilingData(tiling_data).TilingData(tiling_data, deleter);
+    EXPECT_EQ(tiling_data->GetDataSize(), 1U);
+  }
+  EXPECT_EQ(tiling_data->GetDataSize(), 2U);
+}
+
+TEST_F(UtestContextBuilder, TilingRejectsNullTensorsAndCanRetry) {
+  int compile_info = 0;
+  int platform_info = 0;
+  gert::Tensor input({}, {ge::FORMAT_ND, ge::FORMAT_ND, {}}, ge::DT_FLOAT);
+  gert::Tensor output({}, {ge::FORMAT_ND, ge::FORMAT_ND, {}}, ge::DT_FLOAT);
+  OpTilingContextBuilder builder;
+  builder.OpType("DIY").OpName("tmp").IONum(1, 1).CompileInfo(&compile_info).PlatformInfo(&platform_info);
+  builder.OutputTensors({&output});
+  EXPECT_EQ(builder.InputTensors({nullptr}).Build().GetContext(), nullptr);
+  EXPECT_EQ(builder.InputTensors({&input}).OutputTensors({nullptr}).Build().GetContext(), nullptr);
+  auto first = builder.OutputTensors({}).Deterministic(0).TilingDataSize(64).Build();
+  ASSERT_NE(first.GetContext(), nullptr);
+  auto second = builder.Deterministic(1).TilingDataSize(128).Build();
+  ASSERT_NE(second.GetContext(), nullptr);
+  EXPECT_EQ(first.GetContext()->GetDeterministic(), 0);
+  EXPECT_EQ(second.GetContext()->GetDeterministic(), 1);
+  EXPECT_EQ(second.GetContext()->GetCompileInfo(), &compile_info);
+  EXPECT_EQ(second.GetContext()->GetOutputShape(0), &output.GetShape());
+  ASSERT_NE(first.GetContext()->GetRawTilingData(), nullptr);
+  ASSERT_NE(second.GetContext()->GetRawTilingData(), nullptr);
+  EXPECT_EQ(first.GetContext()->GetRawTilingData()->GetCapacity(), 64U);
+  EXPECT_EQ(second.GetContext()->GetRawTilingData()->GetCapacity(), 128U);
+}
+
+TEST_F(UtestContextBuilder, InferShapeRejectsNullTensorAndCanRetry) {
+  gert::Tensor tensor({}, {ge::FORMAT_ND, ge::FORMAT_ND, {}}, ge::DT_FLOAT);
+  OpInferShapeContextBuilder builder;
+  builder.OpType("DIY").OpName("tmp").IONum(2, 1);
+  EXPECT_EQ(builder.InputTensors({nullptr}).Build().GetContext(), nullptr);
+  auto holder = builder.InputTensors({&tensor}).Build();
+  ASSERT_NE(holder.GetContext(), nullptr);
+  EXPECT_EQ(holder.GetContext()->GetInputTensor(0), &tensor);
+}
+
+TEST_F(UtestContextBuilder, InferShapeBuildsIndependentOutputShapes) {
+  gert::Tensor tensor({}, {ge::FORMAT_ND, ge::FORMAT_ND, {}}, ge::DT_FLOAT);
+  OpInferShapeContextBuilder builder;
+  builder.OpType("DIY").OpName("tmp").IONum(1, 1).InputTensors({&tensor});
+
+  ContextHolder<InferShapeContext> second;
+  {
+    auto first = builder.Build();
+    auto *first_ctx = first.GetContext();
+    ASSERT_NE(first_ctx, nullptr);
+    auto *first_shape = first_ctx->GetOutputShape(0);
+    ASSERT_NE(first_shape, nullptr);
+    *first_shape = gert::Shape{3};
+
+    second = builder.Build();
+    auto *second_ctx = second.GetContext();
+    ASSERT_NE(second_ctx, nullptr);
+    auto *second_shape = second_ctx->GetOutputShape(0);
+    ASSERT_NE(second_shape, nullptr);
+    EXPECT_NE(first_shape, second_shape);
+    *second_shape = gert::Shape{7};
+    EXPECT_EQ(*first_shape, gert::Shape{3});
+  }
+  EXPECT_EQ(second.GetContext()->GetInputTensor(0), &tensor);
+  EXPECT_EQ(*second.GetContext()->GetOutputShape(0), gert::Shape{7});
 }

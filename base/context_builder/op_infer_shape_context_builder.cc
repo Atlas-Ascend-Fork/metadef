@@ -22,20 +22,27 @@ class OpInferShapeContextBuilderImpl : public ContextBuilderImpl {
   ~OpInferShapeContextBuilderImpl() override = default;
 
   std::unique_ptr<ContextHolderImpl> BuildInferShapeContext() {
+    GE_ASSERT_TRUE(input_tensors_valid_, "Invalid infer shape input tensor configuration");
     auto holder = ge::ComGraphMakeUnique<ContextHolderImpl>();
     GE_ASSERT_NOTNULL(holder, "Create ContextHolderImpl failed.");
     GE_ASSERT_SUCCESS(CreateComputeNodeInfo(*holder), "Create compute node info failed.");
-    (void)input_values_.emplace_back(std::make_pair(nullptr, nullptr));  // FindInferShapeFunc
-    static auto shape_deleter = [](void *p) {
-      if (p == nullptr) {
-        return;
-      }
-      delete static_cast<gert::Shape *>(p);
-    };
+    SlotValues inputs = input_values_;
+    (void)inputs.emplace_back(nullptr, nullptr);  // FindInferShapeFunc
+    SlotValues outputs;
+    outputs.reserve(op_info_.output_instance_num);
+    std::vector<std::unique_ptr<gert::Shape>> shapes;
+    shapes.reserve(op_info_.output_instance_num);
+    const auto shape_deleter = [](void *p) { delete static_cast<gert::Shape *>(p); };
     for (size_t i = 0U; i < op_info_.output_instance_num; ++i) {
-      (void)output_values_.emplace_back(new (std::nothrow) gert::Shape(), shape_deleter);
+      auto shape = ge::ComGraphMakeUnique<gert::Shape>();
+      GE_ASSERT_NOTNULL(shape, "Failed to allocate output Shape at index %zu", i);
+      (void)outputs.emplace_back(shape.get(), shape_deleter);
+      (void)shapes.emplace_back(std::move(shape));
     }
-    GE_ASSERT_SUCCESS(BuildCtx(*holder), "BuildCtx failed.");
+    GE_ASSERT_SUCCESS(BuildCtx(*holder, inputs, outputs), "BuildCtx failed.");
+    for (auto &shape : shapes) {
+      (void)shape.release();
+    }
     return holder;
   }
 };
@@ -63,15 +70,15 @@ OpInferShapeContextBuilder &OpInferShapeContextBuilder::OutputTensorDesc(size_t 
 
 OpInferShapeContextBuilder &OpInferShapeContextBuilder::InputTensors(const std::vector<gert::Tensor *> &inputs) {
   GE_CHECK_NOTNULL_EXEC(impl_, return *this);
-  std::vector<void *> tmp_inputs;
+  if (!impl_->SetInputTensorValues(inputs)) {
+    return *this;
+  }
   for (size_t i = 0; i < inputs.size(); ++i) {
     MutableInputDataType(i) = inputs[i]->GetDataType();
     MutableInputOriginalFormat(i) = inputs[i]->GetOriginFormat();
     MutableInputStorageFormat(i) = inputs[i]->GetStorageFormat();
     MutableInputExpandDimsType(i) = inputs[i]->GetExpandDimsType();
-    (void)tmp_inputs.emplace_back(inputs[i]);
   }
-  impl_->Inputs(std::move(tmp_inputs));
   return *this;
 }
 

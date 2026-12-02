@@ -10,7 +10,7 @@
 
 ## 功能说明
 
-定义一个`static gert::OpImplRegisterV2`全局对象并完成构造，从而把`op_type`算子的`Host`侧实现（shape/datatype/range推导、Tiling、TilingParse、算子执行、私有属性等）注册到框架。
+定义一个`static gert::OpImplRegisterV2`全局对象并完成构造，从而把`op_type`算子的`Host`侧实现（shape/datatype/range/symbol推导、Tiling、TilingParse、算子执行、私有属性等）注册到框架。
 
 ## 函数原型
 
