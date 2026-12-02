@@ -10,6 +10,8 @@
 
 - [InferDataType](InferDataType.md)
 
+- [InferSymbol](InferSymbol.md)
+
 - [InferFormat](InferFormat.md)
 
 - [Tiling](Tiling.md)

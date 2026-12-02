@@ -31,6 +31,8 @@
 | exe_graph/runtime/continuous_vector.h | 连续内存上的变长向量容器。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
 | exe_graph/runtime/exe_res_generation_context.h | 执行资源、Stream和同步资源生成上下文。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
 | exe_graph/runtime/infer_shape_context.h | 算子Shape推导上下文。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
+| exe_graph/runtime/infer_symbol_context.h | 算子符号化推导上下文。 | Header-only；主要消费库libmetadef.so/libexe_graph.so |
+| exe_graph/runtime/symbolic_types.h | 符号Shape和符号Tensor类型定义。 | Header-only；主要消费库libmetadef.so/libexe_graph.so |
 | exe_graph/runtime/range.h | Shape维度取值范围。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
 | exe_graph/runtime/runtime_attrs.h | Runtime属性的类型化读取接口。 | libmetadef.so、libexe_graph.so（兼容库） |
 | exe_graph/runtime/base_type.h | Runtime基础类型、常量及安全转换工具。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
@@ -57,6 +59,7 @@
 | graph/ascend_string.h | AscendString字符串接口。 | libmetadef.so |
 | graph/types.h | Format、DataType、TensorType等公共类型接口。 | libmetadef.so |
 | graph/utils/type_utils.h | Format/DataType字符串转换和合法性检查。 | libmetadef.so |
+| graph/symbolizer/symbolic.h | 符号表达式（Expression/Symbol）、符号运算（ge::sym）及Guard宏定义。 | Header-only弱符号声明；实现由GE符号化模块提供 |
 | graph/kernel_launch_info.h | Device任务Launch信息的创建、序列化和读写。 | libregister.so（实现位于GE/Air） |
 | utils/extern_math_util.h | 整数加减乘除溢出检查工具。 | Header-only工具头 |
 | ge/ge_allocator.h | GE内存块和分配器抽象接口。 | Header-only抽象接口；主要消费库libgert.so（实现位于GE/Air） |
