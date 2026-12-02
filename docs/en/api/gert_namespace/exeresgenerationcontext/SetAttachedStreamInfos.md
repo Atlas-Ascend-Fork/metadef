@@ -24,13 +24,16 @@ Returns the [graphStatus](../../ge_namespace/ge-graphStatus.md) status code.
 
 ## Constraints
 
-None
+`stream_info_vec` must contain at least one `StreamInfo`, and every `StreamInfo::name` must be non-empty. If either condition is violated, the function returns `ge::GRAPH_FAILED`.
 
 ## Example
 
 ```cpp
 ge::graphStatus SetAttachedStreamInfos(ExeResGenerationContext* context) {
   std::vector<StreamInfo> stream_info_vec;
+  StreamInfo stream_info;
+  stream_info.name = "tiling";
+  stream_info_vec.emplace_back(stream_info);
   auto status = context->SetAttachedStreamInfos(stream_info_vec);
   ...
 }
