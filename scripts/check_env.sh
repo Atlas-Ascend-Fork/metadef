@@ -306,23 +306,26 @@ print_header "4. CMake [build.md: >= $REQUIRED_CMAKE_MIN, 建议 $REQUIRED_CMAKE
 
 # 检查cmake命令是否存在
 if check_command cmake; then
-    # 获取cmake原始版本信息：cmake --version 输出首行包含版本号，head -n1 取首行
-    CMAKE_RAW=$(cmake --version | head -n1)
-    # 提取标准化版本号：调用extract_version函数将原始版本转为x.x.x格式
-    CMAKE_VER=$(extract_version "$CMAKE_RAW")
-    log_info "cmake --version: $CMAKE_RAW → $CMAKE_VER"
+    if CMAKE_OUTPUT=$(cmake --version); then
+        CMAKE_RAW=${CMAKE_OUTPUT%%$'\n'*}
+        # 提取标准化版本号：调用extract_version函数将原始版本转为x.x.x格式
+        CMAKE_VER=$(extract_version "$CMAKE_RAW")
+        log_info "cmake --version: $CMAKE_RAW → $CMAKE_VER"
 
-    # 判断cmake版本是否满足建议版本：调用version_ge函数（CMAKE_VER >= 建议版本）
-    if version_ge "$CMAKE_VER" "$REQUIRED_CMAKE_RECOMMEND"; then
-        log_pass "CMake $CMAKE_VER (>= 建议版本 $REQUIRED_CMAKE_RECOMMEND)"
-    # 判断cmake版本是否满足最低要求：调用version_ge函数（CMAKE_VER >= 最低版本
-    elif version_ge "$CMAKE_VER" "$REQUIRED_CMAKE_MIN"; then
-        log_pass "CMake $CMAKE_VER (>= $REQUIRED_CMAKE_MIN)"
-        log_warn "build.md 建议使用 CMake $REQUIRED_CMAKE_RECOMMEND, 当前 $CMAKE_VER"
+        # 判断cmake版本是否满足建议版本：调用version_ge函数（CMAKE_VER >= 建议版本）
+        if version_ge "$CMAKE_VER" "$REQUIRED_CMAKE_RECOMMEND"; then
+            log_pass "CMake $CMAKE_VER (>= 建议版本 $REQUIRED_CMAKE_RECOMMEND)"
+        # 判断cmake版本是否满足最低要求：调用version_ge函数（CMAKE_VER >= 最低版本
+        elif version_ge "$CMAKE_VER" "$REQUIRED_CMAKE_MIN"; then
+            log_pass "CMake $CMAKE_VER (>= $REQUIRED_CMAKE_MIN)"
+            log_warn "build.md 建议使用 CMake $REQUIRED_CMAKE_RECOMMEND, 当前 $CMAKE_VER"
+        else
+            log_error "CMake 版本过低: $CMAKE_VER (build.md 要求 >= $REQUIRED_CMAKE_MIN)"
+            log_info "升级 (pip):  pip install cmake --upgrade"
+            log_info "升级 (源码): CMake 官方下载页面获取最新版本"
+        fi
     else
-        log_error "CMake 版本过低: $CMAKE_VER (build.md 要求 >= $REQUIRED_CMAKE_MIN)"
-        log_info "升级 (pip):  pip install cmake --upgrade"
-        log_info "升级 (源码): CMake 官方下载页面获取最新版本"
+        log_error "无法运行 cmake --version"
     fi
 else
     log_error "未安装 CMake (build.md 要求 >= $REQUIRED_CMAKE_MIN)"
