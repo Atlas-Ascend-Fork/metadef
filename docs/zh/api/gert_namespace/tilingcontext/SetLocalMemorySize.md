@@ -20,7 +20,7 @@ ge::graphStatus SetLocalMemorySize(const uint32_t local_memory_size)
 
 ## 返回值说明
 
-设置成功时返回“ge::GRAPH\_SUCCESS”。
+设置成功时返回“ge::GRAPH\_SUCCESS”。当TilingContext未提供对应输出槽位时返回“ge::GRAPH\_FAILED”。
 
 关于graphStatus的定义，请参见[ge::graphStatus](../../ge_namespace/ge-graphStatus.md)。
 
@@ -33,6 +33,6 @@ ge::graphStatus SetLocalMemorySize(const uint32_t local_memory_size)
 ```cpp
 ge::graphStatus Tiling4XXX(TilingContext* context) {
     // ...
-    auto ret = context->SetLocalMemorySize(1024 * 128);
+    return context->SetLocalMemorySize(1024 * 128);
 }
 ```
