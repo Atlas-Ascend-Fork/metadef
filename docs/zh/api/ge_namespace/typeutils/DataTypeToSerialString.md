@@ -26,7 +26,7 @@ static std::string DataTypeToSerialString(const DataType data_type)
 
 ## 返回值说明
 
-转换后的DataType字符串。
+转换后的DataType字符串。如果输入的DataType没有对应映射（例如DT_MAX），返回字符串`UNDEFINED`。
 
 ## 约束说明
 

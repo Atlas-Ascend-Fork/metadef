@@ -11,5 +11,5 @@ The inheritance relationship of **InferFormatContext** is as follows:
 ## Header File to Include
 
 ```cpp
-#include <infer_format_context.h>
+#include <graph/infer_format_context.h>
 ```

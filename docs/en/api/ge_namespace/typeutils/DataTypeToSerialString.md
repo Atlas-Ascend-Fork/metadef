@@ -28,7 +28,7 @@ static std::string DataTypeToSerialString(const DataType data_type)
 
 ## Return Value
 
-Returns the converted **DataType** string.
+Returns the converted **DataType** string. If the input **DataType** has no mapping (for example, **DT_MAX**), the returned string is `UNDEFINED`.
 
 ## Constraints
 

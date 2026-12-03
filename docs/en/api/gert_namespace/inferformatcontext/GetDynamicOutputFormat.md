@@ -32,7 +32,7 @@ None
 ## Example
 
 ```cpp
-ge::graphStatus InferFormatForXXX(InferFormatContext *context) {
+ge::graphStatus InferFormatForXXX(gert::InferFormatContext *context) {
   auto format = context->GetDynamicOutputFormat(0U, 0U);
   // ...
 }
