@@ -354,40 +354,77 @@ uint32_t OpBinInfo::Generate(ge::AscendString *opLibPath, const std::string &tar
   return 0;
 }
 
-bool OpBinInfo::Check(const std::string &path) {
-  Elf64_Ehdr ehdr{};
-  std::ifstream file(path, std::ios::binary);
-  const std::streamsize sizeEhdr = static_cast<std::streamsize>(sizeof(ehdr));
-  file.read(reinterpret_cast<char *>(&ehdr), sizeEhdr);
-  file.seekg(static_cast<std::streamoff>(ehdr.e_phoff));
-  std::vector<Elf64_Phdr> phdrs(static_cast<size_t>(ehdr.e_phnum));
-  const std::streamsize sizePhnum = static_cast<std::streamsize>(sizeof(Elf64_Phdr));
-  if (!file.read(reinterpret_cast<char *>(phdrs.data()), static_cast<long>(ehdr.e_phnum) * sizePhnum)) {
-    file.close();
-    GELOGE(ge::FAILED, "Failed to read file %s phdrs.", path.c_str());
-    return false;
-  }
+namespace {
+// 校验 ELF 标识与 program header 表元数据：这几个字段决定随后的 seek 偏移与堆分配大小，
+// 必须在真正使用 e_phoff / e_phnum 之前通过校验。
+bool CheckElfHeaderFields(const Elf64_Ehdr &ehdr, const std::string &path) {
   if (memcmp(ehdr.e_ident,
              "\x7F"
              "ELF",
              kOpsFour) != 0) {
-    file.close();
     GELOGE(ge::FAILED, "File %s is not a valid ELF file.", path.c_str());
     return false;
   }
+  if (ehdr.e_ident[EI_CLASS] != ELFCLASS64) {
+    GELOGE(ge::FAILED, "File %s is not a 64-bit ELF file, the ei_class is %u.", path.c_str(),
+           static_cast<uint32_t>(ehdr.e_ident[EI_CLASS]));
+    return false;
+  }
+  if ((ehdr.e_phnum == 0U) || (ehdr.e_phentsize != static_cast<uint16_t>(sizeof(Elf64_Phdr))) || (ehdr.e_phoff == 0U)) {
+    GELOGE(ge::FAILED,
+           "File %s has no valid program header table, the e_phnum is %u, e_phentsize is %u, e_phoff is %llu.",
+           path.c_str(), static_cast<uint32_t>(ehdr.e_phnum), static_cast<uint32_t>(ehdr.e_phentsize),
+           static_cast<unsigned long long>(ehdr.e_phoff));
+    return false;
+  }
+  return true;
+}
+
+// 校验共享库形态：e_type 必须是 ET_DYN，且 program header 里不能出现 PT_INTERP。
+bool CheckSharedObject(const Elf64_Ehdr &ehdr, const std::vector<Elf64_Phdr> &phdrs, const std::string &path) {
   if (ehdr.e_type != ET_DYN) {
-    file.close();
     GELOGE(ge::FAILED, "File %s is not a shared library, the e_type is not ET_DYN.", path.c_str());
     return false;
   }
   for (const auto &phdr : phdrs) {
     if (phdr.p_type == PT_INTERP) {
-      file.close();
       GELOGE(ge::FAILED, "File %s is an executable with PT_INTERP segment. Not a shared library.", path.c_str());
       return false;
     }
   }
-  file.close();
   return true;
+}
+}  // namespace
+
+bool OpBinInfo::Check(const std::string &path) {
+  std::ifstream file(path, std::ios::binary);
+  if (!file.is_open()) {
+    GELOGE(ge::FAILED, "Failed to open file %s.", path.c_str());
+    return false;
+  }
+  // ehdr 必须零初始化：read 失败时不能继续使用未定义的成员值
+  Elf64_Ehdr ehdr{};
+  const std::streamsize sizeEhdr = static_cast<std::streamsize>(sizeof(ehdr));
+  if (!file.read(reinterpret_cast<char *>(&ehdr), sizeEhdr)) {
+    GELOGE(ge::FAILED, "Failed to read file %s ehdr, it must be at least %llu bytes.", path.c_str(),
+           static_cast<unsigned long long>(sizeof(ehdr)));
+    return false;
+  }
+  if (!CheckElfHeaderFields(ehdr, path)) {
+    return false;
+  }
+  file.seekg(static_cast<std::streamoff>(ehdr.e_phoff));
+  if (!file) {
+    GELOGE(ge::FAILED, "Failed to seek file %s to the phdrs offset %llu.", path.c_str(),
+           static_cast<unsigned long long>(ehdr.e_phoff));
+    return false;
+  }
+  std::vector<Elf64_Phdr> phdrs(static_cast<size_t>(ehdr.e_phnum));
+  const std::streamsize sizePhnum = static_cast<std::streamsize>(sizeof(Elf64_Phdr));
+  if (!file.read(reinterpret_cast<char *>(phdrs.data()), static_cast<std::streamsize>(ehdr.e_phnum) * sizePhnum)) {
+    GELOGE(ge::FAILED, "Failed to read file %s phdrs.", path.c_str());
+    return false;
+  }
+  return CheckSharedObject(ehdr, phdrs, path);
 }
 }  // namespace ops
