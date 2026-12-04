@@ -51,8 +51,8 @@ const StorageShape *GetInputShape(const size_t index) const
     auto instance_start = instance_info->GetInstanceStart(); // 获取该输入的首个实例化index
     ...
     // 另外TilingContext也提供了基于ir_index获取输入的接口
-    auto shape = context->GetOptionalInputShape(0); // 根据算子原型定义中的输入索引获取对应的可选输入shape指针
-    auto shape = context->GetDynamicInputShape(0, 1); // 根据算子原型定义中的输入索引获取对应的动态输入shape指针
-    auto shape = context->GetRequiredInputShape(0); // 根据算子原型定义中的输入索引获取对应的必选输入shape指针
+    auto optional_shape = context->GetOptionalInputShape(0); // 根据算子原型定义中的输入索引获取对应的可选输入shape指针
+    auto dynamic_shape = context->GetDynamicInputShape(0, 1); // 根据算子原型定义中的输入索引获取对应的动态输入shape指针
+    auto required_shape = context->GetRequiredInputShape(0); // 根据算子原型定义中的输入索引获取对应的必选输入shape指针
   }
   ```

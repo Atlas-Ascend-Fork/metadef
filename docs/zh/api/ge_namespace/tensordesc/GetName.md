@@ -23,7 +23,11 @@ graphStatus GetName(AscendString &name) const
 
 ## 返回值
 
-graphStatus类型：获取name成功，返回GRAPH\_SUCCESS，否则，返回GRAPH\_FAILED。
+`std::string GetName() const`返回TensorDesc所描述Tensor的名称。
+
+`graphStatus GetName(AscendString &name)`和
+`graphStatus GetName(AscendString &name) const`：获取name成功，返回
+GRAPH\_SUCCESS，否则返回GRAPH\_FAILED。
 
 ## 异常处理
 
