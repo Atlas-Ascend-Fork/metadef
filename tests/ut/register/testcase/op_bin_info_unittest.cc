@@ -15,6 +15,7 @@
 #include <unistd.h>
 #include <fstream>
 #include <dirent.h>
+#include <elf.h>
 #include "register/op_bin_info.h"
 #include "op_bin_info_utils.h"
 
@@ -170,4 +171,121 @@ TEST_F(OpBinInfoUT, CheckCloseDir) {
   close(fd);
   EXPECT_NO_THROW(ops::CheckCloseDir(dir, __FILE__, __LINE__, __FUNCTION__));
   system(("rm -rf " + testDir).c_str());
+}
+
+namespace {
+constexpr const char *kElfCheckTestDir = "/tmp/op_bin_info_check_ut";
+
+void WriteRawFile(const std::string &path, const std::string &content) {
+  std::ofstream ofs(path, std::ios::binary | std::ios::trunc);
+  ofs.write(content.data(), static_cast<std::streamsize>(content.size()));
+  ofs.close();
+}
+
+// 合成一个最小 ELF 文件，避免用例依赖运行环境里某个具体的 so 路径
+struct SyntheticElfSpec {
+  uint8_t ei_class;
+  uint16_t e_type;
+  uint16_t e_phnum;
+  uint16_t e_phentsize;
+  uint32_t p_type;
+};
+
+void WriteSyntheticElf(const std::string &path, const SyntheticElfSpec &spec) {
+  Elf64_Ehdr ehdr{};
+  ehdr.e_ident[EI_MAG0] = 0x7F;
+  ehdr.e_ident[EI_MAG1] = 'E';
+  ehdr.e_ident[EI_MAG2] = 'L';
+  ehdr.e_ident[EI_MAG3] = 'F';
+  ehdr.e_ident[EI_CLASS] = spec.ei_class;
+  ehdr.e_ident[EI_DATA] = ELFDATA2LSB;
+  ehdr.e_ident[EI_VERSION] = EV_CURRENT;
+  ehdr.e_type = spec.e_type;
+  ehdr.e_version = EV_CURRENT;
+  ehdr.e_phoff = sizeof(Elf64_Ehdr);
+  ehdr.e_phentsize = spec.e_phentsize;
+  ehdr.e_phnum = spec.e_phnum;
+
+  Elf64_Phdr phdr{};
+  phdr.p_type = spec.p_type;
+
+  std::ofstream ofs(path, std::ios::binary | std::ios::trunc);
+  ofs.write(reinterpret_cast<const char *>(&ehdr), static_cast<std::streamsize>(sizeof(ehdr)));
+  ofs.write(reinterpret_cast<const char *>(&phdr), static_cast<std::streamsize>(sizeof(phdr)));
+  ofs.close();
+}
+
+std::string ElfCasePath(const std::string &name) {
+  return std::string(kElfCheckTestDir) + "/" + name;
+}
+}  // namespace
+
+TEST_F(OpBinInfoUT, CheckOnUnreachableInputs) {
+  system((std::string("mkdir -p ") + kElfCheckTestDir).c_str());
+
+  // 0 字节文件：read 读不满，不能继续使用 ehdr
+  const std::string emptyPath = ElfCasePath("empty.so");
+  WriteRawFile(emptyPath, "");
+  EXPECT_FALSE(ops::OpBinInfo::Check(emptyPath));
+
+  // 短文件：不足一个 Elf64_Ehdr
+  const std::string shortPath = ElfCasePath("short.so");
+  WriteRawFile(shortPath, "hello");
+  EXPECT_FALSE(ops::OpBinInfo::Check(shortPath));
+
+  // 长度足够但魔数不对
+  const std::string notElfPath = ElfCasePath("not_elf.so");
+  WriteRawFile(notElfPath, std::string(128U, 'a'));
+  EXPECT_FALSE(ops::OpBinInfo::Check(notElfPath));
+
+  // 目录与不存在的路径
+  EXPECT_FALSE(ops::OpBinInfo::Check(kElfCheckTestDir));
+  EXPECT_FALSE(ops::OpBinInfo::Check(ElfCasePath("not_exist.so")));
+
+  system((std::string("rm -rf ") + kElfCheckTestDir).c_str());
+}
+
+TEST_F(OpBinInfoUT, CheckOnElf32) {
+  system((std::string("mkdir -p ") + kElfCheckTestDir).c_str());
+  const std::string path = ElfCasePath("elf32.so");
+  WriteSyntheticElf(path, {ELFCLASS32, ET_DYN, 1U, static_cast<uint16_t>(sizeof(Elf64_Phdr)), PT_LOAD});
+  // 32 位 ELF 的 e_phoff/e_phnum 与 64 位布局不同，不能按 Elf64_Ehdr 解释
+  EXPECT_FALSE(ops::OpBinInfo::Check(path));
+  system((std::string("rm -rf ") + kElfCheckTestDir).c_str());
+}
+
+TEST_F(OpBinInfoUT, CheckOnInvalidProgramHeaderTable) {
+  system((std::string("mkdir -p ") + kElfCheckTestDir).c_str());
+
+  const std::string noPhdrPath = ElfCasePath("no_phdr.so");
+  WriteSyntheticElf(noPhdrPath, {ELFCLASS64, ET_DYN, 0U, static_cast<uint16_t>(sizeof(Elf64_Phdr)), PT_LOAD});
+  EXPECT_FALSE(ops::OpBinInfo::Check(noPhdrPath));
+
+  const std::string badEntSizePath = ElfCasePath("bad_phentsize.so");
+  WriteSyntheticElf(badEntSizePath, {ELFCLASS64, ET_DYN, 1U, 1U, PT_LOAD});
+  EXPECT_FALSE(ops::OpBinInfo::Check(badEntSizePath));
+
+  system((std::string("rm -rf ") + kElfCheckTestDir).c_str());
+}
+
+TEST_F(OpBinInfoUT, CheckOnValidSharedObject) {
+  system((std::string("mkdir -p ") + kElfCheckTestDir).c_str());
+  const std::string path = ElfCasePath("valid.so");
+  WriteSyntheticElf(path, {ELFCLASS64, ET_DYN, 1U, static_cast<uint16_t>(sizeof(Elf64_Phdr)), PT_LOAD});
+  EXPECT_TRUE(ops::OpBinInfo::Check(path));
+  system((std::string("rm -rf ") + kElfCheckTestDir).c_str());
+}
+
+TEST_F(OpBinInfoUT, CheckOnExecutableInputs) {
+  system((std::string("mkdir -p ") + kElfCheckTestDir).c_str());
+
+  const std::string execPath = ElfCasePath("exec.so");
+  WriteSyntheticElf(execPath, {ELFCLASS64, ET_EXEC, 1U, static_cast<uint16_t>(sizeof(Elf64_Phdr)), PT_LOAD});
+  EXPECT_FALSE(ops::OpBinInfo::Check(execPath));
+
+  const std::string interpPath = ElfCasePath("interp.so");
+  WriteSyntheticElf(interpPath, {ELFCLASS64, ET_DYN, 1U, static_cast<uint16_t>(sizeof(Elf64_Phdr)), PT_INTERP});
+  EXPECT_FALSE(ops::OpBinInfo::Check(interpPath));
+
+  system((std::string("rm -rf ") + kElfCheckTestDir).c_str());
 }

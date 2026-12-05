@@ -1,10 +1,10 @@
 #!/bin/bash
 # -----------------------------------------------------------------------------------------------------------
 # Copyright (c) 2025 Huawei Technologies Co., Ltd.
-# This program is free software, you can redistribute it and/or modify it under the terms and conditions of 
+# This program is free software, you can redistribute it and/or modify it under the terms and conditions of
 # CANN Open Software License Agreement Version 2.0 (the "License").
 # Please refer to the License for details. You may not use this file except in compliance with the License.
-# THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, 
+# THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED,
 # INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE.
 # See LICENSE in the root of the software repository for the full text of the License.
 # -----------------------------------------------------------------------------------------------------------
@@ -15,7 +15,7 @@ RUN_USERNAME="$(id -un)"      # 当前执行用户
 DEFAULT_ROOT_DIR="/usr/local/Ascend"  # 根用户默认安装路径
 DEFAULT_NORMAL_DIR="${HOME}/Ascend"   # 普通用户默认安装路径
 
-curpath="$(dirname $(readlink -f $0))" # 脚本目录
+curpath="$(dirname "$(readlink -f "$0")")" # 脚本目录
 common_func_path="${curpath}/common_func.inc"
 metadef_func_path="${curpath}/metadef_func.sh"
 UNINSTALL_SHELL="${curpath}/run_metadef_uninstall.sh" # 卸载脚本路径
