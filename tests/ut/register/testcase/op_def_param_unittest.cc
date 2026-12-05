@@ -167,10 +167,7 @@ TEST_F(OpDefParamUT, NonContiguousBehaviorParamTest) {
       .Format({ge::FORMAT_ND})
       .NonContiguousBehavior(NonContiguousBehaviorType::AUTO_CONTIGUOUS)
       .NonContiguousBehavior(NonContiguousBehaviorType::PASSTHROUGH);
-  desc.Output("z")
-      .ParamType(Option::OPTIONAL)
-      .DataType({ge::DT_FLOAT16})
-      .Format({ge::FORMAT_ND});
+  desc.Output("z").ParamType(Option::OPTIONAL).DataType({ge::DT_FLOAT16}).Format({ge::FORMAT_ND});
 
   EXPECT_EQ(desc.Input("x").GetNonContiguousBehavior(), NonContiguousBehaviorType::REJECT);
   EXPECT_TRUE(desc.Input("x").IsNonContiguousBehaviorSet());
@@ -241,10 +238,7 @@ TEST_F(OpDefParamUT, NonContiguousBehaviorMergeTest) {
 
 TEST_F(OpDefParamUT, NonContiguousBehaviorUnsetMergeTest) {
   OpDef opDef("NonContiguousBehaviorUnsetMergeTest");
-  opDef.Input("x")
-      .ParamType(Option::REQUIRED)
-      .DataType({ge::DT_FLOAT16})
-      .Format({ge::FORMAT_ND});
+  opDef.Input("x").ParamType(Option::REQUIRED).DataType({ge::DT_FLOAT16}).Format({ge::FORMAT_ND});
 
   OpAICoreConfig unsetConfig;
   unsetConfig.Input("x").ParamType(Option::OPTIONAL).DataType({ge::DT_FLOAT}).Format({ge::FORMAT_ND});
@@ -267,11 +261,7 @@ TEST_F(OpDefParamUT, NonContiguousBehaviorUnsetMergeTest) {
 
 TEST_F(OpDefParamUT, NonContiguousBehaviorLegacyBaseMergeTest) {
   OpDef opDef("NonContiguousBehaviorLegacyBaseMergeTest");
-  opDef.Input("x")
-      .ParamType(Option::REQUIRED)
-      .DataType({ge::DT_FLOAT16})
-      .Format({ge::FORMAT_ND})
-      .AutoContiguous();
+  opDef.Input("x").ParamType(Option::REQUIRED).DataType({ge::DT_FLOAT16}).Format({ge::FORMAT_ND}).AutoContiguous();
 
   OpAICoreConfig behaviorConfig;
   behaviorConfig.Input("x")
