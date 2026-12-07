@@ -104,9 +104,10 @@ class Expression {
   WEAK_SYMBOL std::unique_ptr<char_t[]> Serialize() const;
 
   /**
-   * @brief
-   * 反序列化，与Serialize接口匹配，将字符串转换成表达式，同时会校验字符串格式是否为序列化接口序列化出的字符串，如果不是则会报错
-   * @param str Serialize接口产出的字符串
+   * @brief 反序列化，将表达式字符串转换成表达式。支持Serialize接口产出的字符串，
+   * 也支持规范化打印形式不同但语义等价的合法表达式字符串（例如"-(2 * s1) + s0"与"s0 - (2 * s1)"），
+   * 后者以告警方式接受。
+   * @param str 合法表达式字符串（包括Serialize接口产出的字符串）
    * @return 反序列化出的表达式，字符串非法时返回非法表达式
    */
   WEAK_SYMBOL static Expression Deserialize(const char_t *str);
