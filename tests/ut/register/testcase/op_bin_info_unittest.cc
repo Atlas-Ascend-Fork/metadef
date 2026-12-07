@@ -132,6 +132,22 @@ TEST_F(OpBinInfoUT, OpBinInfoIsDirectoryEmpty) {
   EXPECT_EQ(ret, true);
 }
 
+TEST_F(OpBinInfoUT, IsDirectoryEmptyWithHiddenFilesOnly) {
+  const std::string testDir = "/tmp/op_bin_info_hidden_files";
+  system(("rm -rf " + testDir).c_str());
+  system(("mkdir -p " + testDir).c_str());
+
+  // 真正的空目录
+  EXPECT_TRUE(ops::IsDirectoryEmpty(testDir));
+
+  // 只含隐藏文件：判定为空会让调用方的 rmdir 以 ENOTEMPTY 失败
+  system(("touch " + testDir + "/.keep").c_str());
+  EXPECT_FALSE(ops::IsDirectoryEmpty(testDir));
+  EXPECT_NE(rmdir(testDir.c_str()), 0);
+
+  system(("rm -rf " + testDir).c_str());
+}
+
 TEST_F(OpBinInfoUT, OpBinInfoWriteBinaryFileNoFile) {
   std::string Path = "/no_file";
   const uint8_t *start = nullptr;
