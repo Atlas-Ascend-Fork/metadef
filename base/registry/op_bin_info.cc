@@ -259,8 +259,9 @@ bool IsDirectoryEmpty(const std::string &dirPath) {
   }
   dirent *entry = readdir(dir);
   while (entry != nullptr) {
-    if (strncmp(entry->d_name, ".", 1) != 0 &&
-        strncmp(entry->d_name, "..", 2) != 0) {  // 1 is size of ".", 2 is size of ".."
+    // 必须整名比较：strncmp(name, ".", 1) 会把 .keep 这类隐藏文件当成 "." 跳过，
+    // 使只含隐藏文件的目录被判为空，而后续 rmdir 会因 ENOTEMPTY 失败。
+    if ((strcmp(entry->d_name, ".") != 0) && (strcmp(entry->d_name, "..") != 0)) {
       CheckCloseDir(dir, __FILE__, __LINE__, __FUNCTION__);
       return false;
     }
