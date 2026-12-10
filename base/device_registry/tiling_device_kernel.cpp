@@ -40,9 +40,8 @@ __attribute__((visibility("default"))) uint32_t RunAicpuRpcSrvLaunch(void *args)
       GELOGW("Failed to set CPU kernel context workspace for op %s, ret = %d, workspace = %lu, workspaceSize = %lu",
              opType.c_str(), ret, task->workspaceAddr, task->workspaceSize);
     } else {
-      GELOGI(
-          "set up the CPU kernel context workspace for op %s succeed, ret = %d, workspace = %lu, workspaceSize = %lu",
-          opType.c_str(), ret, task->workspaceAddr, task->workspaceSize);
+      GELOGI("CustSetCpuKernelContext for op %s returned %d, requested workspace address = %lu, size = %lu bytes",
+             opType.c_str(), ret, task->workspaceAddr, task->workspaceSize);
     }
   }
 
