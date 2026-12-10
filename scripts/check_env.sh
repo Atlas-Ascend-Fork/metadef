@@ -272,7 +272,12 @@ if check_command g++; then
     fi
     # 提取标准化版本号：调用extract_version函数将原始版本转为x.x.x格式（如 11 → 11.0.0）
     GPP_VER=$(extract_version "$GPP_RAW")
-    log_pass "G++ $GPP_VER"
+    if version_ge "$GPP_VER" "$REQUIRED_GCC_MIN"; then
+        log_pass "G++ $GPP_VER (>= $REQUIRED_GCC_MIN)"
+    else
+        log_error "G++ 版本过低: $GPP_VER (build.md 要求 >= $REQUIRED_GCC_MIN)"
+        pkg_install_hint "g++" "gcc-c++"
+    fi
 else
     log_error "未安装 G++"
     pkg_install_hint "g++" "gcc-c++"
