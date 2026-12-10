@@ -218,17 +218,30 @@ show_help() {
     echo ""
 }
 
+require_option_value() {
+    local opt="$1"
+    local argc="$2"
+    local val="${3:-}"
+    if [[ "$argc" -lt 2 || -z "$val" || "$val" == -* ]]; then
+        log_error "Option ${opt} requires a non-empty value."
+        show_help >&2
+        exit 1
+    fi
+}
+
 main() {
     local INSTALL_CANN=true
 
     while [[ $# -gt 0 ]]; do
         case $1 in
             --chip-type)
+                require_option_value "$1" "$#" "${2:-}"
                 CHIP_TYPE="$2"
                 INSTALL_OPS=true
                 shift 2
                 ;;
             --install-path)
+                require_option_value "$1" "$#" "${2:-}"
                 INSTALL_PATH="$2"
                 shift 2
                 ;;
