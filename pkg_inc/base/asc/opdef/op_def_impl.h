@@ -42,6 +42,8 @@ class OpParamDefImpl {
   bool set_unknown_shape_format = false;
   bool ignore_contiguous = false;
   bool auto_contiguous = false;
+  NonContiguousBehaviorType non_contiguous_behavior = NonContiguousBehaviorType::REJECT;
+  bool non_contiguous_behavior_set = false;
   bool is_scalar = false;
   bool is_scalar_list = false;
   bool set_type_for_bin = false;
@@ -79,6 +81,7 @@ class OpParamDefImpl {
   OpParamDef &UnknownShapeFormat(OpParamDef *parent_this, std::vector<ge::Format> formats);
   OpParamDef &IgnoreContiguous(OpParamDef *parent_this);
   OpParamDef &AutoContiguous(OpParamDef *parent_this);
+  OpParamDef &NonContiguousBehavior(OpParamDef *parent_this, NonContiguousBehaviorType type);
   OpParamDef &Scalar(OpParamDef *parent_this);
   OpParamDef &ScalarList(OpParamDef *parent_this);
   OpParamDef &Version(OpParamDef *parent_this, uint32_t version);

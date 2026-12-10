@@ -60,6 +60,8 @@ enum Option { IGNORE = 0, OPTIONAL = 1, REQUIRED = 2, DYNAMIC = 3, VIRTUAL = 4 }
 
 enum class FormatCheckOption : uint32_t { DEFAULT = 0, STRICT = 1, MAX };
 
+enum class NonContiguousBehaviorType : uint32_t { REJECT = 0, AUTO_CONTIGUOUS = 1, PASSTHROUGH = 2 };
+
 enum class DependScope : uint32_t { ALL = 0, TILING = 1, INVALID_SCOPE };
 
 enum class FollowType : uint32_t { ALL = 0, DTYPE = 1, FORMAT = 2, SHAPE = 3, INVALID_TYPE };
@@ -186,6 +188,7 @@ class OpParamDef {
   OpParamDef &ValueDepend(Option value_depend, DependScope scope);
   OpParamDef &IgnoreContiguous(void);
   OpParamDef &AutoContiguous();
+  OpParamDef &NonContiguousBehavior(NonContiguousBehaviorType type);
   OpParamDef &Scalar();
   OpParamDef &ScalarList();
   OpParamDef &To(const ge::DataType type);
@@ -231,6 +234,8 @@ class OpParamDef {
   ge::AscendString &GetComment(void) const;
   bool GetIgnoreContiguous(void);
   bool GetAutoContiguous(void);
+  NonContiguousBehaviorType GetNonContiguousBehavior(void) const;
+  bool IsNonContiguousBehaviorSet(void) const;
   bool IsScalar(void) const;
   bool IsScalarList(void) const;
   bool IsScalarOrScalarList(void) const;
