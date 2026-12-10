@@ -51,8 +51,11 @@ for ITEM in "${DOWNLOAD_LIST[@]}"; do
     fi
 done
 
-CMAKE_FILE="${CANN_CMAKE_TAG}.tar.gz"
-mv "${WORK_DIR}/${CMAKE_FILE}" "${WORK_DIR}/cmake-${CMAKE_FILE}"
+CMAKE_FILE="$(basename "${CANN_CMAKE_TAG}").tar.gz"
+if ! mv "${WORK_DIR}/${CMAKE_FILE}" "${WORK_DIR}/cmake-${CMAKE_FILE}"; then
+    echo -e "Error: failed to rename ${WORK_DIR}/${CMAKE_FILE}."
+    exit 1
+fi
 
 # 打包所有下载目录
 file_name="opensource.tar.gz"
