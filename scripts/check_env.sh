@@ -344,12 +344,14 @@ print_header "5. ccache [build.md: 必需]"
 
 # 检查ccache版本（build.md 必需依赖）
 if check_command ccache; then
-    # 获取ccache原始版本信息：ccache --version 输出首行，head -n1 取首行
-    CCACHE_RAW=$(ccache --version | head -n1)
-    # 提取标准化版本号：调用extract_version函数将原始版本转为x.x.x格式
-    CCACHE_VER=$(extract_version "$CCACHE_RAW")
-    log_info "ccache --version: $CCACHE_RAW → $CCACHE_VER"
-    log_pass "ccache $CCACHE_VER"
+    if CCACHE_OUTPUT=$(ccache --version); then
+        CCACHE_RAW=${CCACHE_OUTPUT%%$'\n'*}
+        CCACHE_VER=$(extract_version "$CCACHE_RAW")
+        log_info "ccache --version: $CCACHE_RAW → $CCACHE_VER"
+        log_pass "ccache $CCACHE_VER"
+    else
+        log_error "无法运行 ccache --version"
+    fi
 else
     log_error "未安装 ccache (build.md 要求安装)"
     pkg_install_hint "ccache" "ccache"
@@ -546,11 +548,13 @@ print_header "10. 基础构建工具"
 
 # make
 if check_command make; then
-    # 获取make原始版本信息：make --version 输出首行包含版本号
-    MAKE_RAW=$(make --version | head -n1)
-    # 提取标准化版本号：调用extract_version函数将原始版本转为x.x.x格式
-    MAKE_VER=$(extract_version "$MAKE_RAW")
-    log_pass "make $MAKE_VER"
+    if MAKE_OUTPUT=$(make --version); then
+        MAKE_RAW=${MAKE_OUTPUT%%$'\n'*}
+        MAKE_VER=$(extract_version "$MAKE_RAW")
+        log_pass "make $MAKE_VER"
+    else
+        log_error "无法运行 make --version"
+    fi
 else
     log_error "未安装 make"
     pkg_install_hint "make" "make"
@@ -558,11 +562,13 @@ fi
 
 # git (build.md 步骤三: git clone)
 if check_command git; then
-    # 获取git原始版本信息：git --version 输出版本号
-    GIT_RAW=$(git --version)
-    # 提取标准化版本号：调用extract_version函数将原始版本转为x.x.x格式
-    GIT_VER=$(extract_version "$GIT_RAW")
-    log_pass "git $GIT_VER"
+    if GIT_OUTPUT=$(git --version); then
+        GIT_RAW=${GIT_OUTPUT%%$'\n'*}
+        GIT_VER=$(extract_version "$GIT_RAW")
+        log_pass "git $GIT_VER"
+    else
+        log_error "无法运行 git --version"
+    fi
 else
     log_error "未安装 git (build.md 步骤三需要 git clone)"
     pkg_install_hint "git" "git"
@@ -586,11 +592,13 @@ fi
 
 # patch (应用补丁文件需要)
 if check_command patch; then
-    # 获取patch原始版本信息：patch --version 输出版本号（重定向stderr到stdout）
-    PATCH_RAW=$(patch --version 2>&1 | head -n1)
-    # 提取标准化版本号：调用extract_version函数将原始版本转为x.x.x格式
-    PATCH_VER=$(extract_version "$PATCH_RAW")
-    log_pass "patch $PATCH_VER"
+    if PATCH_OUTPUT=$(patch --version 2>&1); then
+        PATCH_RAW=${PATCH_OUTPUT%%$'\n'*}
+        PATCH_VER=$(extract_version "$PATCH_RAW")
+        log_pass "patch $PATCH_VER"
+    else
+        log_error "无法运行 patch --version"
+    fi
 else
     log_error "未安装 patch (应用补丁文件需要)"
     pkg_install_hint "patch" "patch"
