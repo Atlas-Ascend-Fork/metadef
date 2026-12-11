@@ -47,7 +47,7 @@ Returns an initialized shape object.
 
 ## Constraints
 
-None
+The initializer-list constructor accepts up to `Shape::kMaxDimNum` (25) dimension values. If the list exceeds this limit, the result keeps the default shape. `GetDimNum()` returns `0` and `IsScalar()` returns `true`. When the rank comes from external data, validate it before constructing the shape.
 
 ## Example
 
