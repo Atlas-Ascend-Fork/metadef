@@ -10,6 +10,7 @@
 
 #include "exe_graph/runtime/tiling_data.h"
 #include "common/util/tiling_utils.h"
+#include "base/attr/attrs_to_buffer.h"
 #include "base/context_builder/op_kernel_run_context_builder.h"
 #include "base/context_builder/op_tiling_context_builder.h"
 #include "common/ge_common/debug/ge_log.h"
@@ -2083,5 +2084,53 @@ TEST_F(TilingDataUT, AppendByLeftShiftOperatorOk) {
   (*tiling_data) << append_data;
   EXPECT_EQ(tiling_data->GetDataSize(), 2U * sizeof(int32_t));
   EXPECT_EQ(memcmp(tiling_data->GetData(), &append_data, sizeof(append_data)), 0);
+}
+
+namespace {
+// 构造只含一个 list_list_float32 属性（两个内层 list，分别为 {1.5f}、{2.5f}）的 RuntimeAttrs
+std::unique_ptr<uint8_t[]> BuildListListFloat32Attrs() {
+  const std::vector<ge::AnyValue> attrs{
+      ge::AnyValue::CreateFrom<std::vector<std::vector<float>>>(std::vector<std::vector<float>>{{1.5f}, {2.5f}})};
+  size_t attr_size = 0U;
+  return gert::bg::CreateAttrBufferWithAttrs(attrs, attr_size);
+}
+}  // namespace
+
+TEST_F(TilingDataUT, AppendAttrListListFloat32ToFloat16AndBfloat16Ok) {
+  auto attr_buf = BuildListListFloat32Attrs();
+  ASSERT_NE(attr_buf, nullptr);
+  const auto *attrs = reinterpret_cast<const RuntimeAttrs *>(attr_buf.get());
+  const std::vector<std::pair<AttrDataType, std::vector<uint16_t>>> dst_cases{
+      {AttrDataType::kListListFloat16, {optiling::Float32ToFloat16(1.5f), optiling::Float32ToFloat16(2.5f)}},
+      {AttrDataType::kListListBfloat16, {optiling::Float32ToBfloat16(1.5f), optiling::Float32ToBfloat16(2.5f)}}};
+  for (const auto &dst_case : dst_cases) {
+    std::unique_ptr<uint8_t[]> data = TilingData::CreateCap(20U);
+    ASSERT_NE(data, nullptr);
+    TilingData *tiling_data = reinterpret_cast<TilingData *>(data.get());
+    ASSERT_NE(tiling_data, nullptr);
+    EXPECT_EQ(tiling_data->AppendConvertedAttrVal(attrs, 0U, AttrDataType::kListListFloat32, dst_case.first),
+              ge::GRAPH_SUCCESS);
+    ASSERT_EQ(tiling_data->GetDataSize(), sizeof(uint16_t) * dst_case.second.size());
+    EXPECT_EQ(memcmp(tiling_data->GetData(), dst_case.second.data(), tiling_data->GetDataSize()), 0);
+  }
+}
+
+TEST_F(TilingDataUT, AppendAttrListListFloat32SizeOverflow) {
+  auto attr_buf = BuildListListFloat32Attrs();
+  ASSERT_NE(attr_buf, nullptr);
+  const auto *attrs = reinterpret_cast<const RuntimeAttrs *>(attr_buf.get());
+  const auto *attr = attrs->GetAttrPointer<ContinuousVectorVector>(0U);
+  ASSERT_NE(attr, nullptr);
+  ASSERT_EQ(attr->GetSize(), 2U);
+  // UT 以 -fno-access-control 编译，直接改写第二个内层 list 的元素个数，构造各内层元素个数之和溢出的场景
+  const_cast<ContinuousVector *>(attr->Get(1U))->size_ = SIZE_MAX;
+  std::unique_ptr<uint8_t[]> data = TilingData::CreateCap(20U);
+  ASSERT_NE(data, nullptr);
+  TilingData *tiling_data = reinterpret_cast<TilingData *>(data.get());
+  ASSERT_NE(tiling_data, nullptr);
+  EXPECT_EQ(
+      tiling_data->AppendConvertedAttrVal(attrs, 0U, AttrDataType::kListListFloat32, AttrDataType::kListListFloat16),
+      ge::GRAPH_FAILED);
+  EXPECT_EQ(tiling_data->GetDataSize(), 0U);
 }
 }  // namespace gert
