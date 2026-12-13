@@ -20,13 +20,13 @@ Shape构造函数。
   Shape(const std::initializer_list<int64_t> &args) : Shape()
   ```
 
-- 拷贝构造，为了提升性能，dims\_超过源Shape dim\_num\_的空间没有拷贝，可能有脏数据。
+- 拷贝构造，为了提升性能，dims\_超过源Shape的dim\_num\_的空间没有拷贝，可能有脏数据。
 
   ```cpp
   Shape(const Shape &other)
   ```
 
-- 拷贝赋值，为了提升性能，dims\_超过源Shape dim\_num\_的空间没有拷贝，可能有脏数据。
+- 拷贝赋值，为了提升性能，dims\_超过源Shape的dim\_num\_的空间没有拷贝，可能有脏数据。
 
   ```cpp
   Shape &operator=(const Shape &other)
@@ -45,7 +45,7 @@ Shape构造函数。
 
 ## 约束说明
 
-无。
+初始化列表构造最多接受`Shape::kMaxDimNum`（25）个维度值。超过该数量时，构造结果保持默认形状，即`GetDimNum()`返回`0`，`IsScalar()`返回`true`。如果输入维数来自外部数据，调用方应在构造前校验维数。
 
 ## 调用示例
 

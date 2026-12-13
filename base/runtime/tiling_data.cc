@@ -27,6 +27,19 @@ bool GetValue(const float attr) {
   return (std::abs(attr) > std::numeric_limits<float>::epsilon());
 }
 
+ge::graphStatus CalcListListAttrSize(const ContinuousVectorVector *attr, size_t &attr_size) {
+  attr_size = 0UL;
+  for (size_t i = 0UL; i < attr->GetSize(); ++i) {
+    const ContinuousVector *attr_data = attr->Get(i);
+    GE_CHECK_NOTNULL(attr_data);
+    if (ge::AddOverflow(attr_size, attr_data->GetSize(), attr_size)) {
+      GELOGE(ge::GRAPH_FAILED, "Add overflow when accumulating list-list attr size.");
+      return ge::GRAPH_FAILED;
+    }
+  }
+  return ge::GRAPH_SUCCESS;
+}
+
 template <typename T>
 ge::graphStatus CheckOverFlow(const size_t attr_size, const size_t tiling_data_size, const size_t capacity) {
   size_t append_size;
@@ -125,9 +138,7 @@ ge::graphStatus AppendConvertedListListAttr(TilingData *tiling_data, const Runti
   const ContinuousVectorVector *attr = attrs->GetAttrPointer<ContinuousVectorVector>(attr_index);
   GE_CHECK_NOTNULL(attr);
   size_t attr_size = 0UL;
-  for (size_t i = 0UL; i < attr->GetSize(); ++i) {
-    attr_size += attr->Get(i)->GetSize();
-  }
+  GE_RETURN_IF_ERROR(CalcListListAttrSize(attr, attr_size));
   const auto ret = CheckOverFlow<T2>(attr_size, tiling_data->GetDataSize(), tiling_data->GetCapacity());
   GE_RETURN_IF_ERROR(ret);
 
@@ -196,9 +207,7 @@ ge::graphStatus AppendConvertedListListF32AttrToF16(TilingData *tiling_data, con
   const ContinuousVectorVector *attr = attrs->GetAttrPointer<ContinuousVectorVector>(attr_index);
   GE_CHECK_NOTNULL(attr);
   size_t attr_size = 0UL;
-  for (size_t i = 0UL; i < attr->GetSize(); ++i) {
-    attr_size += attr->Get(i)->GetSize();
-  }
+  GE_RETURN_IF_ERROR(CalcListListAttrSize(attr, attr_size));
   const auto ret = CheckOverFlow<uint16_t>(attr_size, tiling_data->GetDataSize(), tiling_data->GetCapacity());
   GE_RETURN_IF_ERROR(ret);
 
@@ -260,9 +269,7 @@ ge::graphStatus AppendConvertedListListF32AttrToBf16(TilingData *tiling_data, co
   const ContinuousVectorVector *attr = attrs->GetAttrPointer<ContinuousVectorVector>(attr_index);
   GE_CHECK_NOTNULL(attr);
   size_t attr_size = 0UL;
-  for (size_t i = 0UL; i < attr->GetSize(); ++i) {
-    attr_size += attr->Get(i)->GetSize();
-  }
+  GE_RETURN_IF_ERROR(CalcListListAttrSize(attr, attr_size));
   const auto ret = CheckOverFlow<uint16_t>(attr_size, tiling_data->GetDataSize(), tiling_data->GetCapacity());
   GE_RETURN_IF_ERROR(ret);
 
@@ -326,9 +333,7 @@ ge::graphStatus AppendConvertedListListAttrToF16(TilingData *tiling_data, const 
   const ContinuousVectorVector *attr = attrs->GetAttrPointer<ContinuousVectorVector>(attr_index);
   GE_CHECK_NOTNULL(attr);
   size_t attr_size = 0UL;
-  for (size_t i = 0UL; i < attr->GetSize(); ++i) {
-    attr_size += attr->Get(i)->GetSize();
-  }
+  GE_RETURN_IF_ERROR(CalcListListAttrSize(attr, attr_size));
   const auto ret = CheckOverFlow<uint16_t>(attr_size, tiling_data->GetDataSize(), tiling_data->GetCapacity());
   GE_RETURN_IF_ERROR(ret);
 
@@ -392,9 +397,7 @@ ge::graphStatus AppendConvertedListListAttrToBf16(TilingData *tiling_data, const
   const ContinuousVectorVector *attr = attrs->GetAttrPointer<ContinuousVectorVector>(attr_index);
   GE_CHECK_NOTNULL(attr);
   size_t attr_size = 0UL;
-  for (size_t i = 0UL; i < attr->GetSize(); ++i) {
-    attr_size += attr->Get(i)->GetSize();
-  }
+  GE_RETURN_IF_ERROR(CalcListListAttrSize(attr, attr_size));
   const auto ret = CheckOverFlow<uint16_t>(attr_size, tiling_data->GetDataSize(), tiling_data->GetCapacity());
   GE_RETURN_IF_ERROR(ret);
 

@@ -191,7 +191,9 @@ std::unique_ptr<char[]> GetBinFromFile(const std::string &path, size_t offset, s
   GE_ASSERT_TRUE(ifs.is_open(), "Read file %s failed.", real_path.c_str());
   GE_MAKE_GUARD(close_ifs, [&ifs]() { ifs.close(); });
   (void)ifs.seekg(0, std::ifstream::end);
-  const size_t act_file_len = static_cast<size_t>(ifs.tellg());
+  const std::streamoff file_size = static_cast<std::streamoff>(ifs.tellg());
+  GE_ASSERT_TRUE(file_size >= 0, "Get file size failed, path:%s", real_path.c_str());
+  const size_t act_file_len = static_cast<size_t>(file_size);
   GE_ASSERT_TRUE((offset <= (SIZE_MAX - data_len)) && ((offset + data_len) <= act_file_len),
                  "Offset add length overflow size_t or file length");
   ifs.clear();
@@ -215,7 +217,13 @@ ge::graphStatus GetBinFromFile(const std::string &path, ge::char_t *buffer, size
   }
 
   (void)ifs.seekg(0, std::ifstream::end);
-  const size_t len = static_cast<size_t>(ifs.tellg());
+  const std::streamoff file_size = static_cast<std::streamoff>(ifs.tellg());
+  if (file_size < 0) {
+    GELOGE(ge::GRAPH_FAILED, "Get file size failed, file_path[%s].", path.c_str());
+    ifs.close();
+    return ge::GRAPH_FAILED;
+  }
+  const size_t len = static_cast<size_t>(file_size);
   (void)ifs.seekg(0, std::ifstream::beg);
   if (len != data_len) {
     REPORT_INNER_ERR_MSG("E18888", "Bin length[%zu] is not equal to defined length[%zu], file_path[%s].", len, data_len,
