@@ -23,7 +23,7 @@ template<typename T>  static std::unique_ptr<uint8_t[]> Create(const size_t capa
 
 ## Return Value
 
-Pointer to this instance.
+Returns a `std::unique_ptr<uint8_t[]>` that owns a contiguous memory block. A `ContinuousVector` instance is initialized at the beginning of the block; obtain its address with `get()` and cast it to `ContinuousVector *`. The instance and its element storage remain valid while the returned holder is alive.
 
 ## Constraints
 
