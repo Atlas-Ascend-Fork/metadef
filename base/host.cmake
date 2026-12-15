@@ -175,6 +175,7 @@ add_custom_command(
         COMMAND echo "Generating stub files."
         && ${HI_PYTHON} ${METADEF_DIR}/tests/stub/gen_stubapi.py ${CMAKE_CURRENT_BINARY_DIR} ${STUB_HEADER_LIST}
         && echo "Generating stub files end."
+    DEPENDS ${METADEF_DIR}/tests/stub/gen_stubapi.py ${STUB_HEADER_LIST}
 )
 
 add_custom_target(opp_registry_stub DEPENDS ${STUB_SRC_LIST})
@@ -349,6 +350,7 @@ add_custom_command(
     COMMAND echo "Generating stub files."
             && ${HI_PYTHON} ${METADEF_DIR}/tests/stub/gen_stubapi.py ${CMAKE_CURRENT_BINARY_DIR} ${STUB_HEADER_LIST}
             && echo "Generating stub files end."
+    DEPENDS ${METADEF_DIR}/tests/stub/gen_stubapi.py ${STUB_HEADER_LIST}
 )
 
 add_custom_target(metadef_stub DEPENDS ${STUB_SRC_LIST})
@@ -484,6 +486,7 @@ add_custom_command(
         COMMAND echo "Generating stub files."
         && ${HI_PYTHON} ${METADEF_DIR}/tests/stub/gen_stubapi.py ${CMAKE_CURRENT_BINARY_DIR} ${STUB_HEADER_LIST_EXE_GRAPH}
         && echo "Generating stub files end."
+    DEPENDS ${METADEF_DIR}/tests/stub/gen_stubapi.py ${STUB_HEADER_LIST_EXE_GRAPH}
 )
 
 add_custom_target(exe_graph_stub DEPENDS ${STUB_SRC_LIST_EXE_GRAPH})

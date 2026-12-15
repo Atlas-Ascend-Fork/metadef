@@ -4,7 +4,8 @@
 
 ## Function
 
-Sets the stride value of the specified **idx** axis.
+Writes a stride value to the specified axis slot. The rank is managed by
+`SetDimNum` and `AppendStride`.
 
 ## Function Prototype
 
@@ -16,7 +17,7 @@ void SetStride(size_t idx, const int64_t stride)
 
 |Parameter|Input/Output|Description|
 |--|--|--|
-|idx|Input|Index of the dimension. The caller must ensure that the index is valid.|
+|idx|Input|Zero-based axis index. Valid indices are less than `kMaxDimNum`.|
 |stride|Input|Stride set for the **idx** axis.|
 
 ## Return Value
@@ -25,11 +26,15 @@ None
 
 ## Constraints
 
-The caller must ensure that the index is valid.
+Use `SetDimNum` to include a stride written beyond the current rank, or use
+`AppendStride` to add the next stride and increment the rank in one call.
 
 ## Example
 
 ```cpp
-Stride stride0({3, 256, 256});
-stride0.SetStride(0U, 1); // 1,256,256
+gert::Stride stride({32});
+stride.SetStride(1U, 1);
+auto rank_before = stride.GetDimNum(); // 1
+stride.SetDimNum(2U);
+auto rank_after = stride.GetDimNum(); // 2
 ```

@@ -29,7 +29,8 @@ The library files are located in the `${INSTALL_DIR}/lib64/` directory. Replace 
 | exe_graph/runtime/op_execute_launch_context.h | Context for the launch phase of two-phase operator execution. | Header-only; primary consumption library: **libmetadef.so**/**libexe_graph.so** |
 | exe_graph/runtime/storage_format.h | Tensor storage format and extended sub-format. | Header-only; primary consumption library: **libmetadef.so**/**libexe_graph.so** |
 | exe_graph/runtime/stride.h | Description of the stride of each tensor dimension. | Header-only; primary consumption library: **libmetadef.so**/**libexe_graph.so** |
-| exe_graph/runtime/tensor.h | Aggregated object of runtime tensor, storage shape, and tensor data. | Header-only; primary consumption library: **libmetadef.so**/**libexe_graph.so** |
+| exe_graph/runtime/tensor.h | Deprecated compatibility header; use `exe_graph/runtime/runtime_tensor.h`. | Header-only; primary consumption library: **libmetadef.so**/**libexe_graph.so** |
+| exe_graph/runtime/runtime_tensor.h | Runtime tensor, storage shape, and tensor data aggregation APIs. | Header-only; primary consumption library: **libmetadef.so**/**libexe_graph.so** |
 | exe_graph/runtime/continuous_vector.h | Variable-length vector container on contiguous memory. | Header-only; primary consumption library: **libmetadef.so**/**libexe_graph.so** |
 | exe_graph/runtime/exe_res_generation_context.h | Context for generating execution resources, streams, and synchronization resources. | Header-only; primary consumption library: **libmetadef.so**/**libexe_graph.so** |
 | exe_graph/runtime/infer_shape_context.h | Context for operator shape inference. | Header-only; primary consumption library: **libmetadef.so**/**libexe_graph.so** |
