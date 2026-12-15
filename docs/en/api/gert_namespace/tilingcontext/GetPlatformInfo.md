@@ -37,7 +37,6 @@ ge::graphStatus TilingXXX(gert::TilingContext* context) {
     auto ascendcPlatform = platform_ascendc::PlatformAscendC(platformInfo);
     auto coreNum = ascendcPlatform.GetCoreNum();
     // ... Design the tiling strategy based on the core quantity.
-    context->SetBlockDim(coreNum);
-    return ret;
+    return context->SetBlockDim(coreNum);
 }
 ```
