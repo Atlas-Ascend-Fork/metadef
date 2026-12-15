@@ -28,4 +28,4 @@ OpTilingParseContextBuilder &InputTensorDesc(size_t index, ge::DataType dtype, g
 
 ## Constraints
 
-Before calling the **Build** method, you must call **InputTensorDesc** to set the tensor description information; otherwise, the constructed **TilingParserContext** will contain undefined data.
+Before calling the **Build** method, you must call **InputTensorDesc** to set the tensor description information; otherwise, the constructed **TilingParseContext** will contain undefined data.

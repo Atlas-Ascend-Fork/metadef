@@ -28,4 +28,4 @@ OpTilingParseContextBuilder &OutputTensorDesc(size_t index, ge::DataType dtype, 
 
 ## Constraints
 
-Before calling the **Build** method, you must call this API; otherwise, the constructed **TilingParserContext** will contain undefined data.
+Before calling the **Build** method, you must call this API; otherwise, the constructed **TilingParseContext** will contain undefined data.
