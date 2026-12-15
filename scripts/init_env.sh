@@ -23,12 +23,13 @@ WGET_OPTS=()
 
 log_info()  { echo -e "${GREEN}[INFO]${NC} $1"; }
 log_warn()  { echo -e "${YELLOW}[WARN]${NC} $1"; }
-log_error() { echo -e "${RED}[ERROR]${NC} $1"; }
+log_error() { echo -e "${RED}[ERROR]${NC} $1" >&2; }
 
 check_command() { command -v "$1" &>/dev/null; }
 
 get_arch() {
-    local arch=$(uname -m)
+    local arch
+    arch=$(uname -m) || return 1
     case $arch in
         x86_64) echo "x86_64" ;;
         aarch64) echo "aarch64" ;;
@@ -38,13 +39,15 @@ get_arch() {
 
 get_cann_url() {
     local base_url="https://ascend.devcloud.huaweicloud.com/artifactory/cann-run-mirror/software/master"
-    local latest_dir=$(wget -q "${WGET_OPTS[@]}" -O - "$base_url/" | \
+    local latest_dir
+    latest_dir=$(wget -q "${WGET_OPTS[@]}" -O - "$base_url/" | \
                         grep -Eo '>[0-9]{17,}/<' | \
                         tr -d '></' | \
                         sort -r | \
                         head -n 1)
     if [[ -z "$latest_dir" ]]; then
         log_error "Get cann url failed."
+        return 1
     fi
     log_info "CANN timestamp: ${latest_dir}" >&2
     echo "${base_url}/${latest_dir}"
@@ -64,8 +67,10 @@ download_package() {
 install_cann() {
     log_info "Start CANN installation..."
 
-    local arch=$(get_arch)
-    local cann_url=$(get_cann_url)
+    local arch
+    arch=$(get_arch) || return 1
+    local cann_url
+    cann_url=$(get_cann_url) || return 1
 
     CANN_VERSION=$(wget -q "${WGET_OPTS[@]}" -O - "${cann_url}/" | \
                     grep -Eo "Ascend-cann-toolkit_[^_]+_linux-${arch}\.run" | \
