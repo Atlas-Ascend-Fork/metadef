@@ -27,7 +27,8 @@
 | exe_graph/runtime/op_execute_launch_context.h | 两阶段算子Launch阶段上下文。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
 | exe_graph/runtime/storage_format.h | Tensor存储Format与扩展子格式。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
 | exe_graph/runtime/stride.h | Tensor各维步长描述。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
-| exe_graph/runtime/tensor.h | Runtime Tensor、StorageShape和TensorData聚合对象。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
+| exe_graph/runtime/tensor.h | 已弃用的兼容头文件，请使用 `exe_graph/runtime/runtime_tensor.h`。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
+| exe_graph/runtime/runtime_tensor.h | Runtime Tensor、StorageShape和TensorData聚合接口。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
 | exe_graph/runtime/continuous_vector.h | 连续内存上的变长向量容器。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
 | exe_graph/runtime/exe_res_generation_context.h | 执行资源、Stream和同步资源生成上下文。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
 | exe_graph/runtime/infer_shape_context.h | 算子Shape推导上下文。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
