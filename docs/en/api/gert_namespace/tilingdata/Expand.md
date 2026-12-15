@@ -32,5 +32,5 @@ The total size after expansion must not exceed the maximum capacity of **TilingD
 auto td_buf = TilingData::CreateCap(100U);
 auto td = reinterpret_cast<TilingData *>(td_buf.get());
 auto ptr = td->Expand(64U);
-size_t cap = td->GetCapacity(); // 64U
+size_t cap = td->GetCapacity(); // 100U
 ```
