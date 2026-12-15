@@ -4,7 +4,8 @@
 
 ## Function
 
-Sets the dimension value of a specific axis.
+Writes a dimension value to the specified axis slot. The shape rank is managed
+by `SetDimNum` and `AppendDim`.
 
 ## Function Prototype
 
@@ -16,7 +17,7 @@ void SetDim(size_t idx, const int64_t dim_value)
 
 |Parameter|Input/Output|Description|
 |--|--|--|
-|idx|Input|Index of **dim**. Callers must ensure that the index is valid.|
+|idx|Input|Zero-based axis index. Valid indices are less than `kMaxDimNum`.|
 |dim_value|Input|Dimension value to set for the axis specified by **idx**.|
 
 ## Return Value
@@ -25,11 +26,15 @@ None
 
 ## Constraints
 
-Callers must ensure that the index is valid.
+Use `SetDimNum` to include a dimension written beyond the current rank, or use
+`AppendDim` to add the next dimension and increment the rank in one call.
 
 ## Example
 
 ```cpp
-Shape shape0({3, 256, 256});
-shape0.SetDim(0U, 1); // 1,256,256
+gert::Shape shape({2});
+shape.SetDim(1U, 3);
+auto rank_before = shape.GetDimNum(); // 1
+shape.SetDimNum(2U);
+auto size = shape.GetShapeSize(); // 6
 ```
