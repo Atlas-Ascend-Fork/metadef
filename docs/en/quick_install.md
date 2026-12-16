@@ -44,7 +44,7 @@ For Ascend driver and firmware download and installation on host machine, refer 
 
 2.**Download Image**
 
-- Step 1: Log in to host machine as root user. Ensure Docker engine is installed on host machine (version 1.11.2 or above).
+- Step 1: Log in to host machine as root user. Ensure Docker Engine and CLI version 18.06 or above are installed on the host machine.
 - Step 2: Pull pre-integrated CANN software package and development-required dependency image from [Ascend Image Repository](https://www.hiascend.com/developer/ascendhub/detail/17da20d1c2b6493cb38765adeba85884). Commands below, select according to actual architecture (using Atlas A2 series products as example, compilation-only scenario does not need attention):
 
     ```bash

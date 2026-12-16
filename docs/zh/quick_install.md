@@ -44,7 +44,7 @@
 
 2.**下载镜像**
 
-- 步骤1：以root用户登录宿主机。确保宿主机已安装Docker引擎（版本1.11.2及以上）。
+- 步骤1：以root用户登录宿主机。确保宿主机已安装Docker引擎和CLI，版本为18.06及以上。
 - 步骤2：从[昇腾镜像仓库](https://www.hiascend.com/developer/ascendhub/detail/17da20d1c2b6493cb38765adeba85884)拉取已预集成CANN软件包及开发所需依赖的镜像。命令如下，请根据实际架构选择（以Atlas A2系列产品为例，仅编译场景无需关注）：
 
     ```bash
