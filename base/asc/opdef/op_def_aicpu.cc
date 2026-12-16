@@ -9,9 +9,14 @@
  */
 #include "register/op_def.h"
 #include "base/asc/opdef/op_def_impl.h"
+#include "common/ge_common/debug/ge_log.h"
 
 namespace ops {
 OpAICPUDef::OpAICPUDef() : impl_(new (std::nothrow) OpAICPUDefImpl) {
+  if (impl_ == nullptr) {                                            // LCOV_EXCL_LINE
+    GELOGE(ge::GRAPH_FAILED, "Failed to allocate OpAICPUDefImpl.");  // LCOV_EXCL_LINE
+    return;                                                          // LCOV_EXCL_LINE
+  }
   this->Engine("DNN_VM_AICPU")
       .FlagPartial(false)
       .ComputeCost("100")
@@ -23,6 +28,10 @@ OpAICPUDef::OpAICPUDef() : impl_(new (std::nothrow) OpAICPUDefImpl) {
 }
 
 OpAICPUDef::OpAICPUDef(const OpAICPUDef &aicpu_config) : impl_(new (std::nothrow) OpAICPUDefImpl) {
+  if (impl_ == nullptr || aicpu_config.impl_ == nullptr) {
+    GELOGE(ge::GRAPH_FAILED, "Invalid OpAICPUDef implementation in copy construction.");
+    return;
+  }
   this->impl_->cfg_keys = aicpu_config.impl_->cfg_keys;
   this->impl_->cfg_info = aicpu_config.impl_->cfg_info;
 }
@@ -30,13 +39,18 @@ OpAICPUDef::OpAICPUDef(const OpAICPUDef &aicpu_config) : impl_(new (std::nothrow
 OpAICPUDef::~OpAICPUDef() = default;
 
 OpAICPUDef &OpAICPUDef::operator=(const OpAICPUDef &aicpu_def) {
-  if (this != &aicpu_def) {
+  if (this != &aicpu_def && impl_ != nullptr && aicpu_def.impl_ != nullptr) {
     *this->impl_ = *aicpu_def.impl_;
+  } else if (this != &aicpu_def) {
+    GELOGE(ge::GRAPH_FAILED, "Invalid OpAICPUDef implementation in assignment.");
   }
   return *this;
 }
 
 void OpAICPUDef::AddCfgItem(const char *key, const char *value) {
+  if (impl_ == nullptr) {
+    return;
+  }
   auto it = this->impl_->cfg_info.find(key);
   if (it == this->impl_->cfg_info.cend()) {
     this->impl_->cfg_keys.emplace_back(key);
@@ -47,14 +61,26 @@ void OpAICPUDef::AddCfgItem(const char *key, const char *value) {
 }
 
 std::vector<ge::AscendString> &OpAICPUDef::GetCfgKeys(void) {
+  static std::vector<ge::AscendString> empty;
+  if (impl_ == nullptr) {
+    return empty;
+  }
   return this->impl_->cfg_keys;
 }
 
 std::map<ge::AscendString, ge::AscendString> &OpAICPUDef::GetCfgInfo(void) {
+  static std::map<ge::AscendString, ge::AscendString> empty;
+  if (impl_ == nullptr) {
+    return empty;
+  }
   return this->impl_->cfg_info;
 }
 
 ge::AscendString &OpAICPUDef::GetConfigValue(const char *key) {
+  static ge::AscendString empty;
+  if (impl_ == nullptr) {
+    return empty;
+  }
   return this->impl_->cfg_info[key];
 }
 
