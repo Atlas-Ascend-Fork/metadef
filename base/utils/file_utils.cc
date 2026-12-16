@@ -26,6 +26,11 @@ namespace {
 constexpr int32_t kFileSuccess = 0;
 constexpr uint32_t kMaxWriteSize = 1U * 1024U * 1024U * 1024U;  // 1G
 constexpr size_t kMaxErrorStrLen = 128U;
+
+bool ReadExact(std::istream &input, char *buffer, std::streamsize size) {
+  (void)input.read(buffer, size);
+  return !input.fail() && (input.gcount() == size);
+}
 }  // namespace
 namespace metadef {
 std::string RealPath(const ge::char_t *path) {
@@ -177,7 +182,10 @@ std::unique_ptr<ge::char_t[]> GetBinDataFromFile(const std::string &path, uint32
     ifs.close();
     return nullptr;
   }
-  (void)ifs.read(reinterpret_cast<ge::char_t *>(bin_data.get()), static_cast<std::streamsize>(len));
+  data_len = 0U;
+  GE_ASSERT_TRUE(ReadExact(ifs, bin_data.get(), static_cast<std::streamsize>(len)),
+                 "Read file %s failed, expected %u bytes, got %lld.", real_path.c_str(), len,
+                 static_cast<long long>(ifs.gcount()));
   data_len = len;
   ifs.close();
   return bin_data;
@@ -200,7 +208,9 @@ std::unique_ptr<char[]> GetBinFromFile(const std::string &path, size_t offset, s
   (void)ifs.seekg(static_cast<int64_t>(offset), std::ifstream::beg);
   auto bin_data = std::unique_ptr<ge::char_t[]>(new (std::nothrow) ge::char_t[data_len]);
   GE_ASSERT_NOTNULL(bin_data, "[Allocate][Mem] Allocate mem failed");
-  (void)ifs.read(reinterpret_cast<ge::char_t *>(bin_data.get()), static_cast<int64_t>(data_len));
+  GE_ASSERT_TRUE(ReadExact(ifs, bin_data.get(), static_cast<std::streamsize>(data_len)),
+                 "Read file %s at offset %zu failed, expected %zu bytes, got %lld.", real_path.c_str(), offset,
+                 data_len, static_cast<long long>(ifs.gcount()));
   ifs.close();
   return bin_data;
 }
@@ -233,7 +243,9 @@ ge::graphStatus GetBinFromFile(const std::string &path, ge::char_t *buffer, size
     ifs.close();
     return ge::GRAPH_FAILED;
   }
-  (void)ifs.read(buffer, static_cast<std::streamsize>(len));
+  GE_CHK_BOOL_RET_STATUS(ReadExact(ifs, buffer, static_cast<std::streamsize>(len)), ge::GRAPH_FAILED,
+                         "Read file %s failed, expected %zu bytes, got %lld.", real_path.c_str(), len,
+                         static_cast<long long>(ifs.gcount()));
   ifs.close();
   return ge::GRAPH_SUCCESS;
 }

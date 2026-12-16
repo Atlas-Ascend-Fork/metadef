@@ -10,6 +10,8 @@
 
 #include "register/op_impl_registry_holder_manager.h"
 #include "register/op_impl_registry.h"
+#include <cerrno>
+#include <cstring>
 #include <fstream>
 #include "common/ge_common/debug/ge_log.h"
 #include "inc/graph/utils/file_utils.h"
@@ -58,7 +60,7 @@ ge::graphStatus OmOpImplRegistryHolder::CreateOmOppDir(std::string &opp_dir) con
 
     const std::string file_path = metadef::RealPath(path_env);
     if (file_path.empty()) {
-      GELOGE(ge::FAILED, "[Call][RealPath] File path %s is invalid.", opp_dir.c_str());
+      GELOGE(ge::FAILED, "[Call][RealPath] File path %s is invalid.", path_env);
       return ge::GRAPH_FAILED;
     }
     opp_dir = file_path;
@@ -83,9 +85,7 @@ ge::graphStatus OmOpImplRegistryHolder::RmOmOppDir(const std::string &opp_dir) c
   }
 
   if (mmRmdir(opp_dir.c_str()) != 0) {
-    const ge::char_t *error = mmDlerror();
-    error = (error == nullptr) ? "" : error;
-    GELOGE(ge::FAILED, "Failed to rm dir %s, errmsg: %s", opp_dir.c_str(), error);
+    GELOGE(ge::FAILED, "Failed to rm dir %s, errmsg: %s", opp_dir.c_str(), strerror(errno));
     return ge::GRAPH_FAILED;
   }
 

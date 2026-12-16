@@ -9,12 +9,15 @@
  */
 
 #include <string.h>
+#include <algorithm>
 #include <cstdio>
 #include <fstream>
 #include <limits>
+#include <locale>
 #include "graph/utils/file_utils.h"
 #include <gtest/gtest.h>
 #include "graph/debug/ge_util.h"
+#include "common/ge_common/scope_guard.h"
 
 namespace metadef {
 class UtestFileUtils : public testing::Test {
@@ -83,6 +86,57 @@ TEST_F(UtestFileUtils, GetBinFileFromFileSuccess) {
   ASSERT_EQ(so_data.get()[2], '3');
 
   system(("rm -f " + so_bin).c_str());
+}
+
+namespace {
+// Make a file containing CRLF supply one fewer byte to read() than its on-disk size.
+class SkipCarriageReturns : public std::codecvt<char, char, std::mbstate_t> {
+  bool do_always_noconv() const noexcept override {
+    return false;
+  }
+  int do_encoding() const noexcept override {
+    return 0;
+  }
+  result do_in(state_type &, const char *from, const char *from_end, const char *&from_next, char *to, char *to_end,
+               char *&to_next) const override {
+    from_next = from + std::min(from_end - from, to_end - to);
+    to_next = std::remove_copy(from, from_next, to, '\r');
+    return (from_next == from_end) ? ok : partial;
+  }
+};
+}  // namespace
+
+TEST_F(UtestFileUtils, BinaryReadersRejectShortRead) {
+  const char path[] = "file_utils_short_read.bin";
+  ASSERT_TRUE(std::ofstream(path, std::ios::binary) << "a\r\nb");
+  GE_MAKE_GUARD(remove_file, [&path]() { (void)std::remove(path); });
+  const auto previous = std::locale::global(std::locale(std::locale(), new SkipCarriageReturns));
+  GE_MAKE_GUARD(restore_locale, [&previous]() { (void)std::locale::global(previous); });
+
+  uint32_t file_len = 99U;
+  EXPECT_EQ(GetBinDataFromFile(path, file_len), nullptr);
+  EXPECT_EQ(file_len, 0U);
+  EXPECT_EQ(GetBinFromFile(path, 0U, 4U), nullptr);
+  // Seeking to a nonzero offset fails with this variable-width encoding, even for an empty range.
+  EXPECT_EQ(GetBinFromFile(path, 1U, 0U), nullptr);
+  char buffer[4] = {};
+  size_t buffer_len = sizeof(buffer);
+  EXPECT_EQ(GetBinFromFile(path, buffer, buffer_len), ge::GRAPH_FAILED);
+}
+
+TEST_F(UtestFileUtils, BinaryReadersAcceptEmptyFile) {
+  const char path[] = "file_utils_empty.bin";
+  ASSERT_TRUE(std::ofstream(path, std::ios::binary));
+  GE_MAKE_GUARD(remove_file, [&path]() { (void)std::remove(path); });
+
+  uint32_t file_len = 99U;
+  EXPECT_NE(GetBinDataFromFile(path, file_len), nullptr);
+  EXPECT_EQ(file_len, 0U);
+  EXPECT_NE(GetBinFromFile(path, 0U, 0U), nullptr);
+  char buffer = 'x';
+  size_t buffer_len = 0U;
+  EXPECT_EQ(GetBinFromFile(path, &buffer, buffer_len), ge::GRAPH_SUCCESS);
+  EXPECT_EQ(buffer, 'x');
 }
 
 TEST_F(UtestFileUtils, GetBinDataFromFileRejectsSizeOverflow) {

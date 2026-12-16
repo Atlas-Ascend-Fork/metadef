@@ -50,14 +50,6 @@ ge::graphStatus AppendConvertedAttrVal(const RuntimeAttrs *attrs, const size_t a
 ## 调用示例
 
 ```cpp
-auto td_buf = TilingData::CreateCap(100U);
-auto td = reinterpret_cast<TilingData *>(td_buf.get());
-
-auto holder = BuildTestContext();
-auto context = holder.GetContext<TilingContext>();
-auto ret = td->AppendConvertedAttrVal(context->GetAttrs(), 1, AttrDataType::kString, AttrDataType::kString)
-
-
 FakeKernelContextHolder BuildTestContext() {
   auto holder = gert::KernelRunContextFaker()
                     .NodeIoNum(1, 1)
@@ -74,4 +66,11 @@ FakeKernelContextHolder BuildTestContext() {
                     .Build();
   return holder;
 }
+
+auto td_buf = TilingData::CreateCap(100U);
+auto td = reinterpret_cast<TilingData *>(td_buf.get());
+
+auto holder = BuildTestContext();
+auto context = holder.GetContext<TilingContext>();
+auto ret = td->AppendConvertedAttrVal(context->GetAttrs(), 1, AttrDataType::kString, AttrDataType::kString);
 ```

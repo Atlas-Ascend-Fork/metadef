@@ -193,14 +193,14 @@ REGISTER_TILING_DATA_CLASS(MaxPool, MaxPoolTilingData)
   void set_##field_name(data_type field_name) {                                                             \
     field_name##_ = field_name;                                                                             \
     if (data_ptr_ != nullptr) {                                                                             \
-      *((data_type *)(data_ptr_ + field_name##_offset_)) = field_name;                                      \
+      *(reinterpret_cast<data_type *>(data_ptr_ + field_name##_offset_)) = field_name;                      \
     }                                                                                                       \
   }                                                                                                         \
   data_type get_##field_name() {                                                                            \
     if (data_ptr_ == nullptr) {                                                                             \
       return field_name##_;                                                                                 \
     }                                                                                                       \
-    return *((data_type *)(data_ptr_ + field_name##_offset_));                                              \
+    return *(reinterpret_cast<data_type *>(data_ptr_ + field_name##_offset_));                              \
   }                                                                                                         \
                                                                                                             \
  private:                                                                                                   \
@@ -212,7 +212,7 @@ REGISTER_TILING_DATA_CLASS(MaxPool, MaxPoolTilingData)
  public:                                                                                                             \
   void set_##field_name(arr_type *field_name) {                                                                      \
     auto offset = field_name##_offset_;                                                                              \
-    if (data_ptr_ + offset == (uint8_t *)field_name) {                                                               \
+    if (data_ptr_ + offset == reinterpret_cast<uint8_t *>(field_name)) {                                             \
       return;                                                                                                        \
     }                                                                                                                \
     const auto err_t = memcpy_s(data_ptr_ + offset, data_size_ - offset, field_name, (arr_size) * sizeof(arr_type)); \
@@ -221,7 +221,7 @@ REGISTER_TILING_DATA_CLASS(MaxPool, MaxPoolTilingData)
     }                                                                                                                \
   }                                                                                                                  \
   arr_type *get_##field_name() {                                                                                     \
-    return (arr_type *)(data_ptr_ + field_name##_offset_);                                                           \
+    return reinterpret_cast<arr_type *>(data_ptr_ + field_name##_offset_);                                           \
   }                                                                                                                  \
                                                                                                                      \
  private:                                                                                                            \
@@ -236,7 +236,7 @@ REGISTER_TILING_DATA_CLASS(MaxPool, MaxPoolTilingData)
  private:                                                                                                              \
   size_t field_name##_offset_ =                                                                                        \
       FieldHandler("struct", #field_name, #struct_type, StructSizeInfoBase::GetInstance().GetStructSize(#struct_type), \
-                   (void *)&field_name, #field_name "PH");                                                             \
+                   reinterpret_cast<void *>(&field_name), #field_name "PH");                                           \
   uint8_t field_name##_reserve_buf_[16] = {0};
 
 #define END_TILING_DATA_DEF \
