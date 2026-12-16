@@ -200,16 +200,22 @@ main() {
     if [[ "X$ENABLE_METADEF_COV" = "Xon" ]]; then
       echo "Generating coverage statistics, please wait..."
       cd "${BASEPATH}"
-      rm -rf ${BASEPATH}/cov
-      mk_dir ${BASEPATH}/cov
-      source ${BASEPATH}/scripts/support_multiple_versions_of_lcov.sh
+      source "${BASEPATH}/scripts/support_multiple_versions_of_lcov.sh"
+      local lcov_flags
+      lcov_flags=$(add_lcov_ops_by_major_version 2 "--ignore-errors empty") || return 1
+      local -a lcov_args=()
+      if [[ -n "$lcov_flags" ]]; then
+        read -r -a lcov_args <<< "$lcov_flags"
+      fi
+      rm -rf "${BASEPATH}/cov"
+      mk_dir "${BASEPATH}/cov"
       lcov -c \
         -d ${BUILD_RELATIVE_PATH}/base/CMakeFiles/metadef.dir \
         -d ${BUILD_RELATIVE_PATH}/base/CMakeFiles/opp_registry.dir \
         -d ${BUILD_RELATIVE_PATH}/base/CMakeFiles/tilingdata_base.dir \
         -d ${BUILD_RELATIVE_PATH}/base/CMakeFiles/exe_graph.dir \
         -d ${BUILD_RELATIVE_PATH}/base/CMakeFiles/rt2_registry_objects.dir \
-        -o cov/tmp.info $(add_lcov_ops_by_major_version 2 "--ignore-errors empty")
+        -o cov/tmp.info "${lcov_args[@]}"
       lcov -r cov/tmp.info '/usr/*' -o cov/coverage.info
       genhtml cov/coverage.info -o cov/html
     fi
