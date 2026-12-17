@@ -12,6 +12,7 @@
 #include <vector>
 #include <string>
 #include "register/op_def_registry.h"
+#include "base/asc/opdef/op_def_impl.h"
 
 namespace ops {
 
@@ -111,6 +112,49 @@ TEST_F(OpDefAICoreUT, AICoreTest) {
   opHostCPUDef.ExtendCfgInfo("opInfo.opsFlagHost", "OPS_FLAG_OPEN");
   auto &cfgInfoHost = opHostCPUDef.GetCfgInfo();
   EXPECT_EQ(cfgInfoHost["opInfo.opsFlagHost"], "OPS_FLAG_OPEN");
+}
+
+template <typename T>
+class OpCpuDefUT : public testing::Test {};
+
+using CpuDefTypes = testing::Types<OpAICPUDef, OpHostCPUDef>;
+TYPED_TEST_SUITE(OpCpuDefUT, CpuDefTypes);
+
+TYPED_TEST(OpCpuDefUT, CopyAndAssignmentPreserveIndependentConfiguration) {
+  TypeParam source;
+  source.ExtendCfgInfo("test.key", "original");
+  TypeParam copy(source);
+  TypeParam assigned;
+  assigned = source;
+  source.ExtendCfgInfo("test.key", "changed");
+  EXPECT_EQ(copy.GetConfigValue("test.key"), "original");
+  EXPECT_EQ(assigned.GetConfigValue("test.key"), "original");
+  EXPECT_EQ(copy.GetCfgKeys(), assigned.GetCfgKeys());
+  EXPECT_EQ(copy.GetCfgInfo(), assigned.GetCfgInfo());
+  assigned = assigned;
+  EXPECT_EQ(assigned.GetConfigValue("test.key"), "original");
+}
+
+TYPED_TEST(OpCpuDefUT, NullImplementationDoesNotDereferenceOrOverwriteConfiguration) {
+  TypeParam invalid;
+  invalid.impl_.reset();
+  EXPECT_EQ(&invalid.ExtendCfgInfo("test.key", "ignored"), &invalid);
+  EXPECT_TRUE(invalid.GetCfgKeys().empty());
+  EXPECT_TRUE(invalid.GetCfgInfo().empty());
+  EXPECT_STREQ(invalid.GetConfigValue("test.key").GetString(), "");
+
+  TypeParam copy(invalid);
+  EXPECT_TRUE(copy.GetCfgKeys().empty());
+  EXPECT_TRUE(copy.GetCfgInfo().empty());
+
+  TypeParam valid;
+  valid.ExtendCfgInfo("test.key", "preserved");
+  valid = invalid;
+  EXPECT_EQ(valid.GetConfigValue("test.key"), "preserved");
+  invalid = valid;
+  EXPECT_EQ(invalid.impl_, nullptr);
+  invalid = invalid;
+  EXPECT_EQ(invalid.impl_, nullptr);
 }
 
 }  // namespace
