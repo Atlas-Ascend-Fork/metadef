@@ -16,11 +16,11 @@ size_t *GetWorkspaceSizes(const size_t workspace_count)
 
 |Parameter|Input/Output|Description|
 |--|--|--|
-|workspace_count|Input|Number of workspaces. The value must not exceed the number of workspaces returned by **GetWorkspaceNum**. If it is exceeded, a null pointer is returned.|
+|workspace_count|Input|Requested number of workspaces, up to the capacity of the workspace-size buffer. `GetWorkspaceNum()` reports the current count.|
 
 ## Return Value
 
-Pointer to the workspace sizes.
+On success, sets the current workspace count to `workspace_count` and returns a writable pointer to the workspace sizes. Returns `nullptr` if the buffer is absent or the requested count exceeds its capacity.
 
 ## Constraints
 
