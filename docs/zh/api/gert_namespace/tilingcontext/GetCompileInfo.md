@@ -25,13 +25,15 @@ const void *GetCompileInfo() const
 
 |参数|说明|
 |--|--|
-|T|模板参数，CompileInfo的类型。|
+|T|模板参数，必须与实际的 CompileInfo 类型一致。|
 
 ## 返回值说明
 
-**template\<typename T\> const T \*GetCompileInfo\(\) const；**返回一个指定类型T的CompileInfo的指针。
+- 模板重载返回 `const T *`，根据调用方指定的类型转换指针。
 
-**const void \*GetCompileInfo\(\) const；**返回一个任意类型的CompileInfo的指针。
+- 无模板参数的重载返回 `const void *`。
+
+两个重载在计算节点信息缺失、CompileInfo 输入槽缺失或槽内指针为空时均返回 `nullptr`。
 
 ## 约束说明
 
