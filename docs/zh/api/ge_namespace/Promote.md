@@ -29,7 +29,7 @@ class Promote {
 
 ## 返回值
 
-无。
+Syms()返回包含参与类型提升的符号名的`std::vector<const char *>`。
 
 ## 异常处理
 
