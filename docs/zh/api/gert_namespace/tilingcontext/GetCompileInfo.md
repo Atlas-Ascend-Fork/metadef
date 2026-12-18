@@ -25,15 +25,15 @@ const void *GetCompileInfo() const
 
 |参数|说明|
 |--|--|
-|T|模板参数，必须与实际的 CompileInfo 类型一致。|
+|T|模板参数，必须与实际的CompileInfo类型一致。|
 
 ## 返回值说明
 
-- 模板重载返回 `const T *`，根据调用方指定的类型转换指针。
+- 模板重载返回`const T *`，根据调用方指定的类型转换指针。
 
-- 无模板参数的重载返回 `const void *`。
+- 无模板参数的重载返回`const void *`。
 
-两个重载在计算节点信息缺失、CompileInfo 输入槽缺失或槽内指针为空时均返回 `nullptr`。
+两个重载在计算节点信息缺失、CompileInfo输入槽缺失或槽内指针为空时均返回`nullptr`。
 
 ## 约束说明
 

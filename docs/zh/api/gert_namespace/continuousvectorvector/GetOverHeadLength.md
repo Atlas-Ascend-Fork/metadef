@@ -18,7 +18,7 @@ static size_t GetOverHeadLength(const size_t capacity)
 
 ## 返回值说明
 
-数据描述信息的长度（字节）。当 `capacity` 为 `0` 时，返回 `sizeof(ContinuousVectorVector)`。计算偏移表大小或总长度时发生整数溢出，则返回 `0`。
+数据描述信息的长度（字节）。当`capacity`为`0`时，返回`sizeof(ContinuousVectorVector)`。计算偏移表大小或总长度时发生整数溢出，则返回`0`。
 
 ## 约束说明
 
