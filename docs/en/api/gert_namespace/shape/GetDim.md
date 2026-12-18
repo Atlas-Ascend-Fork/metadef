@@ -20,7 +20,7 @@ int64_t GetDim(const size_t idx) const
 
 ## Return Value
 
-**dim** value. When **idx\** is greater than or equal to **kMaxDimNum**, \`kInvalidDimValue\` is returned. **kInvalidDimValue** indicates an invalid dimension value.
+**dim** value. When **idx** is greater than or equal to **Shape::kMaxDimNum**, `kInvalidDimValue` is returned. **kInvalidDimValue** indicates an invalid dimension value.
 
 ```cpp
 int64_t kInvalidDimValue = -9223372036854775808;
@@ -28,12 +28,14 @@ int64_t kInvalidDimValue = -9223372036854775808;
 
 ## Constraints
 
-The caller must ensure that the index is valid, that is, **idx** < **kMaxDimNum**.
+The caller must ensure that the index is valid: use `idx < GetDimNum()` to read an existing axis. **Shape::kMaxDimNum** is the storage capacity and is used by `GetDim()` only as the threshold for returning `kInvalidDimValue`.
 
 ## Example
 
 ```cpp
-Shape shape0({3, 256, 256});
+#include "exe_graph/runtime/shape.h"
+
+gert::Shape shape0({3, 256, 256});
 auto dim0 = shape0.GetDim(0); // 3
-auto invalid_dim = shape0.GetDim(kMaxDimNum); // kInvalidDimValue
+auto invalid_dim = shape0.GetDim(gert::Shape::kMaxDimNum); // kInvalidDimValue
 ```

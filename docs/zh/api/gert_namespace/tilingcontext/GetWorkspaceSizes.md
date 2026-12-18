@@ -14,11 +14,11 @@ size_t *GetWorkspaceSizes(const size_t workspace_count)
 
 |参数|输入/输出|说明|
 |--|--|--|
-|workspace_count|输入|workspace的个数，取值不超过GetWorkspaceNum返回的workspace个数。超出时，会返回空指针。|
+|workspace_count|输入|请求的 workspace 个数，不得超过 workspace 大小缓冲区的容量。`GetWorkspaceNum()` 返回当前个数。|
 
 ## 返回值说明
 
-workspace sizes指针。
+成功时更新当前 workspace 个数为 `workspace_count`，并返回可写的 workspace 大小数组指针。缓冲区未设置或请求个数超过容量时返回 `nullptr`。
 
 ## 约束说明
 

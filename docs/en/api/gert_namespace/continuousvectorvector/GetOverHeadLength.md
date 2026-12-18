@@ -20,7 +20,7 @@ static size_t GetOverHeadLength(const size_t capacity)
 
 ## Return Value
 
-Length of the data description information.
+Length of the data description information in bytes. If `capacity` is `0`, returns `sizeof(ContinuousVectorVector)`. If calculating the offset table size or the total length overflows, returns `0`.
 
 ## Constraints
 

@@ -27,13 +27,15 @@ const void *GetCompileInfo() const
 
 |Parameter|Description|
 |--|--|
-|T|Template parameter, which is of the **CompileInfo** type.|
+|T|Template parameter that must match the actual CompileInfo type.|
 
 ## Return Value
 
-**template\<typename T\> const T \*GetCompileInfo\(\) const;** Returns a pointer to a **CompileInfo** of the specified type **T**.
+- The template overload casts the pointer to `const T *` using the type supplied by the caller.
 
-**const void \*GetCompileInfo\(\) const;** Returns a pointer to a **CompileInfo** of any type.
+- The non-template overload returns `const void *`.
+
+Both overloads return `nullptr` if the compute node information is absent, the CompileInfo input slot is absent, or the slot contains a null pointer.
 
 ## Constraints
 
