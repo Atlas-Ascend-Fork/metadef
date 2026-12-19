@@ -7,7 +7,7 @@ SIMT算子获取所需的Dynamic Unified Buffer大小。
 ## 函数原型
 
 ```cpp
-uint32_t GetDynUBufSize()
+uint32_t GetDynUBufSize() const
 ```
 
 ## 参数说明
@@ -16,7 +16,7 @@ uint32_t GetDynUBufSize()
 
 ## 返回值说明
 
-返回Dynamic Unified Buffer大小，如果之前没有调用SetDynUBufSize进行设置，则返回0。
+返回Dynamic Unified Buffer大小。输出槽存在且之前没有调用SetDynUBufSize或SetLocalMemorySize成功设置时，返回初始值`0`；当TilingContext未提供对应输出槽位时，返回`std::numeric_limits<uint32_t>::max()`。
 
 ## 约束说明
 
@@ -27,6 +27,11 @@ uint32_t GetDynUBufSize()
 ```cpp
 ge::graphStatus Tiling4XXX(TilingContext* context) {
     // ...
-    auto dyn_ubuf_size = context->GetDynUBufSize();
+    const uint32_t dyn_ubuf_size = context->GetDynUBufSize();
+    if (dyn_ubuf_size == std::numeric_limits<uint32_t>::max()) {
+        return ge::GRAPH_FAILED;
+    }
+    // ...
+    return ge::GRAPH_SUCCESS;
 }
 ```
