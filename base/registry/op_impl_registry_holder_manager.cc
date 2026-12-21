@@ -327,5 +327,10 @@ OpImplRegistryHolderManager::~OpImplRegistryHolderManager() {
   if (func != nullptr) {
     func();
   }
+
+  auto *release_custom_pass_func = reinterpret_cast<void (*)()>(mmDlsym(nullptr, "ReleaseCustomPassRegInfo"));
+  if (release_custom_pass_func != nullptr) {
+    release_custom_pass_func();
+  }
 }
 }  // namespace gert
