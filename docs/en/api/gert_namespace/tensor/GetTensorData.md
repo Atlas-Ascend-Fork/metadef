@@ -1,6 +1,6 @@
 # GetTensorData
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T04:15:13.292Z pushedAt=2026-10-15T03:48:05.031Z -->
+<!-- md-trans-meta sourceCommit=3fb6f9a6ae990c4a2b4fbaae032a5dfd39042c78 translatedAt=2026-12-07T06:54:35.913Z pushedAt=2026-12-16T06:37:25.864Z nl=2 -->
 
 ## Function
 
@@ -33,5 +33,5 @@ StorageShape sh({1, 2, 3}, {1, 2, 3});
 Tensor t = {sh, {ge::FORMAT_ND, ge::FORMAT_FRACTAL_NZ, {}}, kOnHost, ge::DT_FLOAT, nullptr};
 auto a = reinterpret_cast<void *>(10);
 t.MutableTensorData() = TensorData{a, nullptr}; // Set the new tensor data.
-auto td = t.GetTensorData(); // TensorData{a, nullptr}
+const auto &td = t.GetTensorData(); // TensorData{a, nullptr}
 ```

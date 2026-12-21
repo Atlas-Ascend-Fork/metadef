@@ -1,10 +1,10 @@
 # operator==
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T03:51:32.838Z pushedAt=2026-10-15T03:48:04.979Z -->
+<!-- md-trans-meta sourceCommit=48c185c98aba5683044f36bdbb5561f1398665dd translatedAt=2026-12-07T06:43:28.890Z pushedAt=2026-12-16T06:37:25.842Z nl=2 -->
 
 ## Function
 
-Checks whether this range object is equal to another range object. Two objects are equal if the addresses of their upper and lower bounds are the same, or if the values of their upper and lower bounds are the same.
+Determines whether this range is equal to another range object. Two ranges are equal if the addresses of both endpoints are the same, or if the values of the upper and lower bounds are the same. If either endpoint is a null pointer, the two ranges are not equal unless the addresses of both endpoints are exactly the same (for example, two default-constructed ranges), and the null pointer is not dereferenced.
 
 ## Function Prototype
 
@@ -38,4 +38,10 @@ Range<int> range3(&min, &max2); // The upper bound is 1024, and the lower bound 
 
 auto ret1 = range1 == range2; // true
 auto ret2 = range1 == range3; // true
+
+Range<int> empty1; // both upper and lower bounds are nullptr
+Range<int> empty2; // both upper and lower bounds are nullptr
+auto ret3 = empty1 == empty2; // true, addresses of both endpoints are the same
+auto ret4 = empty1 == range1; // false, a null pointer endpoint exists, does not dereference
+auto ret5 = range1 == empty1; // false, reverse comparison is equally safe
 ```

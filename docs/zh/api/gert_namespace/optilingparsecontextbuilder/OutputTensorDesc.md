@@ -26,4 +26,4 @@ OpTilingParseContextBuilder对象本身，用于链式调用。
 
 ## 约束说明
 
-在调用Build方法之前，必须调用该接口，否则构造出的TilingParserContext将包含未定义数据。
+在调用Build方法之前，必须调用该接口，否则构造出的TilingParseContext将包含未定义数据。

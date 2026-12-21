@@ -1,6 +1,6 @@
 # GetExpandDimsRule
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T01:52:20.045Z pushedAt=2026-10-15T03:48:04.743Z -->
+<!-- md-trans-meta sourceCommit=101bb2c225a23de94d217ff54d2d9826fc54ba92 translatedAt=2026-12-07T06:19:08.297Z pushedAt=2026-12-16T06:37:25.775Z nl=2 -->
 
 ## Function
 
@@ -16,7 +16,7 @@ graphStatus GetExpandDimsRule(AscendString &expand_dims_rule) const
 
 |Parameter|Input/Output|Description|
 |--|--|--|
-|expand_dims_rule|Input|**expand_dims_rule** to be returned by the function, which represents dimension expansion in string form.|
+|expand_dims_rule|Output|Obtained expand_dims_rule dimension expansion rule, represented as a string. |
 
 ## Return Value
 

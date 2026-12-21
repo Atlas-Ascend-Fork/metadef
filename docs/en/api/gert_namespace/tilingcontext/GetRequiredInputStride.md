@@ -1,6 +1,6 @@
 # GetRequiredInputStride
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T04:43:50.109Z pushedAt=2026-10-15T03:48:05.090Z -->
+<!-- md-trans-meta sourceCommit=c054ff03fefc0a835b560aeaee3d69813535afe9 translatedAt=2026-12-07T06:59:34.267Z pushedAt=2026-12-16T06:37:25.879Z nl=2 -->
 
 ## Function
 
@@ -35,7 +35,11 @@ None
 
 ```cpp
 ge::graphStatus TilingForMul(TilingContext *context) {
-  auto required_input_stride_0 = *context->GetRequiredInputStride(0);
+  const auto *required_input_stride_0 = context->GetRequiredInputStride(0);
+  if (required_input_stride_0 == nullptr) {
+    return ge::GRAPH_FAILED;
+  }
+  // Use APIs such as required_input_stride_0->GetDimNum() to read the stride.
   ...
 }
 ```

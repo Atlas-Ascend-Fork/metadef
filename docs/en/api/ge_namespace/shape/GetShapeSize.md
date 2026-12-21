@@ -1,13 +1,12 @@
 # GetShapeSize
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T01:49:33.055Z pushedAt=2026-10-15T03:48:04.738Z -->
+<!-- md-trans-meta sourceCommit=cc9fb800aace0c675ee84c49c52230663f579fca translatedAt=2026-12-07T06:18:47.398Z pushedAt=2026-12-16T06:37:25.774Z nl=2 -->
 
 ## Function
 
-Obtains the product of all **dim**s in the shape. Scalar and exceptional cases
-are described in the return value.
+Obtains the product of all dims in a Shape.
 
-## Function Prototype
+## Prototype
 
 ```cpp
 int64_t GetShapeSize() const
@@ -18,15 +17,13 @@ int64_t GetShapeSize() const
 None
 
 ## Return Value
+Returns the product of all dimensions of the shape. Special cases are as follows:
 
-Returns the product of all **dim**s, with these special cases:
-
-- If any dimension is `-1` (`ge::UNKNOWN_DIM`) or `-2`
-  (`ge::UNKNOWN_DIM_NUM`), returns `-1` to indicate an unknown shape.
-- If any dimension is `0`, returns `0` to indicate an empty tensor.
-- If the shape has no dimensions, returns `0` to indicate a scalar.
-- If multiplying the dimensions overflows `int64_t`, returns `0`.
-- Otherwise, returns the product of all dimensions.
+- If the dimension value contains `-1` (`ge::UNKNOWN_DIM`) or `-2` (`ge::UNKNOWN_DIM_NUM`), `-1` is returned, indicating that the shape is unknown.
+- If the dimension value contains `0`, `0` is returned, indicating an empty tensor.
+- If the number of dimensions is `0`, `0` is returned, indicating a scalar.
+- If the product of dimensions overflows `int64_t`, `0` is returned.
+- In other cases, the product of the dimension values is returned.
 
 ## Exception Handling
 

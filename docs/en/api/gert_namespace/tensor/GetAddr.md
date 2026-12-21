@@ -1,6 +1,6 @@
 # GetAddr
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T04:10:52.256Z pushedAt=2026-10-15T03:48:05.021Z -->
+<!-- md-trans-meta sourceCommit=bca8592a0b08ba6c0e7390a9f5ff829aa5063542 translatedAt=2026-12-07T06:54:08.584Z pushedAt=2026-12-16T06:37:25.862Z nl=2 -->
 
 ## Function
 
@@ -28,10 +28,11 @@ None
 ## Example
 
 ```cpp
-Tensor tensor{{{8, 3, 224, 224}, {16, 3, 224, 224}},       // shape
-              {ge::FORMAT_ND, ge::FORMAT_FRACTAL_NZ, {}},  // format
-              kFollowing,                                  // placement
-              ge::DT_FLOAT16,                              //dt
-              nullptr};
-auto addr = tensor.GetAddr(); // &tensor + 1
+float data = 0.0F;
+Tensor tensor{{{1}, {1}},                              // shape
+              {ge::FORMAT_ND, ge::FORMAT_ND, {}},      // format
+              kOnHost,                                 // placement
+              ge::DT_FLOAT,                            // dt
+              &data};
+auto addr = tensor.GetAddr(); // &data
 ```

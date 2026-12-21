@@ -1,10 +1,10 @@
 # GetOptionalInputTensor
 
-<!-- md-trans-meta sourceCommit=e644a5b0043dce46383ff72574dad115120b2ba7 translatedAt=2026-10-09T03:14:38.997Z pushedAt=2026-10-15T03:48:04.911Z -->
+<!-- md-trans-meta sourceCommit=4c4c0874010a4cf17eda16ea896b7df8735f3029 translatedAt=2026-12-07T06:30:31.657Z pushedAt=2026-12-16T06:37:25.812Z nl=2 -->
 
 ## Function
 
-Obtains the pointer to the corresponding optional input tensor based on the input index in the operator IR prototype definition.
+Obtains the pointer to the corresponding optional input tensor based on the input index defined in the operator prototype.
 
 ## Function Prototype
 

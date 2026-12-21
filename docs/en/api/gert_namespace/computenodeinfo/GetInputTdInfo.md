@@ -1,6 +1,6 @@
 # GetInputTdInfo
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T02:33:55.704Z pushedAt=2026-10-15T03:48:04.836Z -->
+<!-- md-trans-meta sourceCommit=1f02668a8241fcd61d65d288cbd1661b31695d36 translatedAt=2026-12-07T06:24:26.268Z pushedAt=2026-12-16T06:37:25.791Z nl=2 -->
 
 ## Function
 
@@ -20,7 +20,7 @@ const CompileTimeTensorDesc *GetInputTdInfo(const size_t index) const
 
 ## Return Value
 
-Returns the tensor descriptor information of the **const** type.
+Returns the const-qualified tensor description information. When index\>=GetInputsNum(), a null pointer is returned.
 
 ## Constraints
 

@@ -1,10 +1,10 @@
 # gert\_TilingContextBuilder\_SetSimtGridDim
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T01:03:55.563Z pushedAt=2026-10-15T03:48:04.668Z -->
+<!-- md-trans-meta sourceCommit=d9ab5fe0aca34ea8acc6ea6c0ec52a4c2727be89 translatedAt=2026-12-07T06:14:00.314Z pushedAt=2026-12-16T06:37:25.766Z nl=2 -->
 
 ## Function
 
-Sets the SIMT grid dimension when constructing a **TilingContext** with **OpTilingContextBuilder**. This corresponds to the weak-symbol C API and is equivalent to **OpTilingContextBuilder::SimtGridDim**. This is a weak-symbol bridging API declared with C linkage (extern "C"), but its parameter `grid_dim` is of the C++ type `gert::Dim3`, so it can only be called from C++ code and is not a pure C API that can be called directly from C source.
+Sets the SIMT Grid dimension when constructing a **TilingContext** with **OpTilingContextBuilder**, equivalent to **OpTilingContextBuilder::SimtGridDim**. This API is a weak-symbol bridge API declared with C linkage (extern "C"), but its parameter `grid_dim` is of the C++ type `gert::Dim3`. Therefore, it can only be called from C++ code and is not a pure C API that can be called directly from C source code.
 
 ## Function Prototype
 
@@ -30,7 +30,8 @@ None
 ## Example
 
 ```cpp
+// C++ example: The prototype of this API uses gert::Dim3.
 OpTilingContextBuilder ctx_builder;
 gert::Dim3 grid_dim(4, 5);
-ret = gert_TilingContextBuilder_SetSimtGridDim(reinterpret_cast<void *>(&ctx_builder4), &grid_dim);
+auto ret = gert_TilingContextBuilder_SetSimtGridDim(reinterpret_cast<void *>(&ctx_builder), &grid_dim);
 ```

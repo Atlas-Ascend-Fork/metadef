@@ -1,6 +1,6 @@
 # CreateAicpuKfcTask
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T01:25:53.251Z pushedAt=2026-10-15T03:48:04.698Z -->
+<!-- md-trans-meta sourceCommit=b99be2e49068ca1c0c89d343121ddc0337d1beef translatedAt=2026-12-07T06:15:42.908Z pushedAt=2026-12-16T06:37:25.766Z nl=2 -->
 
 ## Function
 
@@ -42,7 +42,7 @@ graphStatus Mc2GenTaskCallback(const gert::ExeResGenerationContext *context,
   GE_ASSERT_TRUE(!stream_infos.empty());
   const int64_t attach_stream_id = stream_infos[0].stream_id;
   // Add information to the AI CPU KFC task.
-  aicpu_task->SetStreamId(attach_stream_id);
+  aicpu_task.SetStreamId(attach_stream_id);
   ...
 }
 ```

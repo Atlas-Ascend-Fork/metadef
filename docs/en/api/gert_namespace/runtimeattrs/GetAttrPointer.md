@@ -1,6 +1,6 @@
 # GetAttrPointer
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T03:54:05.625Z pushedAt=2026-10-15T03:48:04.984Z -->
+<!-- md-trans-meta sourceCommit=1f02668a8241fcd61d65d288cbd1661b31695d36 translatedAt=2026-12-07T06:43:29.170Z pushedAt=2026-12-16T06:37:25.841Z nl=2 -->
 
 ## Function
 
@@ -21,7 +21,7 @@ template<typename T>  const T *GetAttrPointer(size_t index) const
 
 ## Return Value
 
-Pointer to the attribute.
+Pointer to the attribute. A null pointer is returned when index\>=GetAttrNum().
 
 ## Constraints
 
@@ -31,5 +31,5 @@ None
 
 ```cpp
 const RuntimeAttrs * runtime_attrs = kernel_context->GetAttrs();
-const gert::ContinuousVector attr0 = runtime_attrs->GetAttrPointer<gert::ContinuousVector>(0);
+const gert::ContinuousVector *attr0 = runtime_attrs->GetAttrPointer<gert::ContinuousVector>(0);
 ```

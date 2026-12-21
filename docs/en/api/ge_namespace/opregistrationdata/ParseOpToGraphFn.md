@@ -1,6 +1,6 @@
 # ParseOpToGraphFn
 
-<!-- md-trans-meta sourceCommit=e644a5b0043dce46383ff72574dad115120b2ba7 translatedAt=2026-10-09T01:46:21.889Z pushedAt=2026-10-15T03:48:04.734Z -->
+<!-- md-trans-meta sourceCommit=88053ee2ad310cd1c12d9c205a61162fca788ff3 translatedAt=2026-12-07T06:17:18.102Z pushedAt=2026-12-16T06:37:25.771Z nl=2 -->
 
 ## Function
 
@@ -26,7 +26,7 @@ For an implementation example, see [Example](#example).
 
 ## Callback Function ParseOpToGraphFunc
 
-Users customize and implement the **ParseOpToGraphFunc** function to construct a one-to-many subgraph through IR model construction. For details about graph construction, see *[Graph Development](https://gitcode.com/cann/ge/blob/master/docs/en/user_guides/graph_dev/README.md)*.
+Users customize and implement the ParseOpToGraphFunc function to construct a one-to-many subgraph through IR model construction. For details about graph construction, see [Graph Development](https://gitcode.com/cann/ge/blob/9.3.0/docs/en/user_guides/graph_dev/README.md).
 
 The callback function prototype is defined as follows:
 
@@ -53,7 +53,7 @@ Take converting the Add operator into AddN+Abs as an example.
 The following shows an example of implementing the mapping function from the Add operator to the PartitionedCall operator:
 
 ```cpp
-Status ParseParams(const ge::Operator &op_src, ge::Operator& op_dest)
+domi::Status ParseParams(const ge::Operator &op_src, ge::Operator& op_dest)
 {
     ...
     op_dest.SetAttr("original_type", "ai.onnx::11::Add");
@@ -63,17 +63,17 @@ Status ParseParams(const ge::Operator &op_src, ge::Operator& op_dest)
 An example of the one-to-many subgraph constructor implementation is as follows:
 
 ```cpp
-static Status ParseOpToGraph(const Operator &op, Graph &graph) {
-  auto data_0 = op::Data().set_attr_index(0);
-  auto data_1 = op::Data().set_attr_index(1);
-  auto addn = op::AddN("addn_sum").create_dynamic_input_x(2)
+static domi::Status ParseOpToGraph(const ge::Operator &op, ge::Graph &graph) {
+  auto data_0 = ge::op::Data().set_attr_index(0);
+  auto data_1 = ge::op::Data().set_attr_index(1);
+  auto addn = ge::op::AddN("addn_sum").create_dynamic_input_x(2)
       .set_dynamic_input_x(0, data_0)
       .set_dynamic_input_x(1, data_1)
       .set_attr_N(2);
-  auto abs = op::Abs("abs_sum").set_input_x(addn);
-  std::vector<Operator> inputs{data_0, data_1};
-  std::vector<std::pair<Operator, std::vector<size_t>>> output_indexs;
-  output_indexs.emplace_back(abs, vector<std::size_t>{0});
+  auto abs = ge::op::Abs("abs_sum").set_input_x(addn);
+  std::vector<ge::Operator> inputs{data_0, data_1};
+  std::vector<std::pair<ge::Operator, std::vector<std::size_t>>> output_indexs;
+  output_indexs.emplace_back(abs, std::vector<std::size_t>{0});
   graph.SetInputs(inputs).SetOutputs(output_indexs);
   return domi::SUCCESS;
 }

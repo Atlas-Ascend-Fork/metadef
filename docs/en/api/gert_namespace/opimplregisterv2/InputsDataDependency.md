@@ -1,6 +1,6 @@
 # InputsDataDependency
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T03:30:02.934Z pushedAt=2026-10-15T03:48:04.938Z -->
+<!-- md-trans-meta sourceCommit=4c4c0874010a4cf17eda16ea896b7df8735f3029 translatedAt=2026-12-07T06:39:42.590Z pushedAt=2026-12-16T06:37:25.829Z nl=2 -->
 
 ## Function
 

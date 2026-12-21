@@ -1,6 +1,6 @@
 # GetRequiredInputDesc
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T03:00:46.145Z pushedAt=2026-10-15T03:48:04.891Z -->
+<!-- md-trans-meta sourceCommit=12e39e447152a46fb7696784c5612d6a1bc8e355 translatedAt=2026-12-07T06:29:30.044Z pushedAt=2026-12-16T06:37:25.809Z nl=2 -->
 
 ## Function
 
@@ -20,7 +20,7 @@ const CompileTimeTensorDesc *GetRequiredInputDesc(const size_t ir_index) const
 
 ## Return Value
 
-**CompileTimeTensorDesc** pointer. A null pointer is returned when **index** is invalid or the input is not instantiated.
+Returns a **CompileTimeTensorDesc** pointer. If index is invalid or the INPUT is not instantiated, a null pointer is returned.
 
 For the definition of **CompileTimeTensorDesc**, see [CompileTimeTensorDesc](../compiletimetensordesc/CompileTimeTensorDesc.md).
 
@@ -34,5 +34,5 @@ None
 // Assume that KernelContext *context already exists.
 auto extend_context = reinterpret_cast<ExtendedKernelContext *>(context);
 // Assume that the 0th input of the operator's IR prototype is a normal input, and there is actually one input.
-auto required_input_td = extend_context->GetRequiredInputDesc(0); // Obtain the tensor description of the 0th input.
+auto required_input_td = extend_context->GetRequiredInputDesc(0); // Obtain the tensor description of input 0.
 ```

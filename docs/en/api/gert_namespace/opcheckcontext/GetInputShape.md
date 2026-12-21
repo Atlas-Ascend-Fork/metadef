@@ -1,6 +1,6 @@
 # GetInputShape
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T03:21:59.590Z pushedAt=2026-10-15T03:48:04.922Z -->
+<!-- md-trans-meta sourceCommit=4cabb5cfcea1e3151d4108a643b4c6ad3d4af6f0 translatedAt=2026-12-07T06:37:28.766Z pushedAt=2026-12-16T06:37:25.824Z nl=2 -->
 
 ## Function
 
@@ -29,9 +29,9 @@ When using it, ensure that you do not modify the returned **StorageShape** and d
 ## Example
 
 ```cpp
-gert::StorageShape* GetInputShape(OpCheckContext* context) {
+const gert::StorageShape* GetInputShape(OpCheckContext* context) {
   int64_t index = 9;
-  gert::StorageShape* shape = context->GetInputShape(index);
+  const gert::StorageShape* shape = context->GetInputShape(index);
   ...
 }
 ```

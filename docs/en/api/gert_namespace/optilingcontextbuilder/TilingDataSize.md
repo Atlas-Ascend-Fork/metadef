@@ -1,6 +1,6 @@
 # TilingDataSize
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T03:47:02.609Z pushedAt=2026-10-15T03:48:04.970Z -->
+<!-- md-trans-meta sourceCommit=860e09c9d7f72d1f36544519a3700a0a05d36ee1 translatedAt=2026-12-07T06:42:35.125Z pushedAt=2026-12-16T06:37:25.838Z nl=2 -->
 
 ## Function
 
@@ -18,7 +18,7 @@ OpTilingContextBuilder &TilingDataSize(size_t tiling_data_size)
 
 |Parameter|Input/Output|Description|
 |--|--|--|
-|tiling_data_size|Output|Tiling data size.|
+|tiling_data_size|Input|Maximum capacity of **TilingData**, in bytes.|
 
 ## Return Value
 

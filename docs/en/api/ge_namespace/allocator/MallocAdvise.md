@@ -1,6 +1,6 @@
 # MallocAdvise
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T01:21:05.194Z pushedAt=2026-10-15T03:48:04.689Z -->
+<!-- md-trans-meta sourceCommit=9a563be1f4f90ee2d9841d78ad00053a01ec46a9 translatedAt=2026-12-07T06:13:52.091Z pushedAt=2026-12-16T06:37:25.763Z nl=2 -->
 
 ## Function
 
@@ -29,4 +29,4 @@ None
 
 ## Constraints
 
-The virtual function must be implemented by the user. If it is not implemented, it behaves the same as [Malloc](Malloc.md) by default.
+The default implementation ignores `addr` and passes `size` to [Malloc](Malloc.md). To customize how the recommended address is handled, override this API in a derived class.

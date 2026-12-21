@@ -18,34 +18,35 @@
 
 | 定义接口的头文件 | 用途 | 对应的库文件 |
 | --- | --- | --- |
-| exe_graph/runtime/tiling_context.h | Tiling函数输入、输出、属性及平台信息上下文。 | Header-only上下文；主要消费库 libmetadef.so/libexe_graph.so |
-| exe_graph/runtime/kernel_run_context.h | Kernel执行上下文的C结构定义。 | Header-only定义；主要消费库 libmetadef.so/libexe_graph.so |
-| exe_graph/runtime/shape.h | Runtime Shape维度描述与访问。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
+| exe_graph/runtime/tiling_context.h | Tiling函数输入、输出、属性及平台信息上下文。 | Header-only上下文；主要消费库libmetadef.so/libexe_graph.so |
+| exe_graph/runtime/kernel_run_context.h | Kernel执行上下文的C结构定义。 | Header-only定义；主要消费库libmetadef.so/libexe_graph.so |
+| exe_graph/runtime/shape.h | Runtime Shape维度描述与访问。 | Header-only；主要消费库libmetadef.so/libexe_graph.so |
 | exe_graph/runtime/compute_node_info.h | 执行节点、输入输出描述和编译期节点信息。 | libmetadef.so、libexe_graph.so（兼容库） |
-| exe_graph/runtime/tensor_data.h | Tensor地址、大小、Placement和数据视图。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
+| exe_graph/runtime/tensor_data.h | Tensor地址、大小、Placement和数据视图。 | Header-only；主要消费库libmetadef.so/libexe_graph.so |
 | exe_graph/runtime/op_execute_context.h | 算子执行输入、输出、Stream、Workspace上下文。 | libmetadef.so、libexe_graph.so（兼容库） |
-| exe_graph/runtime/op_execute_launch_context.h | 两阶段算子Launch阶段上下文。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
-| exe_graph/runtime/storage_format.h | Tensor存储Format与扩展子格式。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
-| exe_graph/runtime/stride.h | Tensor各维步长描述。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
-| exe_graph/runtime/tensor.h | Runtime Tensor、StorageShape和TensorData聚合对象。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
-| exe_graph/runtime/continuous_vector.h | 连续内存上的变长向量容器。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
-| exe_graph/runtime/exe_res_generation_context.h | 执行资源、Stream和同步资源生成上下文。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
-| exe_graph/runtime/infer_shape_context.h | 算子Shape推导上下文。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
+| exe_graph/runtime/op_execute_launch_context.h | 两阶段算子Launch阶段上下文。 | Header-only；主要消费库libmetadef.so/libexe_graph.so |
+| exe_graph/runtime/storage_format.h | Tensor存储Format与扩展子格式。 | Header-only；主要消费库libmetadef.so/libexe_graph.so |
+| exe_graph/runtime/stride.h | Tensor各维步长描述。 | Header-only；主要消费库libmetadef.so/libexe_graph.so |
+| exe_graph/runtime/tensor.h | 已弃用的兼容头文件，请使用`exe_graph/runtime/runtime_tensor.h`。 | Header-only；主要消费库libmetadef.so/libexe_graph.so |
+| exe_graph/runtime/runtime_tensor.h | Runtime Tensor、StorageShape和TensorData聚合接口。 | Header-only；主要消费库libmetadef.so/libexe_graph.so |
+| exe_graph/runtime/continuous_vector.h | 连续内存上的变长向量容器。 | Header-only；主要消费库libmetadef.so/libexe_graph.so |
+| exe_graph/runtime/exe_res_generation_context.h | 执行资源、Stream和同步资源生成上下文。 | Header-only；主要消费库libmetadef.so/libexe_graph.so |
+| exe_graph/runtime/infer_shape_context.h | 算子Shape推导上下文。 | Header-only；主要消费库libmetadef.so/libexe_graph.so |
 | exe_graph/runtime/infer_symbol_context.h | 算子符号化推导上下文。 | Header-only；主要消费库libmetadef.so/libexe_graph.so |
 | exe_graph/runtime/symbolic_types.h | 符号Shape和符号Tensor类型定义。 | Header-only；主要消费库libmetadef.so/libexe_graph.so |
-| exe_graph/runtime/range.h | Shape维度取值范围。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
+| exe_graph/runtime/range.h | Shape维度取值范围。 | Header-only；主要消费库libmetadef.so/libexe_graph.so |
 | exe_graph/runtime/runtime_attrs.h | Runtime属性的类型化读取接口。 | libmetadef.so、libexe_graph.so（兼容库） |
-| exe_graph/runtime/base_type.h | Runtime基础类型、常量及安全转换工具。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
-| exe_graph/runtime/expand_dims_type.h | 补维规则的保存与查询。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
-| exe_graph/runtime/infer_datatype_context.h | 算子输出数据类型推导上下文。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
-| exe_graph/runtime/infer_shape_range_context.h | 算子Shape Range推导上下文。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
-| exe_graph/runtime/context_extend.h | Kernel上下文扩展信息与链式扩展能力。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
-| exe_graph/runtime/storage_shape.h | Origin Shape与Storage Shape组合描述。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
-| exe_graph/runtime/tiling_parse_context.h | Tiling编译信息解析上下文。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
-| exe_graph/runtime/kernel_context.h | Kernel输入输出指针和上下文基类。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
+| exe_graph/runtime/base_type.h | Runtime基础类型、常量及安全转换工具。 | Header-only；主要消费库libmetadef.so/libexe_graph.so |
+| exe_graph/runtime/expand_dims_type.h | 补维规则的保存与查询。 | Header-only；主要消费库libmetadef.so/libexe_graph.so |
+| exe_graph/runtime/infer_datatype_context.h | 算子输出数据类型推导上下文。 | Header-only；主要消费库libmetadef.so/libexe_graph.so |
+| exe_graph/runtime/infer_shape_range_context.h | 算子Shape Range推导上下文。 | Header-only；主要消费库libmetadef.so/libexe_graph.so |
+| exe_graph/runtime/context_extend.h | Kernel上下文扩展信息与链式扩展能力。 | Header-only；主要消费库libmetadef.so/libexe_graph.so |
+| exe_graph/runtime/storage_shape.h | Origin Shape与Storage Shape组合描述。 | Header-only；主要消费库libmetadef.so/libexe_graph.so |
+| exe_graph/runtime/tiling_parse_context.h | Tiling编译信息解析上下文。 | Header-only；主要消费库libmetadef.so/libexe_graph.so |
+| exe_graph/runtime/kernel_context.h | Kernel输入输出指针和上下文基类。 | Header-only；主要消费库libmetadef.so/libexe_graph.so |
 | exe_graph/runtime/tiling_data.h | TilingData Buffer写入与容量管理。 | libmetadef.so、libexe_graph.so（兼容库） |
-| exe_graph/runtime/extended_kernel_context.h | 支持扩展信息的Kernel/Tiling执行上下文。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
-| exe_graph/runtime/op_execute_prepare_context.h | 两阶段算子Prepare阶段上下文。 | Header-only；主要消费库 libmetadef.so/libexe_graph.so |
+| exe_graph/runtime/extended_kernel_context.h | 支持扩展信息的Kernel/Tiling执行上下文。 | Header-only；主要消费库libmetadef.so/libexe_graph.so |
+| exe_graph/runtime/op_execute_prepare_context.h | 两阶段算子Prepare阶段上下文。 | Header-only；主要消费库libmetadef.so/libexe_graph.so |
 
 ## Graph、GE与公共类型类接口
 

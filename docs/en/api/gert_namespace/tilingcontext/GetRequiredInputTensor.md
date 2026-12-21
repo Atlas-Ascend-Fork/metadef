@@ -1,6 +1,6 @@
 # GetRequiredInputTensor
 
-<!-- md-trans-meta sourceCommit=e644a5b0043dce46383ff72574dad115120b2ba7 translatedAt=2026-10-09T04:44:07.895Z pushedAt=2026-10-15T03:48:05.091Z -->
+<!-- md-trans-meta sourceCommit=4c4c0874010a4cf17eda16ea896b7df8735f3029 translatedAt=2026-12-07T06:59:41.307Z pushedAt=2026-12-16T06:37:25.879Z nl=2 -->
 
 ## Function
 

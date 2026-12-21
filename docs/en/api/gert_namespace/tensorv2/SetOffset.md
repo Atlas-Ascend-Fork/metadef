@@ -1,10 +1,10 @@
 # SetOffset
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T04:31:47.869Z pushedAt=2026-10-15T03:48:05.068Z -->
+<!-- md-trans-meta sourceCommit=badfebe1d4c21fb65a095b9353295bfa97cb96cc translatedAt=2026-12-07T06:56:24.710Z pushedAt=2026-12-16T06:37:25.869Z nl=2 -->
 
 ## Function
 
-Sets the offset in a tensor.
+Sets the offset in the tensor, where the offset is in units of tensor elements.
 
 ## Function Prototype
 
@@ -16,7 +16,7 @@ void SetOffset(const int64_t offset)
 
 |Parameter|Input/Output|Description|
 |--|--|--|
-|offset|Input|Tensor offset.|
+|offset|Input|Offset of the tensor, in units of tensor elements.|
 
 ## Return Value
 

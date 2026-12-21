@@ -1,6 +1,6 @@
 # DataFormatToFormat
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T02:16:28.643Z pushedAt=2026-10-15T03:48:04.778Z -->
+<!-- md-trans-meta sourceCommit=96326001be6fd3b96ea38cf8edd82fcbc65cf75e translatedAt=2026-12-07T06:21:18.615Z pushedAt=2026-12-16T06:37:25.778Z nl=2 -->
 
 ## Function
 
@@ -50,7 +50,7 @@ Only the following formats are supported:
 ge::AscendString format_str = "NHWC";
 auto format = ge::TypeUtils::DataFormatToFormat(format_str); // 1
 
-// If the API with the std:string input parameter is used (not recommended)
-std::string format_str = "NHWC";
-auto format = ge::TypeUtils::DataFormatToFormat(format_str); // 1
+// If the API with the std::string input parameter is used (not recommended).
+std::string format_str_std = "NHWC";
+auto format_std = ge::TypeUtils::DataFormatToFormat(format_str_std); // 1
 ```

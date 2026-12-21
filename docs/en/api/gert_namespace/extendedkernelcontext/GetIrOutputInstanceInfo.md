@@ -1,6 +1,6 @@
 # GetIrOutputInstanceInfo
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T02:57:50.238Z pushedAt=2026-10-15T03:48:04.887Z -->
+<!-- md-trans-meta sourceCommit=a146f048287d6f7e80c48502a3716e8fae62dd9d translatedAt=2026-12-07T06:28:25.551Z pushedAt=2026-12-16T06:37:25.805Z nl=2 -->
 
 ## Function
 

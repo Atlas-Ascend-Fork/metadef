@@ -1,6 +1,6 @@
 # DynamicInputIsView
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T04:33:13.449Z pushedAt=2026-10-15T03:48:05.072Z -->
+<!-- md-trans-meta sourceCommit=6d64e3ca66985853f5657afeb8cbcc2e20a3e094 translatedAt=2026-12-07T06:56:42.498Z pushedAt=2026-12-16T06:37:25.870Z nl=2 -->
 
 ## Function
 
@@ -37,7 +37,7 @@ None
 
 ```cpp
 ge::graphStatus TilingForMul(TilingContext *context) {
-  bool dynamic_input_is_view_0 = context->DynamicInputIsView(0);
+  bool dynamic_input_is_view_0 = context->DynamicInputIsView(0, 0);
   ...
 }
 ```

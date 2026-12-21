@@ -1,6 +1,6 @@
 # Get
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T02:43:57.252Z pushedAt=2026-10-15T03:48:04.859Z -->
+<!-- md-trans-meta sourceCommit=c22285a724679388a5fab139a7c4b894f3c0a987 translatedAt=2026-12-07T06:27:02.379Z pushedAt=2026-12-16T06:37:25.799Z nl=2 -->
 
 ## Function
 
@@ -33,7 +33,7 @@ None
 ...
 // Add elements.
 ...
-auto cv = cvv->add(inner_vector_capacity);
+auto cv = cvv->Add<int32_t>(inner_vector_capacity);
 ...
 // Obtain the first address of the element at index 0.
 auto cv1 = cvv->Get(0U);

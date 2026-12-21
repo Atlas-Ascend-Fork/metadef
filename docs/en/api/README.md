@@ -1,6 +1,6 @@
-# Basic Data Structures and Interfaces
+# Basic Data Structures and APIs
 
-<!-- md-trans-meta sourceCommit=8b5164d75f42e58bd209bb99c57c31bf6435f6c0 translatedAt=2026-10-16T01:36:17.533Z pushedAt=2026-10-16T02:00:17.870Z -->
+<!-- md-trans-meta sourceCommit=a66829cd3e50ec286bf3be7e01b95f0c20ce9ca4 translatedAt=2026-12-16T01:58:03.991Z pushedAt=2026-12-16T06:37:34.093Z nl=2 -->
 
 - [Header Files and Library Files](header_and_library_files_description.md)
 - [Overview](overview.md)
@@ -83,8 +83,8 @@
     - [GetFullSize](gert_namespace/expanddimstype/GetFullSize.md)
     - [SetExpandIndex](gert_namespace/expanddimstype/SetExpandIndex.md)
     - [IsExpandIndex](gert_namespace/expanddimstype/IsExpandIndex.md)
-    - [Expand (Outputting a New Shape)](gert_namespace/expanddimstype/expand_output_new_shape.md)
-    - [Expand (Modifying the Original Shape)](gert_namespace/expanddimstype/expand_modify_original_shape.md)
+    - [Expand (Output New Shape)](gert_namespace/expanddimstype/expand_output_new_shape.md)
+    - [Expand (Modify Original Shape)](gert_namespace/expanddimstype/expand_modify_original_shape.md)
 
   - [ExeResGenerationContext](gert_namespace/exeresgenerationcontext/ExeResGenerationContext.md)
     - [Introduction](gert_namespace/exeresgenerationcontext/introduction.md)
@@ -176,6 +176,18 @@
     - [GetRequiredInputTensorRange](gert_namespace/infershaperangecontext/GetRequiredInputTensorRange.md)
     - [GetOutputShapeRange](gert_namespace/infershaperangecontext/GetOutputShapeRange.md)
 
+  - [InferSymbolContext](gert_namespace/infersymbolcontext/InferSymbolContext.md)
+    - [GetInputSymbolShape](gert_namespace/infersymbolcontext/GetInputSymbolShape.md)
+    - [GetInputSymbolTensor](gert_namespace/infersymbolcontext/GetInputSymbolTensor.md)
+    - [GetOptionalInputSymbolShape](gert_namespace/infersymbolcontext/GetOptionalInputSymbolShape.md)
+    - [GetOptionalInputSymbolTensor](gert_namespace/infersymbolcontext/GetOptionalInputSymbolTensor.md)
+    - [GetDynamicInputSymbolShape](gert_namespace/infersymbolcontext/GetDynamicInputSymbolShape.md)
+    - [GetDynamicInputSymbolTensor](gert_namespace/infersymbolcontext/GetDynamicInputSymbolTensor.md)
+    - [GetRequiredInputSymbolShape](gert_namespace/infersymbolcontext/GetRequiredInputSymbolShape.md)
+    - [GetRequiredInputSymbolTensor](gert_namespace/infersymbolcontext/GetRequiredInputSymbolTensor.md)
+    - [GetOutputSymbolShape](gert_namespace/infersymbolcontext/GetOutputSymbolShape.md)
+    - [GetOutputSymbolTensor](gert_namespace/infersymbolcontext/GetOutputSymbolTensor.md)
+
   - [OpCheckContext](gert_namespace/opcheckcontext/OpCheckContext.md)
     - [Introduction](gert_namespace/opcheckcontext/introduction.md)
     - [GetInputShape](gert_namespace/opcheckcontext/GetInputShape.md)
@@ -195,6 +207,7 @@
     - [InferShape](gert_namespace/opimplregisterv2/InferShape.md)
     - [InferShapeRange](gert_namespace/opimplregisterv2/InferShapeRange.md)
     - [InferDataType](gert_namespace/opimplregisterv2/InferDataType.md)
+    - [InferSymbol](gert_namespace/opimplregisterv2/InferSymbol.md)
     - [InferFormat](gert_namespace/opimplregisterv2/InferFormat.md)
     - [Tiling](gert_namespace/opimplregisterv2/Tiling.md)
     - [PrivateAttr](gert_namespace/opimplregisterv2/PrivateAttr.md)
@@ -347,6 +360,28 @@
     - [GetStride](gert_namespace/stride/GetStride.md)
     - [SetStride](gert_namespace/stride/SetStride.md)
     - [AppendStride](gert_namespace/stride/AppendStride.md)
+
+  - [SymbolShape](gert_namespace/symbolshape/SymbolShape.md)
+    - [SymbolShape Constructor](gert_namespace/symbolshape/symbolshape_constructor.md)
+    - [operator==](gert_namespace/symbolshape/operator_eq.md)
+    - [operator!=](gert_namespace/symbolshape/operator_ne.md)
+    - [GetSymbolShapeSize](gert_namespace/symbolshape/GetSymbolShapeSize.md)
+    - [Clear](gert_namespace/symbolshape/Clear.md)
+    - [GetDimNum](gert_namespace/symbolshape/GetDimNum.md)
+    - [SetDimNum](gert_namespace/symbolshape/SetDimNum.md)
+    - [GetDim](gert_namespace/symbolshape/GetDim.md)
+    - [SetDim](gert_namespace/symbolshape/SetDim.md)
+    - [AppendDim](gert_namespace/symbolshape/AppendDim.md)
+
+  - [SymbolTensor](gert_namespace/symboltensor/SymbolTensor.md)
+    - [Constructor](gert_namespace/symboltensor/constructor.md)
+    - [GetOriginSymbolShape](gert_namespace/symboltensor/GetOriginSymbolShape.md)
+    - [SetOriginSymbolShape](gert_namespace/symboltensor/SetOriginSymbolShape.md)
+    - [HasValue](gert_namespace/symboltensor/HasValue.md)
+    - [GetValueCount](gert_namespace/symboltensor/GetValueCount.md)
+    - [GetValue](gert_namespace/symboltensor/GetValue.md)
+    - [SetValueCount](gert_namespace/symboltensor/SetValueCount.md)
+    - [SetValue](gert_namespace/symboltensor/SetValue.md)
 
   - [SyncResInfo](gert_namespace/SyncResInfo.md)
   - [TensorData](gert_namespace/tensordata/TensorData.md)
@@ -527,7 +562,7 @@
   - [AscendString](ge_namespace/ascendstring/AscendString.md)
     - [AscendString Constructor and Destructor](ge_namespace/ascendstring/ascendstring_constructor_and_destructor.md)
     - [GetString](ge_namespace/ascendstring/GetString.md)
-    - [Operator Overload](ge_namespace/ascendstring/operator_overload.md)
+    - [Relational Operator Overload](ge_namespace/ascendstring/operator_overload.md)
     - [Find](ge_namespace/ascendstring/Find.md)
     - [Hash](ge_namespace/ascendstring/Hash.md)
     - [GetLength](ge_namespace/ascendstring/GetLength.md)

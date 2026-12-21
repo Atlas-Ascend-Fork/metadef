@@ -1,6 +1,6 @@
 # ParseSubgraphPostFn
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T01:47:17.996Z pushedAt=2026-10-15T03:48:04.736Z -->
+<!-- md-trans-meta sourceCommit=939597fd64c3aa681c96aa2123c8ec484ce6a06f translatedAt=2026-12-07T06:18:08.134Z pushedAt=2026-12-16T06:37:25.773Z nl=2 -->
 
 ## Function
 
@@ -39,4 +39,4 @@ Status ParseSubgraphFuncV2(const ge::AscendString &subgraph_name, const ge::Grap
 |Parameter|Input/Output|Description|
 |--|--|--|
 |subgraph_name|Input|Subgraph name.|
-|graph|Output|Constructed subgraph.|
+|graph|Input|Constructed subgraph, used to establish the correspondence between the subgraph input/output nodes and the operator inputs/outputs.|

@@ -1,6 +1,6 @@
 # DataTypeToAscendString
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T02:16:58.738Z pushedAt=2026-10-15T03:48:04.778Z -->
+<!-- md-trans-meta sourceCommit=cbb7e306e2228e7698300e5dd6c0d77120ef38fb translatedAt=2026-12-07T06:21:24.595Z pushedAt=2026-12-16T06:37:25.777Z nl=2 -->
 
 ## Function
 
@@ -26,7 +26,7 @@ static AscendString DataTypeToAscendString(const DataType &data_type)
 
 ## Return Value
 
-Returns the converted **DataType** string of the [AscendString](../ascendstring/AscendString.md) type.
+Returns the converted DataType string of the [AscendString](../ascendstring/AscendString.md) type. If an unmapped DataType value (for example, `DT_MAX`) is passed, `UNDEFINED` is returned.
 
 ## Constraints
 

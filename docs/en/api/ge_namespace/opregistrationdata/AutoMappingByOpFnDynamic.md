@@ -1,6 +1,6 @@
 # AutoMappingByOpFnDynamic
 
-<!-- md-trans-meta sourceCommit=e644a5b0043dce46383ff72574dad115120b2ba7 translatedAt=2026-10-09T01:38:57.650Z pushedAt=2026-10-15T03:48:04.719Z -->
+<!-- md-trans-meta sourceCommit=88053ee2ad310cd1c12d9c205a61162fca788ff3 translatedAt=2026-12-07T06:15:55.030Z pushedAt=2026-12-16T06:37:25.768Z nl=2 -->
 
 ## Function
 
@@ -20,7 +20,7 @@ Status AutoMappingByOpFnDynamic(const ge::Operator &op_src, ge::Operator &op, co
 |op|Input|Operator adapted to the AI processor.|
 |dynamic_name_attr_value|Input|Describes the actual number of dynamic inputs and outputs. For details about the **DynamicInputOutputInfo** data structure, see the "DynamicInputOutputInfo Data Structure".|
 
-For details about the **Operator** class, see *[GE Graph Engine API](https://gitcode.com/cann/ge/blob/master/docs/en/api/graph_engine_api/README.md)*.
+For details about the **Operator** class, see [GE Graph Engine API](https://gitcode.com/cann/ge/blob/9.3.0/docs/en/api/graph_engine_api/README.md).
 
 ## DynamicInputOutputInfo Data Structure
 

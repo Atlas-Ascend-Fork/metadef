@@ -1,6 +1,6 @@
 # operator<<
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T04:59:24.863Z pushedAt=2026-10-15T03:48:05.117Z -->
+<!-- md-trans-meta sourceCommit=ef066087dee28cb36defb6a65e02d527d0553bf3 translatedAt=2026-12-07T07:04:26.492Z pushedAt=2026-12-16T06:37:25.889Z nl=2 -->
 
 ## Function
 
@@ -44,5 +44,5 @@ struct AppendData{
 };
 AppendData ad;
 (*td) << ad;
-auto data_size = td.GetDataSize(); // 2 * sizeof(int)
+auto data_size = td->GetDataSize(); // 2 * sizeof(int)
 ```

@@ -1,12 +1,12 @@
 # IONum
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T03:23:47.416Z pushedAt=2026-10-15T03:48:04.926Z -->
+<!-- md-trans-meta sourceCommit=c540aab9a1707616f096246bb8590069d06c8d8d translatedAt=2026-12-07T06:39:04.037Z pushedAt=2026-12-16T06:37:25.828Z nl=2 -->
 
 ## Function
 
-Sets the numbers of input and output IR prototypes of an operator to construct ComputeNodeInfo for each subclass Context. By default, each input and output IR prototype has one instance.
+Sets the number of input/output IR prototypes of an operator, which is used to construct the **ComputeNodeInfo** information of each subclass context. By default, this API sets the number of instances of each IR prototype input/output to **1**.
 
-## Function Prototype
+## Prototype
 
 ```cpp
 T &IONum(size_t input_ir_num, size_t output_ir_num)
@@ -21,9 +21,9 @@ T &IONum(size_t input_ir_num, size_t output_ir_num)
 
 ## Return Value
 
-Returns a reference to the subclass object of type **T**, which supports chained calls on the subclass.
+Returns a reference of the subclass object type **T**, which supports chained calls on the subclass.
 
 ## Constraints
 
-- If this API or [IOInstanceNum](IOInstanceNum.md) is called more than once, the last call determines the input and output count configuration.
-- Determine the input and output counts using `IONum()` or `IOInstanceNum()` before setting Tensors and their descriptions. After Tensors have been supplied, the input and output count configuration must not be changed; create a new Builder if changes are needed.
+- If this API or [IOInstanceNum](IOInstanceNum.md) is called multiple times, the I/O count configuration takes effect based on the last call.
+- Determine the number of inputs and outputs by calling `IONum()` or `IOInstanceNum()` before setting the tensors and their descriptions. After tensors are passed in, the I/O count configuration cannot be modified. To modify it, create a new Builder.

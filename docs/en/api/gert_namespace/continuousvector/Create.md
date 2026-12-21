@@ -1,6 +1,6 @@
 # Create
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T02:40:02.826Z pushedAt=2026-10-15T03:48:04.849Z -->
+<!-- md-trans-meta sourceCommit=1f02668a8241fcd61d65d288cbd1661b31695d36 translatedAt=2026-12-07T06:26:22.549Z pushedAt=2026-12-16T06:37:25.797Z nl=2 -->
 
 ## Function
 
@@ -23,7 +23,7 @@ template<typename T>  static std::unique_ptr<uint8_t[]> Create(const size_t capa
 
 ## Return Value
 
-Pointer to this instance.
+A buffer holder of the `std::unique_ptr<uint8_t[]>` type that owns the contiguous memory buffer where the created instance resides. The **ContinuousVector** instance is located at the start of the buffer. The caller obtains the buffer address through the holder's **get()** method and casts it to a **ContinuousVector** pointer for use. The instance remains valid within the holder's lifetime.
 
 ## Constraints
 

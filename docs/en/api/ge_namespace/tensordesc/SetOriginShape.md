@@ -1,6 +1,6 @@
 # SetOriginShape
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T02:10:26.974Z pushedAt=2026-10-15T03:48:04.770Z -->
+<!-- md-trans-meta sourceCommit=badfebe1d4c21fb65a095b9353295bfa97cb96cc translatedAt=2026-12-07T06:20:51.523Z pushedAt=2026-12-16T06:37:25.777Z nl=2 -->
 
 ## Function
 

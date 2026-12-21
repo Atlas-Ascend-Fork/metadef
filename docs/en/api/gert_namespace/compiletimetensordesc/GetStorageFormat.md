@@ -1,6 +1,6 @@
 # GetStorageFormat
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T02:30:10.329Z pushedAt=2026-10-15T03:48:04.828Z -->
+<!-- md-trans-meta sourceCommit=9749c1e066d9cb15d28f919c440a87f7d8b99c2f translatedAt=2026-12-07T06:23:40.851Z pushedAt=2026-12-16T06:37:25.786Z nl=2 -->
 
 ## Function
 

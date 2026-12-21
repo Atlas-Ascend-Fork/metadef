@@ -1,6 +1,6 @@
 # Init
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T02:36:22.175Z pushedAt=2026-10-15T03:48:04.841Z -->
+<!-- md-trans-meta sourceCommit=cc5e42193aa9f8fc814de17c451ab132dc361dda translatedAt=2026-12-07T06:25:09.279Z pushedAt=2026-12-16T06:37:25.793Z nl=2 -->
 
 ## Function
 
@@ -23,7 +23,7 @@ void Init(const size_t ir_inputs_num, const size_t ir_outputs_num, const size_t 
 |**node_name**|Input|Node name.|
 |**node_type**|Input|Node type (operator prototype name).|
 |**ir_outputs_num**|Input|Number of outputs in the operator prototype.|
-|**attr_size**|Input|Size in bytes of the `RuntimeAttrs` serialization buffer.|
+|**attr_size**|Input|Number of bytes occupied by the **RuntimeAttrs** runtime attribute serialization buffer.|
 
 ## Return Value
 

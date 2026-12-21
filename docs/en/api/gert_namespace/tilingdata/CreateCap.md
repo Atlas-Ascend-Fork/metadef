@@ -1,6 +1,6 @@
 # CreateCap
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T04:57:28.783Z pushedAt=2026-10-15T03:48:05.111Z -->
+<!-- md-trans-meta sourceCommit=1f02668a8241fcd61d65d288cbd1661b31695d36 translatedAt=2026-12-07T07:04:23.162Z pushedAt=2026-12-16T06:37:25.889Z nl=2 -->
 
 ## Function
 
@@ -20,7 +20,7 @@ static std::unique_ptr<uint8_t[]> CreateCap(const size_t cap_size)
 
 ## Return Value
 
-Pointer to the **TilingData** instance.
+`std::unique_ptr<uint8_t[]>` buffer holder that owns the contiguous memory buffer where the created instance resides. The **TilingData** instance is located at the start of the buffer. The caller obtains the buffer address through the holder's **get()** and casts it to a TilingData pointer for use. The instance remains valid for the lifetime of the holder.
 
 ## Constraints
 

@@ -1,6 +1,6 @@
 # GetDynamicInputTensor
 
-<!-- md-trans-meta sourceCommit=e644a5b0043dce46383ff72574dad115120b2ba7 translatedAt=2026-10-09T03:13:00.683Z pushedAt=2026-10-15T03:48:04.909Z -->
+<!-- md-trans-meta sourceCommit=4c4c0874010a4cf17eda16ea896b7df8735f3029 translatedAt=2026-12-07T06:30:15.829Z pushedAt=2026-12-16T06:37:25.811Z nl=2 -->
 
 ## Function
 

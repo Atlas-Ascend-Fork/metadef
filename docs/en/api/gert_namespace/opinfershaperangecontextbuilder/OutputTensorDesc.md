@@ -1,6 +1,6 @@
 # OutputTensorDesc
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T03:40:45.347Z pushedAt=2026-10-15T03:48:04.956Z -->
+<!-- md-trans-meta sourceCommit=4cee98f4c14c3e545cee6772da6484a8893d8228 translatedAt=2026-12-07T06:41:39.768Z pushedAt=2026-12-16T06:37:25.835Z nl=2 -->
 
 ## Function
 
@@ -17,6 +17,7 @@ OpInferShapeRangeContextBuilder &OutputTensorDesc(size_t index, ge::DataType dty
 |Parameter|Input/Output|Description|
 |--|--|--|
 |index|Input|Index of the operator output instance.|
+|dtype|Input|Data type of the output tensor.|
 |origin_format|Input|Original format of the output tensor.|
 |storage_format|Input|Storage format of the output tensor.|
 |expand_dims_type|Input|Dimension expansion rule **ExpandDimsType** of the output tensor, defaulting to **{}**.|

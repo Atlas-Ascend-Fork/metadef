@@ -1,6 +1,6 @@
 # IsExpandIndex
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T02:53:12.446Z pushedAt=2026-10-15T03:48:04.879Z -->
+<!-- md-trans-meta sourceCommit=1f02668a8241fcd61d65d288cbd1661b31695d36 translatedAt=2026-12-07T06:28:26.454Z pushedAt=2026-12-16T06:37:25.804Z nl=2 -->
 
 ## Function
 
@@ -22,6 +22,10 @@ bool IsExpandIndex(const AxisIndex index) const
 
 - **true** indicates that the specified axis is an expanded dimension axis.
 - **false** indicates that the specified axis is an original axis.
+
+## Constraints
+
+The valid range of **index** is [0, **kMaxExpandSize**), where **kMaxExpandSize** is **56**. The caller must ensure that **index** is within the valid range.
 
 ## Constraints
 

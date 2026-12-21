@@ -1,6 +1,6 @@
 # Introduction
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T03:03:56.336Z pushedAt=2026-10-15T03:48:04.896Z -->
+<!-- md-trans-meta sourceCommit=bcd7e0312066d760612e7021acabb48957646e3d translatedAt=2026-12-07T06:29:47.538Z pushedAt=2026-12-16T06:37:25.808Z nl=2 -->
 
 **InferDataTypeContext** is derived from **ExtendedKernelContext** and is a context class used for data type (**DataType**) inference. Its main purpose is to provide APIs for obtaining input and output data types during operator data type inference, and to support setting the output data type.
 

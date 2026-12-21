@@ -1,6 +1,6 @@
 # GetOptionalInputDesc
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T02:59:53.703Z pushedAt=2026-10-15T03:48:04.890Z -->
+<!-- md-trans-meta sourceCommit=d3486a3bfc7ee1bfaea8531315e8e7eaa51889e1 translatedAt=2026-12-07T06:28:35.931Z pushedAt=2026-12-16T06:37:25.806Z nl=2 -->
 
 ## Function
 
@@ -33,11 +33,11 @@ None
 ```cpp
 // Assume that KernelContext *context already exists.
 auto extend_context = reinterpret_cast<ExtendedKernelContext *>(context);
-// Case 1: Assume that the 0th input of an operator's IR prototype is an optional input, and there is actually 1 input.
-auto optional_input_td = extend_context->GetOptionalInputDesc(0); // Obtain the tensor description of the 0th optional input.
-// Case 2: Assume that the 0th input of an operator's IR prototype is an optional input, and there is actually no input.
+// Case 1: Assume that input 0 of the IR prototype of an operator is an optional input, and there is actually one input.
+auto optional_input_td_with_instance = extend_context->GetOptionalInputDesc(0); // Obtain the tensor description of optional input 0.
+// Case 2: Assume that input 0 of the IR prototype of an operator is an optional input, and there is actually no input.
 auto optional_input_td_without_instance = extend_context->GetOptionalInputDesc(0);
 if (optional_input_td_without_instance == nullptr) {
-  // The optional input is not instantiated.
+  // This optional input is not instantiated.
 }
 ```

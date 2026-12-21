@@ -1,6 +1,6 @@
 # IMPL\_OP
 
-<!-- md-trans-meta sourceCommit=8b5164d75f42e58bd209bb99c57c31bf6435f6c0 translatedAt=2026-10-16T01:38:58.859Z pushedAt=2026-10-16T02:00:17.877Z -->
+<!-- md-trans-meta sourceCommit=a66829cd3e50ec286bf3be7e01b95f0c20ce9ca4 translatedAt=2026-12-07T07:05:31.717Z pushedAt=2026-12-16T06:37:25.893Z nl=2 -->
 
 ## Supported Products
 
@@ -12,7 +12,7 @@ Supported on all chips.
 
 ## Description
 
-Defines a global `gert::OpImplRegisterV2` object and completes its construction, thereby registering the `Host`-side implementation of the `op_type` operator (such as shape/datatype/range inference, Tiling, TilingParse, operator execution, and private attributes) with the framework.
+Defines a global `static gert::OpImplRegisterV2` object and completes its construction, thereby registering the `Host`-side implementation of the `op_type` operator (such as shape/datatype/range/symbol inference, Tiling, TilingParse, operator execution, and private attributes) with the framework.
 
 ## Function Prototype
 

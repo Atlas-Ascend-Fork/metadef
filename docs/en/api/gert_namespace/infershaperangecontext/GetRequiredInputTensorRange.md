@@ -1,6 +1,6 @@
 # GetRequiredInputTensorRange
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T03:20:17.993Z pushedAt=2026-10-15T03:48:04.920Z -->
+<!-- md-trans-meta sourceCommit=4c4c0874010a4cf17eda16ea896b7df8735f3029 translatedAt=2026-12-07T06:32:09.955Z pushedAt=2026-12-16T06:37:25.815Z nl=2 -->
 
 ## Function
 

@@ -1,6 +1,6 @@
 # GetShapeSize
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T03:58:01.204Z pushedAt=2026-10-15T03:48:04.992Z -->
+<!-- md-trans-meta sourceCommit=3ee3c53b1682c83373a73099ae44124bd4b65bdc translatedAt=2026-12-07T06:46:14.302Z pushedAt=2026-12-16T06:37:25.848Z nl=2 -->
 
 ## Function
 
@@ -18,7 +18,7 @@ None
 
 ## Return Value
 
-Returns the product of the sizes of all dimensions.
+Returns the cumulative product of all dimension sizes. If multiplication overflow occurs during the computation, returns `kInvalidDimValue` (`INT64_MIN`).
 
 ## Constraints
 

@@ -1,6 +1,6 @@
 # GetMax
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T03:50:43.248Z pushedAt=2026-10-15T03:48:04.977Z -->
+<!-- md-trans-meta sourceCommit=6d5ed693deb44a0df40f32642d6cacb3e368ee50 translatedAt=2026-12-07T06:42:37.771Z pushedAt=2026-12-16T06:37:25.839Z nl=2 -->
 
 ## Function
 
@@ -30,7 +30,7 @@ None
 ```cpp
 int min = -1;
 int max = 1024;
-Range<int> range(&min, &max);
+gert::Range<int> range(&min, &max);
 
 auto ret = range.GetMax(); // The ret pointer points to max.
 ```

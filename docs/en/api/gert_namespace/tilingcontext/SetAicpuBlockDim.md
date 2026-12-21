@@ -1,6 +1,6 @@
 # SetAicpuBlockDim
 
-<!-- md-trans-meta sourceCommit=be935a2e3ccf85ec208a4650797dabe60fc68a79 translatedAt=2026-10-09T04:50:00.024Z pushedAt=2026-10-15T03:48:05.101Z -->
+<!-- md-trans-meta sourceCommit=88053ee2ad310cd1c12d9c205a61162fca788ff3 translatedAt=2026-12-07T07:00:53.057Z pushedAt=2026-12-16T06:37:25.882Z nl=2 -->
 
 ## Function
 
@@ -8,7 +8,7 @@ Sets the number of AI CPU cores that can be scheduled.
 
 When using the **BatchWrite** API of the HCCL advanced API, you can achieve better performance by properly setting the number of AI CPU cores.
 
-For details about the **BatchWrite** API, see "SIMD API > Advanced APIs > HCCL Communication Class" in *[Ascend C API](https://gitcode.com/cann/asc-devkit/blob/master/docs/en/api/README.md)*.
+For details about the **BatchWrite** API, see "SIMD API > High-Level APIs > HCCL Communication" in [Ascend C API Reference](https://gitcode.com/cann/asc-devkit/blob/9.3.0/docs/en/api/README.md)*.
 
 This parameter will be deprecated in later versions. It is recommended that you use [SetAicpuNumBlocks](SetAicpuNumBlocks.md).
 

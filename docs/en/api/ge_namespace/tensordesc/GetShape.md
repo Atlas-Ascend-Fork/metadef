@@ -1,12 +1,12 @@
 # GetShape
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T02:06:09.759Z pushedAt=2026-10-15T03:48:04.764Z -->
+<!-- md-trans-meta sourceCommit=c6832a754f6a6db91b763658894682e3ad582204 translatedAt=2026-12-07T06:19:44.582Z pushedAt=2026-12-16T06:37:25.776Z nl=2 -->
 
 ## Function
 
-Obtains the shape of the tensor described by **TensorDesc**.
+Obtains the Shape of the tensor described by TensorDesc.
 
-## Function Prototype
+## Prototype
 
 ```cpp
 Shape GetShape() const
@@ -18,7 +18,7 @@ None
 
 ## Return Value
 
-[Shape](../shape/Shape.md) type: shape described by **TensorDesc**.
+[Shape](../shape/Shape.md) type, which is the Shape described by TensorDesc.
 
 ## Exception Handling
 
@@ -26,11 +26,11 @@ None
 
 ## Constraints
 
-The returned **Shape** shares its underlying dimensions with **TensorDesc**. Calling `Shape::SetDim()` on the returned object also changes the shape stored in **TensorDesc**.
+The returned `Shape` object shares the underlying dimension information with the shape stored in `TensorDesc`. Calling `Shape::SetDim()` on the returned object modifies the shape in `TensorDesc`.
 
-To modify an independent shape, construct a new **Shape** from the dimensions:
+To modify the shape independently, assuming `desc` is an existing `TensorDesc`, construct a new `Shape` object based on the dimension values:
 
 ```cpp
 ge::Shape shape(desc.GetShape().GetDims());
-shape.SetDim(0, 7);  // Does not change the shape stored in desc.
+shape.SetDim(0, 7);  // Does not modify the shape in desc.
 ```

@@ -1,6 +1,6 @@
 # GetC0Value
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T01:11:43.621Z pushedAt=2026-10-15T03:48:04.675Z -->
+<!-- md-trans-meta sourceCommit=4894df3dae74ad2bf9ba4c5dd9a6442a51e16548 translatedAt=2026-12-07T06:22:41.241Z pushedAt=2026-12-16T06:37:25.783Z nl=2 -->
 
 ## Function
 
@@ -20,7 +20,7 @@ inline int64_t GetC0Value(int32_t format)
 
 ## Return Value
 
-- Returns the corresponding C0 value `2^(x-1)` decoded from the encoding field `x` if the C0 format is included. For example, a field value of `5` returns `16`.
+- If the C0 format is included, extract the encoded field value `x` and return the corresponding C0 value `2^(x-1)`; for example, a field value of `5` returns `16`.
 - Returns **-1** if the C0 format is not included.
 
 ## Exception Handling
@@ -29,4 +29,4 @@ None
 
 ## Constraints
 
-When setting the actual format, the C0 format field `x` in the low 4 bits of the first byte ranges from 1 to 15; `GetC0Value` returns `2^(x-1)`. If the C0 format is not set, `-1` is returned.
+When setting the actual format, the C0 format field value `x` in the low four bits of the first byte ranges from 1 to 15; `GetC0Value` returns `2^(x-1)`. If the C0 format is not set, **-1** is returned.

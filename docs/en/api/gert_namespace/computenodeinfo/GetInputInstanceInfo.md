@@ -1,6 +1,6 @@
 # GetInputInstanceInfo
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T02:33:23.290Z pushedAt=2026-10-15T03:48:04.835Z -->
+<!-- md-trans-meta sourceCommit=62ae15c742dd7c3e0e41285aaef126e812baebab translatedAt=2026-12-07T06:24:21.986Z pushedAt=2026-12-16T06:37:25.790Z nl=2 -->
 
 ## Function
 
@@ -20,7 +20,7 @@ const AnchorInstanceInfo *GetInputInstanceInfo(const size_t ir_index) const
 
 ## Return Value
 
-Returns the address of the **const**-type instantiated object.
+When **ir_index** is less than **GetIrInputsNum()**, a pointer to the corresponding instance information is returned; otherwise, **nullptr** is returned. The caller should check whether the pointer is null before use.
 
 ## Constraints
 

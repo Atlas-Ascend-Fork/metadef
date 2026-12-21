@@ -1,6 +1,6 @@
 # GetPlatformInfo
 
-<!-- md-trans-meta sourceCommit=e644a5b0043dce46383ff72574dad115120b2ba7 translatedAt=2026-10-09T04:42:32.674Z pushedAt=2026-10-15T03:48:05.088Z -->
+<!-- md-trans-meta sourceCommit=88053ee2ad310cd1c12d9c205a61162fca788ff3 translatedAt=2026-12-07T06:58:49.042Z pushedAt=2026-12-16T06:37:25.878Z nl=2 -->
 
 ## Function
 
@@ -18,9 +18,9 @@ None
 
 ## Return Value
 
-The **PlatformInfos** pointer holds the internal hardware platform information, which serves as the input to **PlatformAscendC**. Developers obtain the hardware platform information through the methods provided by **PlatformAscendC**. It returns **nullptr** if the compute node information, the corresponding input, or the platform information pointer stored in that input cannot be obtained.
+Returns a pointer to the internal hardware platform information for **PlatformAscendC** to get the hardware platform information. If the compute node information or the corresponding input cannot be obtained, or the platform information pointer stored in the input is null, **nullptr** is returned.
 
-For details about the **PlatformAscendC** APIs, see [Ascend C API](https://gitcode.com/cann/asc-devkit/blob/master/docs/en/api/README.md).
+For details about the **PlatformAscendC** APIs, see [Ascend C API Reference](https://gitcode.com/cann/asc-devkit/blob/9.3.0/docs/en/api/README.md).
 
 ## Constraints
 
@@ -36,7 +36,7 @@ ge::graphStatus TilingXXX(gert::TilingContext* context) {
     }
     auto ascendcPlatform = platform_ascendc::PlatformAscendC(platformInfo);
     auto coreNum = ascendcPlatform.GetCoreNum();
-    // ... Design the tiling strategy based on the core quantity.
+    // ... Design the tiling strategy based on the core count.
     context->SetBlockDim(coreNum);
     return ret;
 }

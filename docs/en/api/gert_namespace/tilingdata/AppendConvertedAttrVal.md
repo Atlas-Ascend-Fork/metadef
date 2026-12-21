@@ -1,6 +1,6 @@
 # AppendConvertedAttrVal
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T04:56:48.645Z pushedAt=2026-10-15T03:48:05.112Z -->
+<!-- md-trans-meta sourceCommit=13bc33c20435dea3cac4ade3c1dc6635573e2b0a translatedAt=2026-12-07T07:03:41.120Z pushedAt=2026-12-16T06:37:25.887Z nl=2 -->
 
 ## Function
 
@@ -20,7 +20,7 @@ ge::graphStatus AppendConvertedAttrVal(const RuntimeAttrs *attrs, const size_t a
 |--|--|--|
 |attrs|Input|Attributes during graph execution.|
 |attr_index|Input|Index of the attribute.|
-|src_type|Input|Original dtype of the attribute. Type **AttrDataType**. For the definition of **AttrDataType**, see [AttrDataType](../AttrDataType.md). The supported value ranges and mapping between **src_type** and **dst_type** are listed in Table 2.|
+|src_type|Input|Original dtype of the attribute. **AttrDataType** type. For the definition of **AttrDataType**, see [AttrDataType](../AttrDataType.md). For the supported value ranges and mappings of **src_type** and **dst_type**, see Table 2.|
 |dst_type|Input|Target dtype of the attribute. The supported value ranges and mapping between **src_type** and **dst_type** are listed in Table 2.|
 
 **Table 2**  Supported value ranges and mapping between **src\_type** and **dst\_type**

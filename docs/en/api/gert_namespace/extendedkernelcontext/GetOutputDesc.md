@@ -1,6 +1,6 @@
 # GetOutputDesc
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T03:00:39.972Z pushedAt=2026-10-15T03:48:04.890Z -->
+<!-- md-trans-meta sourceCommit=1f02668a8241fcd61d65d288cbd1661b31695d36 translatedAt=2026-12-07T06:29:18.451Z pushedAt=2026-12-16T06:37:25.807Z nl=2 -->
 
 ## Function
 
@@ -20,7 +20,7 @@ const CompileTimeTensorDesc *GetOutputDesc(const size_t index) const
 
 ## Return Value
 
-Pointer to the output **TensorDesc**. If the input **index** is invalid, a null pointer is returned.
+Pointer to the output **TensorDesc**. If the output index is invalid, a null pointer is returned.
 
 For the definition of **CompileTimeTensorDesc**, see [CompileTimeTensorDesc](../compiletimetensordesc/CompileTimeTensorDesc.md).
 

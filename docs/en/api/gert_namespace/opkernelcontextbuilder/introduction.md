@@ -1,6 +1,6 @@
 # Introduction
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T03:41:47.559Z pushedAt=2026-10-15T03:48:04.959Z -->
+<!-- md-trans-meta sourceCommit=bcd7e0312066d760612e7021acabb48957646e3d translatedAt=2026-12-07T06:41:40.199Z pushedAt=2026-12-16T06:37:25.835Z nl=2 -->
 
 Used to build a general **KernelContext** object, which serves as the input context for the actual execution phase of the operator host implementation.
 

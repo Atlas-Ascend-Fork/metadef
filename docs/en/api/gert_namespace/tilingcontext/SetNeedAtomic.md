@@ -1,6 +1,6 @@
 # SetNeedAtomic
 
-<!-- md-trans-meta sourceCommit=be935a2e3ccf85ec208a4650797dabe60fc68a79 translatedAt=2026-10-09T04:51:40.468Z pushedAt=2026-10-15T03:48:05.104Z -->
+<!-- md-trans-meta sourceCommit=88053ee2ad310cd1c12d9c205a61162fca788ff3 translatedAt=2026-12-07T07:02:14.481Z pushedAt=2026-12-16T06:37:25.885Z nl=2 -->
 
 ## Function
 
@@ -16,7 +16,7 @@ The operator can either perform the initialization by itself, or set this API to
 
 <!-- npu="950,A3,910b,910,310p,310b" id1 -->
 **SetNeedAtomic and InitValue are used together. The InitValue API configures which outputs to initialize and the specific initialization values.**
-For details about the **InitValue** API, see *[Ascend C API](https://gitcode.com/cann/asc-devkit/blob/master/docs/en/api/README.md)*.
+For details about the **InitValue** API, see [Ascend C API Reference](https://gitcode.com/cann/asc-devkit/blob/9.3.0/docs/en/api/README.md).
 <!-- end id1 -->
 
 <!-- @ref: metadef/res/docs/api/SetNeedAtomic_res.md#id1 -->

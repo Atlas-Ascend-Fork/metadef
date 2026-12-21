@@ -1,6 +1,6 @@
 # C\_Format
 
-<!-- md-trans-meta sourceCommit=430be1708da12becf5b9ad820ae1b46890d29413 translatedAt=2026-10-16T01:36:02.400Z pushedAt=2026-10-16T02:00:17.869Z -->
+<!-- md-trans-meta sourceCommit=88053ee2ad310cd1c12d9c205a61162fca788ff3 translatedAt=2026-12-07T06:13:25.064Z pushedAt=2026-12-16T06:37:25.761Z nl=2 -->
 
 ```c
 typedef enum {
@@ -72,7 +72,4 @@ typedef enum {
 <!-- npu="950" id1 -->
 C\_FORMAT\_FRACTAL\_NZ\_C0\_16, C\_FORMAT\_FRACTAL\_NZ\_C0\_32, C\_FORMAT\_FRACTAL\_NZ\_C0\_2, C\_FORMAT\_FRACTAL\_NZ\_C0\_4, C\_FORMAT\_FRACTAL\_NZ\_C0\_8: Only Ascend 950PR&950DT products support this type.
 <!-- end id1 -->
-<!-- npu="IPV350" id2 -->
-IPV350: C_FORMAT_FRACTAL_NZ_C0_16, C_FORMAT_FRACTAL_NZ_C0_32, C_FORMAT_FRACTAL_NZ_C0_2, C_FORMAT_FRACTAL_NZ_C0_4, C_FORMAT_FRACTAL_NZ_C0_8: The current version does not support this type.
-<!-- end id2 -->
 <!-- @ref: metadef/res/docs/api/C_Format_res.md#id1 -->

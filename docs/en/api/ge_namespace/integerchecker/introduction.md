@@ -1,6 +1,6 @@
 # Introduction
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T01:25:05.492Z pushedAt=2026-10-15T03:48:04.697Z -->
+<!-- md-trans-meta sourceCommit=136a34d67351bb12b7f7661592e298811d66e524 translatedAt=2026-12-07T06:14:26.488Z pushedAt=2026-12-16T06:37:25.765Z nl=2 -->
 
 **IntegerChecker** is a template class with the template parameter **T**, used to check whether an integer is within the valid range of the specified data type **T**.
 

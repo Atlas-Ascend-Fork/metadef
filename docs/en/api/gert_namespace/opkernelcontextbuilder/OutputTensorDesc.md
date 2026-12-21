@@ -1,6 +1,6 @@
 # OutputTensorDesc
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T03:42:56.646Z pushedAt=2026-10-15T03:48:04.961Z -->
+<!-- md-trans-meta sourceCommit=88e740562e470552c4f2d5e853c35ea7f5b0cdf8 translatedAt=2026-12-07T06:41:40.138Z pushedAt=2026-12-16T06:37:25.837Z nl=2 -->
 
 ## Function
 
@@ -16,7 +16,7 @@ OpKernelContextBuilder &OutputTensorDesc(size_t index, ge::DataType dtype, ge::F
 
 |Parameter|Input/Output|Description|
 |--|--|--|
-|index|Input|Operator input instance index.|
+|index|Input|Index of the operator output instance.|
 |dtype|Input|Data type of the output tensor.|
 |origin_format|Input|Original format of the output tensor.|
 |storage_format|Input|Storage format of the output tensor.|

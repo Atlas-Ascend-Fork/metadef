@@ -1,6 +1,6 @@
 # GetSize
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T02:44:48.966Z pushedAt=2026-10-15T03:48:04.859Z -->
+<!-- md-trans-meta sourceCommit=3ee5c3e8696b1e9c9da491bb7b74ff0a7dd54321 translatedAt=2026-12-07T06:27:08.211Z pushedAt=2026-12-16T06:37:25.800Z nl=2 -->
 
 ## Function
 
@@ -31,7 +31,7 @@ None
 ...
 // Add elements.
 ...
-auto cv = cvv->add(inner_vector_capacity);
+auto cv = cvv->Add<size_t>(inner_vector_capacity);
 ...
 // Obtain the actual number of elements currently stored.
 auto size = cvv->GetSize();

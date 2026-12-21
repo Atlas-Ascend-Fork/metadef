@@ -1,6 +1,6 @@
 # GetOptionalInputShape
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T04:39:43.374Z pushedAt=2026-10-15T03:48:05.083Z -->
+<!-- md-trans-meta sourceCommit=b33ec8613e1cd151e99bea735ba9d16333b6054d translatedAt=2026-12-07T06:57:57.024Z pushedAt=2026-12-16T06:37:25.874Z nl=2 -->
 
 ## Function
 
@@ -32,7 +32,7 @@ None
 
 ```cpp
 ge::graphStatus Tiling4ConcatD(TilingContext* context) {
-  const Shape *shape_bias = context->GetOptionalInputShape(kBatchMatMulBiasIdx);
+  const StorageShape *shape_bias = context->GetOptionalInputShape(kBatchMatMulBiasIdx);
   ...
 }
 ```

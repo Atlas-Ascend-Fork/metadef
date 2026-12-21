@@ -1,6 +1,6 @@
 # Introduction
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T03:49:30.223Z pushedAt=2026-10-15T03:48:04.975Z -->
+<!-- md-trans-meta sourceCommit=bcd7e0312066d760612e7021acabb48957646e3d translatedAt=2026-12-07T06:42:41.162Z pushedAt=2026-12-16T06:37:25.839Z nl=2 -->
 
 **OpTilingParseContextBuilder** is used to build **TilingParseContext**. The constructed context serves as input during the operator **TilingParse** computation to obtain the necessary operator input and output data. After the Parser computation is complete, the result is written back to the context.
 

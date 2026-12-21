@@ -1,6 +1,6 @@
 # Header Files and Library Files
 
-<!-- md-trans-meta sourceCommit=21edba955d3763e74f48b491a55c2a66ccde83c9 translatedAt=2026-10-16T01:36:21.866Z pushedAt=2026-10-16T02:00:17.872Z -->
+<!-- md-trans-meta sourceCommit=a66829cd3e50ec286bf3be7e01b95f0c20ce9ca4 translatedAt=2026-12-07T07:05:35.610Z pushedAt=2026-12-16T06:37:25.893Z nl=2 -->
 
 The basic data structures and structure header files are located in the following directories:
 
@@ -33,6 +33,8 @@ The library files are located in the `${INSTALL_DIR}/lib64/` directory. Replace 
 | exe_graph/runtime/continuous_vector.h | Variable-length vector container on contiguous memory. | Header-only; primary consumption library: **libmetadef.so**/**libexe_graph.so** |
 | exe_graph/runtime/exe_res_generation_context.h | Context for generating execution resources, streams, and synchronization resources. | Header-only; primary consumption library: **libmetadef.so**/**libexe_graph.so** |
 | exe_graph/runtime/infer_shape_context.h | Context for operator shape inference. | Header-only; primary consumption library: **libmetadef.so**/**libexe_graph.so** |
+| exe_graph/runtime/infer_symbol_context.h | Operator symbolization inference context. | Header-only; main consumer library: **libmetadef.so**/**libexe_graph.so** |
+| exe_graph/runtime/symbolic_types.h | Symbolic shape and symbolic tensor type definition. | Header-only; main consumer library: **libmetadef.so**/**libexe_graph.so** |
 | exe_graph/runtime/range.h | Value range of shape dimensions. | Header-only; primary consumption library: **libmetadef.so**/**libexe_graph.so** |
 | exe_graph/runtime/runtime_attrs.h | Typed read API for runtime attributes. | **libmetadef.so**, **libexe_graph.so** (compatibility library) |
 | exe_graph/runtime/base_type.h | Runtime base types, constants, and safe conversion utilities. | Header-only; primary consumption library: **libmetadef.so**/**libexe_graph.so** |
@@ -59,6 +61,7 @@ The library files are located in the `${INSTALL_DIR}/lib64/` directory. Replace 
 | graph/ascend_string.h | AscendString string API. | libmetadef.so |
 | graph/types.h | Common type APIs such as **Format**, **DataType**, and **TensorType**. | libmetadef.so |
 | graph/utils/type_utils.h | **Format**/**DataType** string conversion and validity check. | libmetadef.so |
+| graph/symbolizer/symbolic.h | Symbolic expressions (Expression/Symbol), symbolic operations (ge::sym), and Guard macro definitions. | Header-only weak symbol declarations; the implementation is provided by the GE symbolization module. |
 | graph/kernel_launch_info.h | Creation, serialization, and read/write of device task launch information. | **libregister.so** (implementation located in GE/Air) |
 | utils/extern_math_util.h | Integer addition, subtraction, multiplication, and division overflow check utilities. | Header-only utility header |
 | ge/ge_allocator.h | GE memory block and allocator abstract API. | Header-only abstract API; primary consumption library **libgert.so** (implementation located in GE/Air) |

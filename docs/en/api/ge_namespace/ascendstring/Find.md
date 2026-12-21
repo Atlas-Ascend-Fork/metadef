@@ -1,6 +1,6 @@
 # Find
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T01:22:01.780Z pushedAt=2026-10-15T03:48:04.690Z -->
+<!-- md-trans-meta sourceCommit=dac7cc22a54d106d980b6bf88e7e44666dd69e43 translatedAt=2026-12-07T06:13:55.698Z pushedAt=2026-12-16T06:37:25.764Z nl=2 -->
 
 ## Function
 
@@ -24,4 +24,4 @@ None
 
 ## Return Value
 
-Start position of the substring.
+Returns the starting position of the substring if found; otherwise, returns `std::string::npos`. When a default-constructed `AscendString` object is involved in the search, `std::string::npos` is also returned.

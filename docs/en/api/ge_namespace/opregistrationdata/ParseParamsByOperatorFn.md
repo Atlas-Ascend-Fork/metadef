@@ -1,6 +1,6 @@
 # ParseParamsByOperatorFn
 
-<!-- md-trans-meta sourceCommit=e644a5b0043dce46383ff72574dad115120b2ba7 translatedAt=2026-10-09T01:46:41.490Z pushedAt=2026-10-15T03:48:04.734Z -->
+<!-- md-trans-meta sourceCommit=88053ee2ad310cd1c12d9c205a61162fca788ff3 translatedAt=2026-12-07T06:17:27.676Z pushedAt=2026-12-16T06:37:25.771Z nl=2 -->
 
 ## Function
 
@@ -33,7 +33,7 @@ Status ParseParamByOpFunc(const ge::Operator &op_origin, ge::Operator &op_dest)
 |**op_origin**|Input|**Operator** class object defined by the framework, which contains the parsed custom operator attribute information in the original model.|
 |**op_dest**|Output|Operator data structure in the model adapted to the AI processor, which stores the operator information.|
 
-For details about the **Operator** class, see *[GE Graph Engine API](https://gitcode.com/cann/ge/blob/master/docs/en/api/graph_engine_api/README.md)*.
+For details about the **Operator** class, see [GE Graph Engine API](https://gitcode.com/cann/ge/blob/9.3.0/docs/en/api/graph_engine_api/README.md).
 
 ## Constraints
 

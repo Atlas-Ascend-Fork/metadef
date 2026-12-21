@@ -1,17 +1,17 @@
 # OutputIsView
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T04:49:15.664Z pushedAt=2026-10-15T03:48:05.100Z -->
+<!-- md-trans-meta sourceCommit=4e5570d3fdc4963e8a35c8d204b06a301f37f6f5 translatedAt=2026-12-07T07:00:42.525Z pushedAt=2026-12-16T06:37:25.881Z nl=2 -->
 
 ## Function
 
-Checks whether the output tensor corresponding to the given operator output index carries non-contiguous information. The output index here refers to the actual index after operator instantiation, not the index in the prototype definition.
+Checks whether the corresponding output carries non-contiguous description information based on the operator output index. The output index here refers to the actual index after operator instantiation, not the index in the prototype definition.
 
-A return value of true only indicates that the stride and offset of the output can be obtained through GetOutputStride/GetOutputOffset. It does not mean that the output is actually a non-contiguous tensor; the output may be a contiguous tensor carrying the default stride.
+Returning **true** only indicates that the stride and offset of the output can be obtained through **GetOutputStride**/**GetOutputOffset**. It does not mean that the output is actually a non-contiguous tensor; the output may be a contiguous tensor carrying the default stride.
 
 > [!NOTE] Note
 > This is a reserved API for future functionality and is not supported in the current version.
 
-## Function Prototype
+## Prototype
 
 ```cpp
 bool OutputIsView(const size_t index) const
@@ -19,9 +19,9 @@ bool OutputIsView(const size_t index) const
 
 ## Parameters
 
-|Parameter|Input/Output|Description|
+| Parameter | Input/Output | Description |
 |--|--|--|
-|index|Input|Operator output index, starting from 0.|
+| index | Input | Operator output index, starting from 0. |
 
 ## Return Value
 
@@ -38,7 +38,7 @@ None
 
 ```cpp
 ge::graphStatus TilingForMul(TilingContext *context) {
-  auto output_is_view_0 = context->InputIsView(0);
+  auto output_is_view_0 = context->OutputIsView(0);
   ...
 }
 ```

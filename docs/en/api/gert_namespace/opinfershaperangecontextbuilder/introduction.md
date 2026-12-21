@@ -1,6 +1,6 @@
 # Introduction
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T03:39:37.504Z pushedAt=2026-10-15T03:48:04.954Z -->
+<!-- md-trans-meta sourceCommit=f2b153718688cfad9626f782355df92243963a01 translatedAt=2026-12-07T06:41:35.239Z pushedAt=2026-12-16T06:37:25.834Z nl=2 -->
 
 **OpInferShapeRangeContextBuilder** is used to build **InferShapeRangeContext**. The constructed context serves as input during operator **ShapeRange** inference to obtain the necessary operator input and output data. After inference is complete, the results are written back to the context.
 

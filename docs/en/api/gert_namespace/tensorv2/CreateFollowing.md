@@ -1,6 +1,6 @@
 # CreateFollowing
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T04:23:28.345Z pushedAt=2026-10-15T03:48:05.051Z -->
+<!-- md-trans-meta sourceCommit=1f02668a8241fcd61d65d288cbd1661b31695d36 translatedAt=2026-12-07T06:55:54.819Z pushedAt=2026-12-16T06:37:25.870Z nl=2 -->
 
 ## Function
 
@@ -40,7 +40,7 @@ Creates a tensor of a specified data type and size, with its data laid out conti
 
 ## Return Value
 
-Pointer to the created tensor.
+A buffer holder of the `std::unique_ptr<uint8_t[]>` type that owns the contiguous memory buffer where the created tensor resides. The **TensorV2** object is located at the start of the buffer, and the tensor data is contiguously arranged after the object. The caller needs to obtain the buffer address through the holder's **get()** and cast it to a **TensorV2** pointer for use. The object and the data area remain valid within the lifetime of the holder.
 
 ## Constraints
 

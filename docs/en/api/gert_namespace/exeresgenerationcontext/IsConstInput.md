@@ -1,6 +1,6 @@
 # IsConstInput
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T02:49:24.481Z pushedAt=2026-10-15T03:48:04.870Z -->
+<!-- md-trans-meta sourceCommit=5dea46e9bc41c05e7692f2ec8ab097188c5c1b67 translatedAt=2026-12-07T06:28:05.299Z pushedAt=2026-12-16T06:37:25.803Z nl=2 -->
 
 ## Function
 
@@ -31,7 +31,7 @@ None
 ```cpp
 bool IsConstInput(ExeResGenerationContext *context) {
   ge::AscendString name = "XXX";
-  bool status = *context->IsConstInput(name);
+  bool status = context->IsConstInput(name);
   ...
 }
 ```

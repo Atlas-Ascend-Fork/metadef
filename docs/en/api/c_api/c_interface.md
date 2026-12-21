@@ -1,6 +1,6 @@
 # C API
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T01:02:40.423Z pushedAt=2026-10-15T03:48:04.666Z -->
+<!-- md-trans-meta sourceCommit=167d50362f80936baedcb1cfb44dcbe416003e9c translatedAt=2026-12-07T06:13:30.914Z pushedAt=2026-12-16T06:37:25.762Z nl=2 -->
 
 - [C\_DataType](C_DataType.md)
 - [C\_Format](C_Format.md)

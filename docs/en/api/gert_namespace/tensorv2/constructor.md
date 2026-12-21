@@ -1,6 +1,6 @@
 # Constructor
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T04:23:14.584Z pushedAt=2026-10-15T03:48:05.050Z -->
+<!-- md-trans-meta sourceCommit=1c7cb38454dbd392f5cab77093d78f7d4b05267d translatedAt=2026-12-07T06:55:52.394Z pushedAt=2026-12-16T06:37:25.868Z nl=2 -->
 
 ## Function
 
@@ -27,7 +27,7 @@ TensorV2(const StorageShape &storage_shape, const StorageFormat &storage_format,
 |addr|Input|Specifies the memory address where the actual data of the tensor is stored. **TensorAddress** type, defined as follows: using TensorAddress = void *;|
 |manager|Input|Management function for the tensor data. If **manager** is null, **addr** is considered the data address of the tensor, and this data does not need to be freed. using TensorAddrManager = ge::graphStatus (*)(TensorAddress addr, TensorOperateType operate_type, void **out);enum TensorOperateType {  kGetTensorAddress,  ///< Obtain the address of the Tensor.    kFreeTensor,        ///< Free the Tensor.    kPlusShareCount,    ///< Share the Tensor.    kTensorOperateType};|
 |stride|Input|Specifies the stride information of the tensor. **Stride** type.|
-|offset|Input|Specifies the offset information of the tensor. **int64_t** type.|
+|offset|Input|Specifies the offset information of the tensor, in units of tensor elements. int64_t type.|
 
 ## Return Value
 

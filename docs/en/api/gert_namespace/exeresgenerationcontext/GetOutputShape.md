@@ -1,6 +1,6 @@
 # GetOutputShape
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T02:47:51.125Z pushedAt=2026-10-15T03:48:04.866Z -->
+<!-- md-trans-meta sourceCommit=4e26a5268c441109dadab9fcc9bd17c4698e89cd translatedAt=2026-12-07T06:28:04.284Z pushedAt=2026-12-16T06:37:25.803Z nl=2 -->
 
 ## Function
 
@@ -29,9 +29,9 @@ When using it, ensure that you do not modify the returned **StorageShape** or at
 ## Example
 
 ```cpp
-gert::StorageShape* GetOutputShape(ExeResGenerationContext* context) {
+const gert::StorageShape* GetOutputShape(ExeResGenerationContext* context) {
   int64_t index = 9;
-  gert::StorageShape* shape = context->GetOutputShape(index);
+  const gert::StorageShape* shape = context->GetOutputShape(index);
   ...
 }
 ```

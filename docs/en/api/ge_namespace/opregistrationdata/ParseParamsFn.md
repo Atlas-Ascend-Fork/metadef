@@ -1,6 +1,6 @@
 # ParseParamsFn
 
-<!-- md-trans-meta sourceCommit=be935a2e3ccf85ec208a4650797dabe60fc68a79 translatedAt=2026-10-09T01:46:56.028Z pushedAt=2026-10-15T03:48:04.735Z -->
+<!-- md-trans-meta sourceCommit=88053ee2ad310cd1c12d9c205a61162fca788ff3 translatedAt=2026-12-07T06:17:56.446Z pushedAt=2026-12-16T06:37:25.772Z nl=2 -->
 
 ## Function
 
@@ -36,4 +36,4 @@ using ParseParamFunc = std::function<domi::Status(const google::protobuf::Messag
 ```
 
 - The first parameter is an input, a protobuf-format data structure (derived from the prototxt file of the original model) that contains operator attribute information.
-- The second parameter is an output, the operator data structure of the model adapted to the AI processor, which stores operator information. For details about the **Operator** class, see [*GE Graph Engine API*](https://gitcode.com/cann/ge/blob/master/docs/en/api/graph_engine_api/README.md).
+- The second parameter is an output, the operator data structure of the model adapted to the AI processor, which stores operator information. For details about the **Operator** class, see [GE Graph Engine API](https://gitcode.com/cann/ge/blob/9.3.0/docs/en/api/graph_engine_api/README.md).

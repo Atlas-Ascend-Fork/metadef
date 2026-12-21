@@ -1,6 +1,6 @@
 # SetBlockDim
 
-<!-- md-trans-meta sourceCommit=e644a5b0043dce46383ff72574dad115120b2ba7 translatedAt=2026-10-09T04:50:54.271Z pushedAt=2026-10-15T03:48:05.103Z -->
+<!-- md-trans-meta sourceCommit=88053ee2ad310cd1c12d9c205a61162fca788ff3 translatedAt=2026-12-07T07:01:29.397Z pushedAt=2026-12-16T06:37:25.884Z nl=2 -->
 
 ## Function
 
@@ -33,9 +33,9 @@ The supplementary description of this parameter is as follows:
 
 > [!NOTE] Note
 >
-> - For details about the core count APIs such as **GetCoreNumAiv** and **PlatformAscendC**, see *[Ascend C API](https://gitcode.com/cann/asc-devkit/blob/master/docs/en/api/README.md)*.
+> - For details about the APIs for obtaining the number of cores such as **GetCoreNumAiv** and **PlatformAscendC**, see [Ascend C API Reference](https://gitcode.com/cann/asc-devkit/blob/9.3.0/docs/en/api/README.md).
 >
-> - For details about the **aclrtSetStreamResLimit** API, see *[Runtime API](https://gitcode.com/cann/runtime/blob/master/docs/en/api_ref/README.md)*.
+> - For details about the **aclrtSetStreamResLimit** API, see [Runtime API Reference](https://gitcode.com/cann/runtime/blob/9.3.0/docs/en/api_ref/README.md).
 
 ## Return Value
 

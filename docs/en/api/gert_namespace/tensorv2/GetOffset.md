@@ -1,10 +1,10 @@
 # GetOffset
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T04:25:01.846Z pushedAt=2026-10-15T03:48:05.054Z -->
+<!-- md-trans-meta sourceCommit=1c7cb38454dbd392f5cab77093d78f7d4b05267d translatedAt=2026-12-07T06:55:53.548Z pushedAt=2026-12-16T06:37:25.869Z nl=2 -->
 
 ## Function
 
-Obtains the offset in a tensor.
+Obtains the offset in the tensor. The offset is measured in tensor elements.
 
 ## Function Prototype
 
@@ -18,7 +18,7 @@ None
 
 ## Return Value
 
-Offset in a tensor.
+Offset in the tensor, measured in tensor elements.
 
 ## Constraints
 

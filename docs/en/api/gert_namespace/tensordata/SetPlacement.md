@@ -1,6 +1,6 @@
 # SetPlacement
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T04:22:11.456Z pushedAt=2026-10-15T03:48:05.048Z -->
+<!-- md-trans-meta sourceCommit=afd31b48bd8f4d8f0f11d10f2a420ff9b015f9a0 translatedAt=2026-12-07T06:55:21.263Z pushedAt=2026-12-16T06:37:25.866Z nl=2 -->
 
 ## Function
 
@@ -31,5 +31,5 @@ None
 ```cpp
 auto addr = reinterpret_cast<void *>(0x10);
 TensorData td(addr, nullptr);
-auto td_place = td.SetPlacement(kOnHost);
+td.SetPlacement(kOnHost);
 ```

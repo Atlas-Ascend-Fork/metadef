@@ -1,6 +1,6 @@
 # DataType
 
-<!-- md-trans-meta sourceCommit=430be1708da12becf5b9ad820ae1b46890d29413 translatedAt=2026-10-16T01:36:53.910Z pushedAt=2026-10-16T02:00:17.871Z -->
+<!-- md-trans-meta sourceCommit=88053ee2ad310cd1c12d9c205a61162fca788ff3 translatedAt=2026-12-07T06:21:45.173Z pushedAt=2026-12-16T06:37:25.779Z nl=2 -->
 
 The **DataType** enumeration values are defined as follows:
 
@@ -55,10 +55,8 @@ enum DataType {
 ```
 
 <!-- npu="950" id1 -->
-DT\_HIFLOAT8, DT\_FLOAT8\_E5M2, DT\_FLOAT8\_E4M3FN, DT\_FLOAT8\_E8M0, DT\_FLOAT6\_E3M2, DT\_FLOAT6\_E2M3, DT\_FLOAT4\_E2M1, DT\_FLOAT4\_E1M2: Supported only on Ascend 950PR&950DT products.
+- DT\_HIFLOAT8, DT\_FLOAT8\_E5M2, DT\_FLOAT8\_E4M3FN, DT\_FLOAT8\_E8M0, DT\_FLOAT6\_E3M2, DT\_FLOAT6\_E2M3, DT\_FLOAT4\_E2M1, DT\_FLOAT4\_E1M2: Supported only on Ascend 950PR&950DT products.
 <!-- end id1 -->
+- The DT_HIFLOAT4 and DT_HIFLOAT4_SCALE types are not supported in the current version.
 
-<!-- npu="IPV350" id2 -->
-IPTV350: DT_HIFLOAT8, DT_FLOAT8_E5M2, DT_FLOAT8_E4M3FN, DT_FLOAT8_E8M0, DT_FLOAT6_E3M2, DT_FLOAT6_E2M3, DT_FLOAT4_E2M1, DT_FLOAT4_E1M2: This type is not supported in the current version.
-<!-- end id2 -->
 <!-- @ref: metadef/res/docs/api/DataType_res.md#id1 -->

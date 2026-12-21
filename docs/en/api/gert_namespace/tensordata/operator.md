@@ -1,6 +1,6 @@
 # operator=
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T04:21:26.766Z pushedAt=2026-10-15T03:48:05.046Z -->
+<!-- md-trans-meta sourceCommit=e3ece366e96961121330e518e7c775239ae5c080 translatedAt=2026-12-07T06:54:56.131Z pushedAt=2026-12-16T06:37:25.867Z nl=2 -->
 
 ## Function
 
@@ -23,7 +23,7 @@ TensorData& operator= (TensorData &&other) noexcept
 
 ## Return Value
 
-Returns a reference to this **TensorData** object, which takes over the resources from **other**.
+Returns a reference to the current **TensorData** object, which takes over the resources of the other object.
 
 ## Constraints
 

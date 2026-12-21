@@ -1,6 +1,6 @@
 # FusionParseParamsFn (Overload)
 
-<!-- md-trans-meta sourceCommit=e644a5b0043dce46383ff72574dad115120b2ba7 translatedAt=2026-10-09T01:40:44.504Z pushedAt=2026-10-15T03:48:04.723Z -->
+<!-- md-trans-meta sourceCommit=88053ee2ad310cd1c12d9c205a61162fca788ff3 translatedAt=2026-12-07T06:16:39.412Z pushedAt=2026-12-16T06:37:25.769Z nl=2 -->
 
 ## Function
 
@@ -33,7 +33,7 @@ Status FusionParseParamByOpFunc(const std::vector<ge::Operator> &op_src,  ge::Op
 |op_src|Input|Fusion operator data structure that stores the operator attributes of the original model within a group of scopes.|
 |op_dest|Output|Fusion operator data structure that stores the fusion operator information.|
 
-For details about the **Operator** class, see *[GE Graph Engine API](https://gitcode.com/cann/ge/blob/master/docs/en/api/graph_engine_api/README.md)*.
+For details about the **Operator** class, see [GE Graph Engine API](https://gitcode.com/cann/ge/blob/9.3.0/docs/en/api/graph_engine_api/README.md).
 
 ## Example
 

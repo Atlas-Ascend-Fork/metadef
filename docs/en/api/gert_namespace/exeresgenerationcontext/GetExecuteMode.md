@@ -1,6 +1,6 @@
 # GetExecuteMode
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T02:46:34.981Z pushedAt=2026-10-15T03:48:04.863Z -->
+<!-- md-trans-meta sourceCommit=5dea46e9bc41c05e7692f2ec8ab097188c5c1b67 translatedAt=2026-12-07T06:27:33.014Z pushedAt=2026-12-16T06:37:25.799Z nl=2 -->
 
 ## Function
 
@@ -36,7 +36,7 @@ None
 
 ```cpp
 ExecuteMode  GetExecuteMode(ExeResGenerationContext *context) {
-  ExecuteMode mode = *context->GetExecuteMode();
+  ExecuteMode mode = context->GetExecuteMode();
   ...
 }
 ```

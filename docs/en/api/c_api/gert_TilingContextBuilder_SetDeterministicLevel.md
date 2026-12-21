@@ -1,6 +1,6 @@
 # gert\_TilingContextBuilder\_SetDeterministicLevel
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T01:03:00.476Z pushedAt=2026-10-15T03:48:04.666Z -->
+<!-- md-trans-meta sourceCommit=470864737272f131933736878bfaf307a5d67ebc translatedAt=2026-12-07T06:13:28.336Z pushedAt=2026-12-16T06:37:25.762Z nl=2 -->
 
 ## Function
 
@@ -31,5 +31,5 @@ None
 
 ```cpp
 OpTilingContextBuilder ctx_builder;
-auto ret = gert_TilingContextBuilder_SetDeterministicLevel(reinterprete_cast<void *>(&ctx_builder), 2);
+auto ret = gert_TilingContextBuilder_SetDeterministicLevel(reinterpret_cast<void *>(&ctx_builder), 2);
 ```

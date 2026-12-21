@@ -1,6 +1,6 @@
 # Introduction
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T03:44:33.182Z pushedAt=2026-10-15T03:48:04.965Z -->
+<!-- md-trans-meta sourceCommit=bcd7e0312066d760612e7021acabb48957646e3d translatedAt=2026-12-07T06:41:58.889Z pushedAt=2026-12-16T06:37:25.836Z nl=2 -->
 
 **OpTilingContextBuilder** is used to build a **TilingContext**. The constructed context serves as an input parameter during operator tiling computation to obtain necessary data such as operator inputs and outputs. After the tiling computation is complete, the results are written back to the context.
 

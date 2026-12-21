@@ -1,10 +1,10 @@
 # Introduction
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T03:30:01.923Z pushedAt=2026-10-15T03:48:04.937Z -->
+<!-- md-trans-meta sourceCommit=a66829cd3e50ec286bf3be7e01b95f0c20ce9ca4 translatedAt=2026-12-07T06:39:55.823Z pushedAt=2026-12-16T06:37:25.831Z nl=2 -->
 
 **OpImplRegisterV2** is an operator implementation registration utility class used for custom operator development. It supports the following features:
 
-- Registers the shape inference, data type inference, and range inference implementations of an operator.
+- Registers the shape inference, data type inference, range inference, and symbol inference implementations of the registered operator.
 - Registers the Tiling computation implementation of an operator.
 - Registers the attribute information of an operator.
 - Specifies the input indexes that the shape inference and Tiling computation depend on.

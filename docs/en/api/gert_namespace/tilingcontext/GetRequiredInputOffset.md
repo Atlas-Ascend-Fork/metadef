@@ -1,6 +1,6 @@
 # GetRequiredInputOffset
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T04:43:17.000Z pushedAt=2026-10-15T03:48:05.089Z -->
+<!-- md-trans-meta sourceCommit=486bd0bb007b0fdafac823743f5280d036c143a0 translatedAt=2026-12-07T06:59:10.934Z pushedAt=2026-12-16T06:37:25.877Z nl=2 -->
 
 ## Function
 
@@ -23,7 +23,7 @@ int64_t GetRequiredInputOffset(const size_t ir_index) const
 
 ## Return Value
 
-Offset of the specified input tensor. If the input **ir\_index** is invalid or the tensor does not carry non-contiguous description information, **-1** is returned.
+Offset of the input tensor specified by **ir\_index**. If the input **ir\_index** is invalid, the input is not instantiated, or the tensor does not carry non-contiguous description information, **-1** is returned.
 
 ## Constraints
 

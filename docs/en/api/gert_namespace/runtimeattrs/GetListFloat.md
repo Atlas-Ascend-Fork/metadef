@@ -1,6 +1,6 @@
 # GetListFloat
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T03:54:58.861Z pushedAt=2026-10-15T03:48:04.986Z -->
+<!-- md-trans-meta sourceCommit=1f02668a8241fcd61d65d288cbd1661b31695d36 translatedAt=2026-12-07T06:45:04.309Z pushedAt=2026-12-16T06:37:25.845Z nl=2 -->
 
 ## Function
 
@@ -20,7 +20,7 @@ const TypedContinuousVector<float> *GetListFloat(const size_t index) const
 
 ## Return Value
 
-Pointer to the attribute value.
+Pointer to the attribute value. Returns a null pointer when index\>=GetAttrNum().
 
 ## Constraints
 

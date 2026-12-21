@@ -1,12 +1,12 @@
 # IOInstanceNum
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T03:23:25.830Z pushedAt=2026-10-15T03:48:04.927Z -->
+<!-- md-trans-meta sourceCommit=c540aab9a1707616f096246bb8590069d06c8d8d translatedAt=2026-12-07T06:39:10.768Z pushedAt=2026-12-16T06:37:25.828Z nl=2 -->
 
 ## Function
 
-When the number of instances of an input IR prototype is not 1 (typically in optional-input or dynamic-input scenarios), set the instance count for each input IR prototype of the operator to construct ComputeNodeInfo for each subclass Context.
+When the number of instances of an input IR prototype is not 1 (typically in optional input or dynamic input scenarios), set the number of instances of each input IR prototype of the operator to construct the **ComputeNodeInfo** information of each subclass context.
 
-## Function Prototype
+## Prototype
 
 ```cpp
 T &IOInstanceNum(const std::vector<uint32_t> &input_instance_num, const std::vector<uint32_t> &output_instance_num)
@@ -21,9 +21,9 @@ T &IOInstanceNum(const std::vector<uint32_t> &input_instance_num, const std::vec
 
 ## Return Value
 
-Returns a reference of the subclass object type **T** to support chained calls on the subclass.
+Returns a reference of the subclass object type **T**, which supports chained calls on the subclass.
 
 ## Constraints
 
-- If this API or [IONum](IONum.md) is called more than once, the last call determines the input and output count configuration.
-- Determine the input and output counts using `IONum()` or `IOInstanceNum()` before setting Tensors and their descriptions. After Tensors have been supplied, the input and output count configuration must not be changed; create a new Builder if changes are needed.
+- If this API or [IONum](IONum.md) is called multiple times, the input/output quantity configuration is determined by the last call.
+- Determine the number of inputs and outputs through `IONum()` or `IOInstanceNum()` before setting the tensor and its description. After a tensor is passed in, the input/output quantity configuration must not be modified. To modify it, create a new Builder.

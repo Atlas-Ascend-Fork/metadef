@@ -1,6 +1,6 @@
 # Introduction
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T03:22:26.071Z pushedAt=2026-10-15T03:48:04.923Z -->
+<!-- md-trans-meta sourceCommit=bcd7e0312066d760612e7021acabb48957646e3d translatedAt=2026-12-07T06:38:29.557Z pushedAt=2026-12-16T06:37:25.825Z nl=2 -->
 
 **OpCheckContext** inherits from **ExtendedKernelContext** and is a context class used for operator parameter and shape validation. The core purpose of **OpCheckContext** is to validate the shapes, data types, and dimensions of input and output tensors before operator registration or execution, ensuring that the operator runs safely and correctly.
 

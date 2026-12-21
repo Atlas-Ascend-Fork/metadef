@@ -1,6 +1,6 @@
 # GetOriginDataType
 
-<!-- md-trans-meta sourceCommit=3546dd3f154857d3da51573eb7cca3d0cb68702a translatedAt=2026-10-09T02:03:38.998Z pushedAt=2026-10-15T03:48:04.760Z -->
+<!-- md-trans-meta sourceCommit=8fc1b9809483ebe179ca54254378d73b8d7a4f8e translatedAt=2026-12-07T06:19:09.046Z pushedAt=2026-12-16T06:37:25.775Z nl=2 -->
 
 ## Function
 
@@ -18,7 +18,7 @@ None
 
 ## Return Value
 
-[DataType](../DataType.md) type: original data type of the Tensor described by **TensorDesc**.
+[DataType](../DataType.md), the original data type of the tensor described by TensorDesc. Returns `DT_UNDEFINED` if the original data type is not set.
 
 ## Exception Handling
 

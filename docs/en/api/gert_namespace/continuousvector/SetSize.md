@@ -1,6 +1,6 @@
 # SetSize
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T02:42:49.964Z pushedAt=2026-10-15T03:48:04.856Z -->
+<!-- md-trans-meta sourceCommit=103e11051099e4a821a1209f1a91a4bb83fff087 translatedAt=2026-12-07T06:26:38.091Z pushedAt=2026-12-16T06:37:25.797Z nl=2 -->
 
 ## Function
 
@@ -22,7 +22,7 @@ ge::graphStatus SetSize(const size_t size)
 
 Returns **ge::GRAPH\_SUCCESS** on success.
 
-Returns **ge::GRAPH\_FAILED** on failure when the set **size** is greater than capacity.
+Returns **ge::GRAPH\_PARAM\_OUT\_OF\_RANGE** when the set **size** is greater than **capacity**.
 
 ## Constraints
 
@@ -35,5 +35,5 @@ size_t capacity = 100U;
 auto cv_holder = ContinuousVector::Create<int64_t>(capacity);
 auto cv = reinterpret_cast<ContinuousVector *>(cv_holder.get());
 auto ret = cv->SetSize(10U); // ge::GRAPH_SUCCESS
-ret = cv->GetSize(101U); // ge::GRAPH_FAILED
+ret = cv->SetSize(101U); // ge::GRAPH_PARAM_OUT_OF_RANGE
 ```

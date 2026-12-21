@@ -1,6 +1,6 @@
 # TilingData
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T03:46:54.393Z pushedAt=2026-10-15T03:48:04.970Z -->
+<!-- md-trans-meta sourceCommit=f9d49c3fc2601becd4224501d9d06fcfe2cb6785 translatedAt=2026-12-07T06:42:35.623Z pushedAt=2026-12-16T06:37:25.838Z nl=2 -->
 
 ## Function
 
@@ -26,4 +26,5 @@ OpTilingContextBuilder &TilingData(const gert::TilingData *tiling_data, gert::Ch
 ## Constraints
 
 - Before calling the **Build** method, you must set **TilingData** or **TilingDataSize**; otherwise, the constructed **TilingContext** will contain undefined data.
-- For parameters passed by pointers (**void\***), the memory ownership belongs to the caller; the caller must ensure that the pointers remain valid throughout the lifetime of the **ContextHolder** object.
+- When no deleter is passed in, **tiling_data** is a borrowed pointer whose memory is managed by the caller. The caller must ensure that it remains valid throughout the lifetime of the **ContextHolder** and must not release the memory before the holder is destroyed.
+- When a deleter is explicitly passed in, the **ContextHolder** is responsible for calling the deleter to release **tiling_data**, and the caller must not release the same object again. If **TilingData** or **TilingDataSize** is set again before **Build**, the non-null deleter associated with the old pointer is called upon replacement.

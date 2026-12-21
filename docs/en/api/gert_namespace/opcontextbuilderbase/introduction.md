@@ -1,6 +1,6 @@
 # Introduction
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T03:23:25.585Z pushedAt=2026-10-15T03:48:04.926Z -->
+<!-- md-trans-meta sourceCommit=bcd7e0312066d760612e7021acabb48957646e3d translatedAt=2026-12-07T06:38:44.962Z pushedAt=2026-12-16T06:37:25.826Z nl=2 -->
 
 **OpContextBuilderBase** is the base class of each **ContextBuilder**. It is used to construct the operator information in the subclass **context**, including the operator type, name, input/output prototype count, input/output instance count, attributes, and other information.
 

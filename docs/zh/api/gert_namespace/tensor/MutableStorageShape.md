@@ -25,7 +25,8 @@ Shape &MutableStorageShape()
 ## 调用示例
 
 ```cpp
-StorageShape sh({1, 2, 3}, {2, 1, 3});
-Tensor t = {sh, {ge::FORMAT_ND, ge::FORMAT_FRACTAL_NZ, {}}, kOnHost, ge::DT_FLOAT, nullptr};
-auto shape = t.MutableStorageShape(); // 2,1,3
+gert::StorageShape sh({1, 2, 3}, {2, 1, 3});
+gert::Tensor t = {sh, {ge::FORMAT_ND, ge::FORMAT_FRACTAL_NZ, {}}, gert::kOnHost, ge::DT_FLOAT, nullptr};
+auto &shape = t.MutableStorageShape();
+shape.SetDim(0, 4);
 ```

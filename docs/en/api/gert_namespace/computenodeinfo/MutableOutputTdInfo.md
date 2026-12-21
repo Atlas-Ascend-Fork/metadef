@@ -1,6 +1,6 @@
 # MutableOutputTdInfo
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T02:38:23.986Z pushedAt=2026-10-15T03:48:04.845Z -->
+<!-- md-trans-meta sourceCommit=1f02668a8241fcd61d65d288cbd1661b31695d36 translatedAt=2026-12-07T06:26:17.828Z pushedAt=2026-12-16T06:37:25.796Z nl=2 -->
 
 ## Function
 
@@ -20,7 +20,7 @@ CompileTimeTensorDesc *MutableOutputTdInfo(const size_t index) const
 
 ## Return Value
 
-Tensor description. The returned object is non-**const**.
+Tensor description. The returned object is non-const. When index\>=GetOutputsNum(), a null pointer is returned.
 
 ## Constraints
 

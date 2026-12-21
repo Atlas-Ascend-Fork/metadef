@@ -1,6 +1,6 @@
 # GetFormatName
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T01:14:29.606Z pushedAt=2026-10-15T03:48:04.678Z -->
+<!-- md-trans-meta sourceCommit=a6486802a006aba89cd4e4cd937ac5c416887d6e translatedAt=2026-12-07T06:22:37.759Z pushedAt=2026-12-16T06:37:25.781Z nl=2 -->
 
 ## Function
 
@@ -20,7 +20,7 @@ const char_t *GetFormatName(Format format)
 
 ## Return Value
 
-Returns the string description corresponding to the **Format**. If the **Format** is invalid or unrecognized, returns **nullptr**.
+The string description corresponding to the format. For an unrecognized format or a value greater than or equal to `FORMAT_END`, returns `"UNKNOWN"`; the function never returns `nullptr`.
 
 ## Exception Handling
 

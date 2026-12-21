@@ -1,6 +1,6 @@
 # gert Namespace
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T02:21:16.159Z pushedAt=2026-10-15T03:48:04.784Z -->
+<!-- md-trans-meta sourceCommit=a66829cd3e50ec286bf3be7e01b95f0c20ce9ca4 translatedAt=2026-12-07T07:05:23.668Z pushedAt=2026-12-16T06:37:25.892Z nl=2 -->
 
 - [AnchorInstanceInfo](anchorinstanceinfo/AnchorInstanceInfo.md)
 
@@ -29,6 +29,8 @@
 - [InferShapeContext](infershapecontext/InferShapeContext.md)
 
 - [InferShapeRangeContext](infershaperangecontext/InferShapeRangeContext.md)
+
+- [InferSymbolContext](infersymbolcontext/InferSymbolContext.md)
 
 - [OpCheckContext](opcheckcontext/OpCheckContext.md)
 
@@ -61,6 +63,10 @@
 - [StreamInfo](StreamInfo.md)
 
 - [Stride](stride/Stride.md)
+
+- [SymbolShape](symbolshape/SymbolShape.md)
+
+- [SymbolTensor](symboltensor/SymbolTensor.md)
 
 - [SyncResInfo](SyncResInfo.md)
 

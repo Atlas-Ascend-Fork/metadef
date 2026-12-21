@@ -1,6 +1,6 @@
 # CalcTotalSize
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T04:56:39.622Z pushedAt=2026-10-15T03:48:05.110Z -->
+<!-- md-trans-meta sourceCommit=ef066087dee28cb36defb6a65e02d527d0553bf3 translatedAt=2026-12-07T07:03:52.868Z pushedAt=2026-12-16T06:37:25.887Z nl=2 -->
 
 ## Function
 
@@ -34,5 +34,5 @@ None
 auto td_buf = TilingData::CreateCap(100U);
 auto td = reinterpret_cast<TilingData *>(td_buf.get());
 size_t total_size = 0U;
-auto ret = td->CalcTotalSize(td.GetCapacity, total_size); // total_size = 100 + sizeof(TilingData)
+auto ret = TilingData::CalcTotalSize(td->GetCapacity(), total_size); // total_size = 100 + sizeof(TilingData)
 ```

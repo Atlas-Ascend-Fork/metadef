@@ -1,6 +1,6 @@
 # MutableInputInstanceInfo
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T02:37:21.665Z pushedAt=2026-10-15T03:48:04.843Z -->
+<!-- md-trans-meta sourceCommit=62ae15c742dd7c3e0e41285aaef126e812baebab translatedAt=2026-12-07T06:25:30.961Z pushedAt=2026-12-16T06:37:25.793Z nl=2 -->
 
 ## Function
 
@@ -20,7 +20,7 @@ AnchorInstanceInfo *MutableInputInstanceInfo(const size_t ir_index) const
 
 ## Return Value
 
-Returns the address of the instantiated object. The returned object is non-**const**.
+When **ir_index** is less than **GetIrInputsNum()**, a pointer to the modifiable instance information is returned; otherwise, **nullptr** is returned. The caller should check whether the pointer is null before use.
 
 ## Constraints
 

@@ -1,6 +1,6 @@
 # GetOutputTdInfo
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T02:36:09.132Z pushedAt=2026-10-15T03:48:04.842Z -->
+<!-- md-trans-meta sourceCommit=1f02668a8241fcd61d65d288cbd1661b31695d36 translatedAt=2026-12-07T06:25:06.287Z pushedAt=2026-12-16T06:37:25.792Z nl=2 -->
 
 ## Function
 
@@ -20,7 +20,7 @@ const CompileTimeTensorDesc *GetOutputTdInfo(const size_t index) const
 
 ## Return Value
 
-Returns the **const**-type tensor description.
+Returns const-type tensor description information. If **index** \>= **GetOutputsNum(),** a null pointer is returned.
 
 ## Constraints
 

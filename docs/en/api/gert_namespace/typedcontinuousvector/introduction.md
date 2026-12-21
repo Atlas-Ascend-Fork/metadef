@@ -1,6 +1,6 @@
 # Introduction
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T05:00:36.364Z pushedAt=2026-10-15T03:48:05.118Z -->
+<!-- md-trans-meta sourceCommit=bcd7e0312066d760612e7021acabb48957646e3d translatedAt=2026-12-07T07:04:57.067Z pushedAt=2026-12-16T06:37:25.890Z nl=2 -->
 
 This class inherits from the **ContinuousVector** class. Unlike the **ContinuousVector** class, **MutableData** and **GetData** return the address of the specified type instead of **void \***. Therefore, it is called **Typed**.
 

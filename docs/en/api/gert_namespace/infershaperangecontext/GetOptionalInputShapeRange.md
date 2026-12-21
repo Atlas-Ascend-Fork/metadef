@@ -1,6 +1,6 @@
 # GetOptionalInputShapeRange
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T03:18:45.041Z pushedAt=2026-10-15T03:48:04.917Z -->
+<!-- md-trans-meta sourceCommit=6fa5973e739eec9014f5ffc0c0bcbc527d00e79d translatedAt=2026-12-07T06:31:46.518Z pushedAt=2026-12-16T06:37:25.814Z nl=2 -->
 
 ## Function
 
@@ -31,6 +31,9 @@ None
 ```cpp
 const auto infer_shape_range_func = [](gert::InferShapeRangeContext *context) -> graphStatus {
   auto input_shape_range = context->GetOptionalInputShapeRange(0U);
+  if (input_shape_range == nullptr) {
+    return GRAPH_FAILED;
+  }
   auto output_shape_range = context->GetOutputShapeRange(0U);
   output_shape_range->SetMin(const_cast<gert::Shape *>(input_shape_range->GetMin()));
   output_shape_range->SetMax(const_cast<gert::Shape *>(input_shape_range->GetMax()));

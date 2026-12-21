@@ -1,6 +1,6 @@
 # GetOptionalInputTensorRange
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T03:19:14.771Z pushedAt=2026-10-15T03:48:04.919Z -->
+<!-- md-trans-meta sourceCommit=4c4c0874010a4cf17eda16ea896b7df8735f3029 translatedAt=2026-12-07T06:32:06.637Z pushedAt=2026-12-16T06:37:25.816Z nl=2 -->
 
 ## Function
 
@@ -37,6 +37,9 @@ If the input is not set as data-dependent, when calling this API to obtain the t
 ```cpp
 const auto infer_shape_range_func = [](gert::InferShapeRangeContext *context) -> graphStatus {
   auto input_shape_range = context->GetOptionalInputTensorRange(0U);
+  if (input_shape_range == nullptr) {
+    return GRAPH_FAILED;
+  }
   auto output_shape_range = context->GetOutputShapeRange(0U);
   *output_shape_range->GetMin() = input_shape_range->GetMin()->GetStorageShape();
   *output_shape_range->GetMax() = input_shape_range->GetMax()->GetStorageShape();

@@ -1,6 +1,6 @@
 # CalcSize
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T02:32:20.037Z pushedAt=2026-10-15T03:48:04.833Z -->
+<!-- md-trans-meta sourceCommit=cae81d9f82c253154bbc511f20287832caf2e918 translatedAt=2026-12-07T06:24:15.542Z pushedAt=2026-12-16T06:37:25.789Z nl=2 -->
 
 ## Function
 
@@ -32,7 +32,7 @@ The return value is of the **graphStatus** type (**uint32\_t**). Its different s
 |Status|Value|Description|
 |--|--|--|
 |ge::GRAPH_SUCCESS|0|Execution succeeded.|
-|ge::GRAPH_PARAM_INVALID|50331649|Execution failed. The parameter is invalid and failed validation.|
+|ge::PARAM_INVALID|1343225857|Execution failed. The parameter is invalid. A multiplication or addition overflow occurred during size calculation.|
 
 ## Constraints
 

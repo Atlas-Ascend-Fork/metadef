@@ -1,6 +1,6 @@
 # OpSelectFormat
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T03:32:24.190Z pushedAt=2026-10-15T03:48:04.941Z -->
+<!-- md-trans-meta sourceCommit=c121bf3054f1c7736b427cf826da4face4309bbf translatedAt=2026-12-07T06:40:41.162Z pushedAt=2026-12-16T06:37:25.832Z nl=2 -->
 
 ## Function
 
@@ -16,7 +16,7 @@ OpImplRegisterV2 &OpSelectFormat(OP_CHECK_FUNC_V2 op_select_format_func)
 
 |Parameter|Input/Output|Description|
 |--|--|--|
-|**op_select_format_func**|Input|**OP_CHECK_FUNC_V2** function to be registered. The **OP_CHECK_FUNC_V2** type is defined as follows:<br>`using OP_CHECK_FUNC_V2 = ge::graphStatus (*)(const OpCheckContext *context, ge::AscendString &result);`|
+|op_select_format_func|Input|**OP_CHECK_FUNC_V2** function to be registered. The **OP_CHECK_FUNC_V2** type is defined as follows:<br>`using OP_CHECK_FUNC_V2 = ge::graphStatus (*)(const OpCheckContext *context, ge::AscendString &result);`|
 
 ## Return Value
 

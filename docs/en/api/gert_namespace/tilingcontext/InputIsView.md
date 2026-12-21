@@ -1,14 +1,14 @@
 # InputIsView
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T04:48:03.980Z pushedAt=2026-10-15T03:48:05.098Z -->
+<!-- md-trans-meta sourceCommit=4e5570d3fdc4963e8a35c8d204b06a301f37f6f5 translatedAt=2026-12-07T07:00:14.563Z pushedAt=2026-12-16T06:37:25.881Z nl=2 -->
 
 ## Function
 
-Checks whether the input tensor corresponding to the given operator input index carries non-contiguous description information. The input index here refers to the actual index after operator instantiation, not the index in the prototype definition.
+Checks whether the corresponding input carries non-contiguous description information based on the operator input index. The input index here refers to the actual index after operator instantiation, not the index in the prototype definition.
 
-A return value of true only indicates that the stride and offset of the input can be obtained through GetInputStride/GetInputOffset. It does not mean that the input is actually a non-contiguous tensor; the input may be a contiguous tensor carrying the default stride.
+Returning **true** only indicates that the stride and offset of the input can be obtained through **GetInputStride**/**GetInputOffset**. It does not mean that the input is actually a non-contiguous tensor. The input may be a contiguous tensor carrying the default stride.
 
-## Function Prototype
+## Prototype
 
 ```cpp
 bool InputIsView(const size_t index) const

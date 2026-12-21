@@ -1,6 +1,6 @@
 # GetInputShape
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T02:46:44.071Z pushedAt=2026-10-15T03:48:04.864Z -->
+<!-- md-trans-meta sourceCommit=4e26a5268c441109dadab9fcc9bd17c4698e89cd translatedAt=2026-12-07T06:27:44.167Z pushedAt=2026-12-16T06:37:25.801Z nl=2 -->
 
 ## Function
 
@@ -29,9 +29,9 @@ When using it, ensure that you do not modify or attempt to release the returned 
 ## Example
 
 ```cpp
-gert::StorageShape* GetInputShape(ExeResGenerationContext* context) {
+const gert::StorageShape* GetInputShape(ExeResGenerationContext* context) {
   int64_t index = 9;
-  gert::StorageShape* shape = context->GetInputShape(index);
+  const gert::StorageShape* shape = context->GetInputShape(index);
   ...
 }
 ```

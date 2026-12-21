@@ -1,6 +1,6 @@
 # ge Namespace
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T01:10:03.653Z pushedAt=2026-10-15T03:48:04.673Z -->
+<!-- md-trans-meta sourceCommit=a22884133c7913674c320a7fd7b37f9d0c5af8ff translatedAt=2026-12-07T06:22:30.488Z pushedAt=2026-12-16T06:37:25.781Z nl=2 -->
 
 - [Allocator](allocator/Allocator.md)
 - [AscendString](ascendstring/AscendString.md)

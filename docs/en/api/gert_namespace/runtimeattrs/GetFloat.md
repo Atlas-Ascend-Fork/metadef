@@ -1,6 +1,6 @@
 # GetFloat
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T03:54:30.323Z pushedAt=2026-10-15T03:48:04.985Z -->
+<!-- md-trans-meta sourceCommit=1f02668a8241fcd61d65d288cbd1661b31695d36 translatedAt=2026-12-07T06:44:30.004Z pushedAt=2026-12-16T06:37:25.843Z nl=2 -->
 
 ## Function
 
@@ -20,7 +20,7 @@ const float *GetFloat(const size_t index) const
 
 ## Return Value
 
-Pointer to the attribute value.
+Pointer to the attribute value. Returns a null pointer when index\>=GetAttrNum().
 
 ## Constraints
 

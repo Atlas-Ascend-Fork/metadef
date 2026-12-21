@@ -1,6 +1,6 @@
 # GetAddr
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T04:19:55.730Z pushedAt=2026-10-15T03:48:05.042Z -->
+<!-- md-trans-meta sourceCommit=d45e3f8dd7684077fd47c6fd39703cb7f9c8dedd translatedAt=2026-12-07T06:54:49.878Z pushedAt=2026-12-16T06:37:25.865Z nl=2 -->
 
 ## Function
 
@@ -18,7 +18,7 @@ None
 
 ## Return Value
 
-Tensor address.
+Tensor address. Returns `nullptr` when the internal address is empty or the manager returns a value other than `ge::GRAPH_SUCCESS` for the `kGetTensorAddress` operation; returns the address set by the callback when the callback succeeds.
 
 ## Constraints
 
@@ -29,5 +29,5 @@ None
 ```cpp
 auto addr = reinterpret_cast<void *>(0x10);
 TensorData td(addr, nullptr);
-auto addr = td.GetAddr(); // 0x10
+auto tensor_addr = td.GetAddr(); // 0x10
 ```

@@ -1,6 +1,6 @@
 # Introduction
 
-<!-- md-trans-meta sourceCommit=ea046bd50b7a6b8b6ef9ddbedb3c55664c72b8ae translatedAt=2026-10-09T02:49:17.820Z pushedAt=2026-10-15T03:48:04.869Z -->
+<!-- md-trans-meta sourceCommit=bcd7e0312066d760612e7021acabb48957646e3d translatedAt=2026-12-07T06:28:04.360Z pushedAt=2026-12-16T06:37:25.802Z nl=2 -->
 
 **ExeResGenerationContext** is inherited from **ExtendedKernelContext** and is a context class for generating execution resources. It is mainly used to generate or configure various resources required for execution before an operator is executed, including memory, asynchronous execution streams, synchronization resources, operator attributes, and shape information of input and output tensors.
 

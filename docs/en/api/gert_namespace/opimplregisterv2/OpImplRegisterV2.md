@@ -1,6 +1,6 @@
 # OpImplRegisterV2
 
-<!-- md-trans-meta sourceCommit=7ba7d1f270370e0de2d9099271255419dd4c1b21 translatedAt=2026-10-09T03:32:27.075Z pushedAt=2026-10-15T03:48:04.940Z -->
+<!-- md-trans-meta sourceCommit=a66829cd3e50ec286bf3be7e01b95f0c20ce9ca4 translatedAt=2026-12-07T06:40:14.138Z pushedAt=2026-12-16T06:37:25.830Z nl=2 -->
 
 - [Introduction](introduction.md)
 
@@ -11,6 +11,8 @@
 - [InferShapeRange](InferShapeRange.md)
 
 - [InferDataType](InferDataType.md)
+
+- [InferSymbol](InferSymbol.md)
 
 - [InferFormat](InferFormat.md)
 
