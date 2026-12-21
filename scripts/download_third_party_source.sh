@@ -27,7 +27,9 @@ fi
 DOWNLOAD_LIST+=("https://raw.gitcode.com/cann/cmake/archive/refs/heads/${CANN_CMAKE_TAG}.tar.gz")
 
 # 创建临时工作目录
-WORK_DIR="./opensource"
+WORK_ROOT=$(mktemp -d "${TMPDIR:-/tmp}/metadef-3rd-party.XXXXXX") || exit 1
+trap 'rm -rf -- "${WORK_ROOT}"' EXIT
+WORK_DIR="${WORK_ROOT}/opensource"
 mkdir -p "${WORK_DIR}"
 if [ $? -ne 0 ]; then
     echo -e "Error: create temp dir ${WORK_DIR} failed."
@@ -60,13 +62,10 @@ fi
 # 打包所有下载目录
 file_name="opensource.tar.gz"
 echo -e "Make tar file: ${file_name}"
-tar -zcf "${file_name}" -C ./ "${WORK_DIR}"
+tar -zcf "${file_name}" -C "${WORK_ROOT}" opensource
 
 if [ $? -eq 0 ]; then
     echo -e "Done."
-    # 清理临时目录
-    rm -rf "${WORK_DIR}"
-    echo -e "Clear temp dir."
 else
     echo -e "Error: tar file generate failed."
     exit 1

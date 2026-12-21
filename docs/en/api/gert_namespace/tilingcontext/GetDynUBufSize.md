@@ -9,7 +9,7 @@ Obtains the required **Dynamic Unified Buffer** size for SIMT operators.
 ## Function Prototype
 
 ```cpp
-uint32_t GetDynUBufSize()
+uint32_t GetDynUBufSize() const
 ```
 
 ## Parameters
@@ -18,7 +18,7 @@ None
 
 ## Return Value
 
-Returns the **Dynamic Unified Buffer** size. If **SetDynUBufSize** was not called previously to set it, **0** is returned.
+Returns the **Dynamic Unified Buffer** size. If the output slot exists and neither **SetDynUBufSize** nor **SetLocalMemorySize** has been called successfully to set it, the initial value **0** is returned. If **TilingContext** does not provide the corresponding output slot, `std::numeric_limits<uint32_t>::max()` is returned.
 
 ## Constraints
 
@@ -29,6 +29,11 @@ None
 ```cpp
 ge::graphStatus Tiling4XXX(TilingContext* context) {
     // ...
-    auto dyn_ubuf_size = context->GetDynUBufSize();
+    const uint32_t dyn_ubuf_size = context->GetDynUBufSize();
+    if (dyn_ubuf_size == std::numeric_limits<uint32_t>::max()) {
+        return ge::GRAPH_FAILED;
+    }
+    // ...
+    return ge::GRAPH_SUCCESS;
 }
 ```

@@ -195,7 +195,7 @@
 #define GE_DELETE_NEW_ARRAY(var) \
   do {                           \
     if ((var) != nullptr) {      \
-      delete[](var);             \
+      delete[] (var);            \
       (var) = nullptr;           \
     }                            \
   } while (false)
@@ -286,8 +286,8 @@ GE_FUNC_VISIBILITY uint32_t GetCurrentSecondTimestap();
 
 /// @ingroup domi_common
 /// @brief Absolute path for obtaining files.
-/// @param [in] path of input file
-/// @param [out] Absolute path of a file. If the absolute path cannot be obtained, an empty string is returned
+/// @param [in] path path of input file
+/// @return Absolute path of a file. If the absolute path cannot be obtained, an empty string is returned
 GE_FUNC_VISIBILITY std::string RealPath(const char_t *path);
 
 /// @ingroup domi_common
@@ -296,19 +296,22 @@ GE_FUNC_VISIBILITY std::string RealPath(const char_t *path);
 /// 2.  The path can be converted to an absolute path.
 /// 3.  The file path exists and is readable.
 /// @param [in] file_path path of input file
-/// @param [out] result
+/// @param [in] atc_param command line option name for error reporting
+/// @return true if valid, false otherwise
 GE_FUNC_VISIBILITY bool CheckInputPathValid(const std::string &file_path, const std::string &atc_param = "");
 
 /// @ingroup domi_common
 /// @brief Checks whether the specified output file path is valid.
 /// @param [in] file_path path of output file
-/// @param [out] result
+/// @param [in] atc_param command line option name for error reporting
+/// @return true if valid, false otherwise
 GE_FUNC_VISIBILITY bool CheckOutputPathValid(const std::string &file_path, const std::string &atc_param = "");
 
 /// @ingroup domi_common
 /// @brief Check whether the file path meets the whitelist verification requirements.
-/// @param [in] str file path
-/// @param [out] result
+/// @param [in] file_path file path
+/// @param [in] mode whitelist check mode
+/// @return true if valid, false otherwise
 GE_FUNC_VISIBILITY bool ValidateStr(const std::string &file_path, const std::string &mode);
 
 GE_FUNC_VISIBILITY Status ConvertToInt32(const std::string &str, int32_t &val);

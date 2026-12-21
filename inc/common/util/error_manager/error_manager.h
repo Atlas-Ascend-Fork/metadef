@@ -171,13 +171,14 @@ class ErrorManager {
   std::string GetWarningMessage();
 
   /// @brief Report error message
+  /// @param [in] error_code: error code
   /// @param [in] key: vector parameter key
   /// @param [in] value: vector parameter value
   void ATCReportErrMessage(const std::string error_code, const std::vector<std::string> &key = {},
                            const std::vector<std::string> &value = {});
 
   /// @brief report graph compile failed message such as error code and op_name in mstune case
-  /// @param [in] graph_name: root graph name
+  /// @param [in] root_graph_name: root graph name
   /// @param [in] msg: failed message map, key is error code, value is op_name
   /// @return int 0(success) -1(fail)
   int32_t ReportMstuneCompileFailedMsg(const std::string &root_graph_name,
