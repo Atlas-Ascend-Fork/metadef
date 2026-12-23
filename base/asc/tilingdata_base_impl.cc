@@ -57,6 +57,12 @@ void TilingDefImpl::GeLogError(const std::string &str) {
 }
 
 void TilingDefImpl::SetDataPtr(TilingDef &tiling, void *dataPtr) {
+  if (dataPtr == nullptr) {
+#ifndef ASCENDC_DEVICE_REG_STATIC
+    GELOGE(ge::GRAPH_FAILED, "TilingDef::SetDataPtr failed: dataPtr is nullptr.");
+#endif
+    return;
+  }
   if (!tiling.inited_data_ptr && tiling.data_ptr_ != nullptr) {
     delete[] tiling.data_ptr_;
   }
@@ -89,6 +95,12 @@ void TilingDefImpl::SaveToBuffer(TilingDef &tiling, void *pdata, size_t capacity
 }
 
 void TilingDefImpl::CheckAlignAndGenPlaceHolder(TilingDef &tiling, const char *name, size_t typeSize) {
+  if (typeSize == 0) {
+#ifndef ASCENDC_DEVICE_REG_STATIC
+    GELOGE(ge::GRAPH_FAILED, "TilingDef::CheckAlignAndGenPlaceHolder failed: typeSize is 0.");
+#endif
+    return;
+  }
   if (tiling.data_size_ % typeSize == 0) {
     return;
   }
@@ -100,12 +112,16 @@ void TilingDefImpl::CheckAlignAndGenPlaceHolder(TilingDef &tiling, const char *n
 
 void TilingDefImpl::InitData(TilingDef &tiling) {
 #ifndef ASCENDC_DEVICE_REG_STATIC
-  GELOGD("TilingDef::InitData, op %s, data size %d.", tiling.class_name_, tiling.data_size_);
+  GELOGD("TilingDef::InitData, op %s, data size %zu.", tiling.class_name_, tiling.data_size_);
 #endif
+  if (!tiling.inited_data_ptr && tiling.data_ptr_ != nullptr) {
+    delete[] tiling.data_ptr_;
+    tiling.data_ptr_ = nullptr;
+  }
   tiling.data_ptr_ = new (std::nothrow) uint8_t[tiling.data_size_]();
   if (tiling.data_ptr_ == nullptr) {
 #ifndef ASCENDC_DEVICE_REG_STATIC
-    GELOGE(ge::GRAPH_FAILED, "TilingDef::InitData failed: op %s, init data size %d.", tiling.class_name_,
+    GELOGE(ge::GRAPH_FAILED, "TilingDef::InitData failed: op %s, init data size %zu.", tiling.class_name_,
            tiling.data_size_);
 #endif
     return;
@@ -159,6 +175,12 @@ CTilingDataClassFactoryImpl &CTilingDataClassFactoryImpl::GetInstance() {
 }
 
 void CTilingDataClassFactoryImpl::RegisterTilingData(const char *op_type, const TilingDataConstructor constructor) {
+  if (op_type == nullptr) {
+#ifndef ASCENDC_DEVICE_REG_STATIC
+    GELOGE(ge::GRAPH_FAILED, "CTilingDataClassFactoryImpl::RegisterTilingData failed: op_type is nullptr.");
+#endif
+    return;
+  }
   instance_->emplace(op_type, constructor);
 #ifndef ASCENDC_DEVICE_REG_STATIC
   GELOGD("op_type: %s, registered count: %zu.", op_type, instance_->size());
@@ -166,6 +188,12 @@ void CTilingDataClassFactoryImpl::RegisterTilingData(const char *op_type, const 
 }
 
 std::shared_ptr<TilingDef> CTilingDataClassFactoryImpl::CreateTilingDataInstance(const char *op_type) {
+  if (op_type == nullptr) {
+#ifndef ASCENDC_DEVICE_REG_STATIC
+    GELOGE(ge::GRAPH_FAILED, "CTilingDataClassFactoryImpl::CreateTilingDataInstance failed: op_type is nullptr.");
+#endif
+    return nullptr;
+  }
   const auto it = instance_->find(op_type);
   if (it == instance_->end()) {
 #ifndef ASCENDC_DEVICE_REG_STATIC

@@ -290,3 +290,42 @@ TEST_F(UtestRegister, ascendC_register_tilingdata_base_struct_ok) {
 
   unsetenv("ENABLE_RUNTIME_V2");
 }
+
+TEST_F(UtestRegister, ascendC_check_align_and_gen_placeholder_zero_type_size) {
+  setenv("ENABLE_RUNTIME_V2", "1", 0);
+  auto tiling = std::make_shared<TestMaxPoolTilingData>();
+  const size_t data_size_before = tiling->GetDataSize();
+  const size_t fields_before = tiling->GetFieldInfo().size();
+  tiling->CheckAlignAndGenPlaceHolder("zeroPH", 0);
+  EXPECT_EQ(tiling->GetDataSize(), data_size_before);
+  EXPECT_EQ(tiling->GetFieldInfo().size(), fields_before);
+  unsetenv("ENABLE_RUNTIME_V2");
+}
+
+TEST_F(UtestRegister, ascendC_set_data_ptr_nullptr) {
+  setenv("ENABLE_RUNTIME_V2", "1", 0);
+  auto tiling = std::make_shared<TestMaxPoolTilingData>();
+  const size_t data_size_before = tiling->GetDataSize();
+  tiling->SetDataPtr(nullptr);
+  EXPECT_EQ(tiling->GetDataSize(), data_size_before);
+  tiling->set_dim_0(1);
+  EXPECT_EQ(tiling->get_dim_0(), 1);
+  unsetenv("ENABLE_RUNTIME_V2");
+}
+
+TEST_F(UtestRegister, ascendC_init_data_twice) {
+  setenv("ENABLE_RUNTIME_V2", "1", 0);
+  auto tiling = std::make_shared<TestMaxPoolTilingData>();
+  tiling->InitData();
+  tiling->InitData();
+  tiling->set_dim_0(3);
+  EXPECT_EQ(tiling->get_dim_0(), 3);
+  unsetenv("ENABLE_RUNTIME_V2");
+}
+
+TEST_F(UtestRegister, ascendC_factory_nullptr_op_type) {
+  setenv("ENABLE_RUNTIME_V2", "1", 0);
+  CTilingDataClassFactory::GetInstance().RegisterTilingData(nullptr, Test_api1);
+  EXPECT_EQ(CTilingDataClassFactory::GetInstance().CreateTilingDataInstance(nullptr), nullptr);
+  unsetenv("ENABLE_RUNTIME_V2");
+}
