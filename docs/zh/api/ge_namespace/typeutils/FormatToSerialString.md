@@ -26,7 +26,7 @@ static std::string FormatToSerialString(const Format format)
 
 ## 返回值说明
 
-转换后的Format字符串。
+转换后的Format字符串。当输入的Format值无法映射到已知格式时，返回"RESERVED"。
 
 ## 约束说明
 
