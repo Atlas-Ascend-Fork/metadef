@@ -41,6 +41,20 @@ TEST_F(BugScanRobustnessUT, IsSignedInt32RejectsHighByteString) {
   EXPECT_FALSE(StringUtils::IsSignedInt32("1\xE4\xB8\xAD"));
 }
 
+TEST_F(BugScanRobustnessUT, IsSignedInt32RejectsLeadingWhitespace) {
+  EXPECT_TRUE(StringUtils::IsSignedInt32("0"));
+  EXPECT_TRUE(StringUtils::IsSignedInt32("+123"));
+  EXPECT_TRUE(StringUtils::IsSignedInt32("-2147483648"));
+  EXPECT_TRUE(StringUtils::IsSignedInt32("2147483647"));
+  // stoi silently skips leading whitespace, so the first character must still be validated
+  EXPECT_FALSE(StringUtils::IsSignedInt32(" 123"));
+  EXPECT_FALSE(StringUtils::IsSignedInt32("\t42"));
+  EXPECT_FALSE(StringUtils::IsSignedInt32("\n0"));
+  EXPECT_FALSE(StringUtils::IsSignedInt32("\r99"));
+  EXPECT_FALSE(StringUtils::IsSignedInt32("- 12"));
+  EXPECT_FALSE(StringUtils::IsSignedInt32("12 3"));
+}
+
 // vsnprintf may return -1 (e.g. invalid wide char conversion), CreateErrorMsg must not
 // wrap it into a huge size_t nor crash
 TEST_F(BugScanRobustnessUT, CreateErrorMsgInvalidFormatReturnsEmpty) {

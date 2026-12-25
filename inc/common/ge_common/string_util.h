@@ -192,7 +192,10 @@ class GE_FUNC_VISIBILITY StringUtils {
       return false;
     }
 
-    for (size_t i = 1; i < str.size(); i++) {
+    // std::stoi skips leading whitespace, so the first character must be validated explicitly:
+    // only an optional sign may precede the digits.
+    const bool has_sign = (str[0] == '-') || (str[0] == '+');
+    for (size_t i = has_sign ? 1U : 0U; i < str.size(); i++) {
       if (isdigit(static_cast<unsigned char>(str.at(i))) == 0) {
         return false;
       }
