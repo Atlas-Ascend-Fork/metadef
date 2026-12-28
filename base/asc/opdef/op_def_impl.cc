@@ -1428,6 +1428,7 @@ void OpAICoreDefImpl::Construct(OpAICoreDef *parent_this, const OpAICoreDef &aic
   parent_this->impl_->op_get_support = aicore_def.impl_->op_get_support;
   parent_this->impl_->op_get_spec = aicore_def.impl_->op_get_spec;
   parent_this->impl_->op_generlize_func = aicore_def.impl_->op_generlize_func;
+  parent_this->impl_->zero_ele_output_launch_flag = aicore_def.impl_->zero_ele_output_launch_flag;
   parent_this->impl_->aicore_configs = aicore_def.impl_->aicore_configs;
 }
 
@@ -1483,6 +1484,7 @@ OpAICoreDef &OpAICoreDefImpl::LaunchWithZeroEleOutputTensors(OpAICoreDef *parent
 
 void OpMC2DefImpl::Construct(OpMC2Def *parent_this, const OpMC2Def &mc2_def) {
   parent_this->impl_->group_list = mc2_def.impl_->group_list;
+  parent_this->impl_->server_type_ = mc2_def.impl_->server_type_;
 }
 
 OpMC2Def &OpMC2DefImpl::Eq(OpMC2Def *parent_this, const OpMC2Def &mc2_def) {
