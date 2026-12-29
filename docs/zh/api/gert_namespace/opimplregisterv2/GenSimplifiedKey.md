@@ -39,9 +39,9 @@ OpImplRegisterV2 &GenSimplifiedKey(GenSimplifiedKeyKernelFunc gen_simplifiedkey_
 使用`OpDef`定义AscendC算子时，可通过`OpAICoreDef::SetGenSimplifiedKey`注册回调，`OP_ADD`会在生成Tiling注册库时将该回调转交给`OpImplRegisterV2`。
 
 ```cpp
-class AddCustom : public OpDef {
+class AddCustom : public ops::OpDef {
  public:
-  explicit AddCustom(const char *name) : OpDef(name) {
+  explicit AddCustom(const char *name) : ops::OpDef(name) {
     this->AICore()
         .SetTiling(TilingFunc)
         .SetGenSimplifiedKey(GenSimplifiedKeyFunc)
