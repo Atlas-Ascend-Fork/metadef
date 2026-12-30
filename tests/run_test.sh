@@ -71,6 +71,11 @@ checkopts() {
         exit 0
         ;;
       -j)
+        case "$2" in
+          ''|0*|*[!0-9]*)
+            usage && echo "Error: Invalid thread count '$2' for option '$1', expected a positive integer" && exit 1
+            ;;
+        esac
         THREAD_NUM="$2"
         shift 2
         ;;
@@ -79,6 +84,9 @@ checkopts() {
         shift
         ;;
       --cann_3rd_lib_path)
+        if [ -z "$2" ]; then
+          usage && echo "Error: Option '$1' requires a non-empty path" && exit 1
+        fi
         CANN_3RD_LIB_PATH="$(realpath -- "$2")"
         shift 2
         ;;
