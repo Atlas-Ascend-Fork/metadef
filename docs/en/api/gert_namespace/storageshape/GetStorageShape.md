@@ -27,6 +27,6 @@ None
 ## Example
 
 ```cpp
-StorageShape shape({3, 256, 256}, {256, 256, 3});
+gert::StorageShape shape({3, 256, 256}, {256, 256, 3});
 auto storage_shape = shape.GetStorageShape(); // 256,256,3
 ```

@@ -9,5 +9,5 @@ InferDataTypeContext继承关系图如下：
 ## 需要包含的头文件
 
 ```cpp
-#include <infer_datatype_context.h>
+#include <exe_graph/runtime/infer_datatype_context.h>
 ```

@@ -41,9 +41,9 @@ None
 When using `OpDef` to define an AscendC operator, you can register a callback through `OpAICoreDef::SetGenSimplifiedKey`. `OP_ADD` forwards this callback to `OpImplRegisterV2` when generating the Tiling registration library.
 
 ```cpp
-class AddCustom : public OpDef {
+class AddCustom : public ops::OpDef {
  public:
-  explicit AddCustom(const char *name) : OpDef(name) {
+  explicit AddCustom(const char *name) : ops::OpDef(name) {
     this->AICore()
         .SetTiling(TilingFunc)
         .SetGenSimplifiedKey(GenSimplifiedKeyFunc)

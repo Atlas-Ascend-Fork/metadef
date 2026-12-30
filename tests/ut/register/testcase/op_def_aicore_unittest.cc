@@ -157,5 +157,14 @@ TYPED_TEST(OpCpuDefUT, NullImplementationDoesNotDereferenceOrOverwriteConfigurat
   EXPECT_EQ(invalid.impl_, nullptr);
 }
 
+TEST_F(OpDefAICoreUT, CopyCtorCopiesZeroEleOutputLaunchFlag) {
+  OpAICoreDef aicoreDef;
+  aicoreDef.LaunchWithZeroEleOutputTensors(true);
+  EXPECT_EQ(aicoreDef.GetZeroEleOutputLaunchFlag(), true);
+
+  OpAICoreDef copiedAicoreDef(aicoreDef);
+  EXPECT_EQ(copiedAicoreDef.GetZeroEleOutputLaunchFlag(), true);
+}
+
 }  // namespace
 }  // namespace ops

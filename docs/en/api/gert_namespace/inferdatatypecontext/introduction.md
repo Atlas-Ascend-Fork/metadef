@@ -11,5 +11,5 @@ The inheritance diagram of **InferDataTypeContext** is as follows:
 ## Header File to Include
 
 ```cpp
-#include <infer_datatype_context.h>
+#include <exe_graph/runtime/infer_datatype_context.h>
 ```

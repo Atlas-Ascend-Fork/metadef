@@ -350,5 +350,16 @@ TEST_F(OpDefUT, TestFormatCheckAndEnableCallBack) {
   EXPECT_EQ(opDef.IsEnableFallBack(), true);
 }
 
+TEST_F(OpDefUT, TestOpMC2DefCopyPreservesServerType) {
+  OpMC2Def mc2Def;
+  mc2Def.HcclGroup("hccl_world_group");
+  mc2Def.HcclServerType(ops::HcclServerType::AICORE, "ascend910b");
+  EXPECT_EQ(mc2Def.GetHcclServerType("ascend910b"), ops::HcclServerType::AICORE);
+
+  OpMC2Def copied(mc2Def);
+  EXPECT_EQ(copied.GetHcclGroups().size(), 1U);
+  EXPECT_EQ(copied.GetHcclServerType("ascend910b"), ops::HcclServerType::AICORE);
+}
+
 }  // namespace
 }  // namespace ops
