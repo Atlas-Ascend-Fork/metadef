@@ -24,16 +24,20 @@ ge::graphStatus ContextBuilderImpl::InitIOInstanceInfo(ComputeNodeInfo &compute_
   size_t input_index = 0U;
   for (size_t i = 0U; i < op_info_.input_instance.size(); ++i) {
     const size_t instance_num = op_info_.input_instance[i];
-    compute_node_info.MutableInputInstanceInfo(i)->SetInstantiationNum(static_cast<uint32_t>(instance_num));
-    compute_node_info.MutableInputInstanceInfo(i)->SetInstanceStart(static_cast<uint32_t>(input_index));
+    auto input_ins_info = compute_node_info.MutableInputInstanceInfo(i);
+    GE_ASSERT_NOTNULL(input_ins_info, "Input instance info [%zu] is null", i);
+    input_ins_info->SetInstantiationNum(static_cast<uint32_t>(instance_num));
+    input_ins_info->SetInstanceStart(static_cast<uint32_t>(input_index));
     input_index += instance_num;
   }
 
   size_t output_index = 0U;
   for (size_t i = 0U; i < op_info_.output_instance.size(); ++i) {
     const size_t instance_num = op_info_.output_instance[i];
-    compute_node_info.MutableOutputInstanceInfo(i)->SetInstantiationNum(static_cast<uint32_t>(instance_num));
-    compute_node_info.MutableOutputInstanceInfo(i)->SetInstanceStart(static_cast<uint32_t>(output_index));
+    auto output_ins_info = compute_node_info.MutableOutputInstanceInfo(i);
+    GE_ASSERT_NOTNULL(output_ins_info, "Output instance info [%zu] is null", i);
+    output_ins_info->SetInstantiationNum(static_cast<uint32_t>(instance_num));
+    output_ins_info->SetInstanceStart(static_cast<uint32_t>(output_index));
     output_index += instance_num;
   }
   return ge::GRAPH_SUCCESS;
@@ -91,11 +95,15 @@ std::unique_ptr<uint8_t[]> ContextBuilderImpl::CreateComputeNodeInfoImpl(const s
       static_cast<size_t>(offset) <= total_size,
       "Failed to create kernel context extend info, the offset of attr %zu beyond the total size of ExtendInfo %zu",
       offset, total_size);
+  const size_t remain_size = total_size - static_cast<size_t>(offset);
   const uint64_t outputs_ins_info_size = compute_node_info->GetIrOutputsNum() * sizeof(AnchorInstanceInfo);
-  ret = memcpy_s(ge::PtrToPtr<RuntimeAttrs, uint8_t>(attr),
-                 static_cast<uint64_t>(total_size - offset - outputs_ins_info_size), attr_buf.get(), attr_size);
-  GE_ASSERT_SUCCESS(ret, "memcpy_s failed, copy size is %zu, dst size is %zu", attr_size,
-                    static_cast<uint64_t>(total_size - offset - outputs_ins_info_size));
+  GE_ASSERT_TRUE(outputs_ins_info_size <= remain_size,
+                 "Failed to create kernel context extend info, the outputs ins info size %llu beyond the remain size "
+                 "of ExtendInfo %zu",
+                 outputs_ins_info_size, remain_size);
+  const uint64_t attr_dst_size = remain_size - static_cast<size_t>(outputs_ins_info_size);
+  ret = memcpy_s(ge::PtrToPtr<RuntimeAttrs, uint8_t>(attr), attr_dst_size, attr_buf.get(), attr_size);
+  GE_ASSERT_SUCCESS(ret, "memcpy_s failed, copy size is %zu, dst size is %llu", attr_size, attr_dst_size);
   GELOGI("Node %s, compute_node_info attr_size %zu, outputs_ins_info_size:%zu, offset:%zu, total_size:%zu.",
          op_info.op_name.c_str(), attr_size, outputs_ins_info_size, offset, total_size);
   return compute_node_info_holder;
@@ -105,8 +113,10 @@ ge::graphStatus ContextBuilderImpl::CreateComputeNodeInfo(ContextHolderImpl &hol
                      (op_info_.output_ir_num != 0),
                  "Invalid params, op_type: %s, op_name: %s, input_num: %u, output_num: %u", op_info_.op_type.c_str(),
                  op_info_.op_name.c_str(), op_info_.input_ir_num, op_info_.output_ir_num);
-  size_t attr_size;
+  size_t attr_size = 0U;
   auto attr_buf = bg::CreateAttrBufferWithAttrs(op_info_.attrs, attr_size);
+  GE_ASSERT_NOTNULL(attr_buf, "Create attr buffer failed, op_name: %s, op_type: %s.", op_info_.op_name.c_str(),
+                    op_info_.op_type.c_str());
 
   size_t total_size = 0U;
   holder.compute_node_info_holder_ =
