@@ -130,6 +130,11 @@ checkopts() {
         exit 0
         ;;
       -j)
+        case "$2" in
+          ''|0*|*[!0-9]*)
+            usage && echo "Error: Invalid thread count '$2' for option '$1', expected a positive integer" && exit 1
+            ;;
+        esac
         THREAD_NUM="$2"
         shift 2
         ;;
@@ -138,11 +143,33 @@ checkopts() {
         shift
         ;;
       --cann_3rd_lib_path)
-        CANN_3RD_LIB_PATH="$(realpath $2)"
+        case "$2" in
+          ''|-*)
+            usage
+            echo "Error: Option '$1' requires a non-empty path"
+            exit 1
+            ;;
+        esac
+        if ! CANN_3RD_LIB_PATH="$(realpath -m -- "$2")"; then
+          usage
+          echo "Error: Invalid path '$2' for option '$1'"
+          exit 1
+        fi
         shift 2
         ;;
       --output_path)
-        OUTPUT_PATH="$(realpath $2)"
+        case "$2" in
+          ''|-*)
+            usage
+            echo "Error: Option '$1' requires a non-empty path"
+            exit 1
+            ;;
+        esac
+        if ! OUTPUT_PATH="$(realpath -m -- "$2")"; then
+          usage
+          echo "Error: Invalid path '$2' for option '$1'"
+          exit 1
+        fi
         shift 2
         ;;
       --build-type)
