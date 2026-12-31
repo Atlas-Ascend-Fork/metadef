@@ -255,8 +255,8 @@ uninstall_run() {
             log "INFO" "metadef package uninstalled successfully! Uninstallation takes effect immediately."
             log_operation "${operation}" "succeeded"
             save_user_files_to_log "$install_path_param"
-            save_user_files_to_log "$(dirname $install_path_param)/atc"
-            save_user_files_to_log "$(dirname $install_path_param)/fwkacllib"
+            save_user_files_to_log "$(dirname "$install_path_param")/atc"
+            save_user_files_to_log "$(dirname "$install_path_param")/fwkacllib"
         else
             log "WARNING" "${operation}" "failed"
             log_operation "${operation}" "failed"

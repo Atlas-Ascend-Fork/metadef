@@ -42,7 +42,7 @@ remove_dir_recursive() {
     if [ "x$(ls -A $dir_end 2>&1)" != "x" ]; then
         return 0
     fi
-    local up_dir="$(dirname $dir_end)"
+    local up_dir="$(dirname "$dir_end")"
     local oldmod="$(get_dir_mod $up_dir)"
     chmod u+w "$up_dir"
     [ -n "$dir_end" ] && rm -rf "$dir_end"

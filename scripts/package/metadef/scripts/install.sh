@@ -491,7 +491,7 @@ create_default_dir() {
         create_install_dir "$default_dir" "${username}":"${usergroup}"
     fi
     if [ -n "$pkg_version_dir" ]; then
-        create_install_dir "$(dirname $default_dir)" "$username:$usergroup"
+        create_install_dir "$(dirname "$default_dir")" "$username:$usergroup"
     fi
     [ -d "$default_dir" ] && return 0
     return 1
@@ -734,7 +734,7 @@ uninstall_run() {
     else
         metadef_install_path_param="${metadef_input_install_path}"
     fi
-    local upgrade_default_dir="$(dirname $upgrade_install_info)"
+    local upgrade_default_dir="$(dirname "$upgrade_install_info")"
     if [ ! -f "$upgrade_default_dir/script/run_metadef_uninstall.sh" ]; then
         log "WARNING" "run_metadef_uninstall.sh not found."
         return $?
@@ -1067,7 +1067,7 @@ if [ "$full_install" = "y" ] || [ "$run_install" = "y" ] || [ "$devel_install" =
     input_install_path=$(relative_path_to_absolute_path "${input_install_path}")
     get_install_path
 
-    install_top_path="$(dirname $input_install_path)"
+    install_top_path="$(dirname "$input_install_path")"
     install_path_param="${input_install_path}"
 fi
 
@@ -1160,16 +1160,16 @@ if [ "x$version_installed" != "x" -a "$version_installed" != "none" ] || [ -f "$
             rm -rf "${default_dir}/site-packages"
         fi
         save_user_files_to_log "$default_dir"
-        save_user_files_to_log "$(dirname $default_dir)/atc"
-        save_user_files_to_log "$(dirname $default_dir)/fwkacllib"
+        save_user_files_to_log "$(dirname "$default_dir")/atc"
+        save_user_files_to_log "$(dirname "$default_dir")/fwkacllib"
         exit_uninstall_log 0
     # 升级场景
     elif [ "$upgrade" = "y" ]; then
         unchattr_files
         uninstall_run "uninstall" "n" "n"
         save_user_files_to_log "$default_dir"
-        save_user_files_to_log "$(dirname $default_dir)/atc"
-        save_user_files_to_log "$(dirname $default_dir)/fwkacllib"
+        save_user_files_to_log "$(dirname "$default_dir")/atc"
+        save_user_files_to_log "$(dirname "$default_dir")/fwkacllib"
         upgrade_run "upgrade"
         exit_install_log 0
     # 安装场景
@@ -1196,8 +1196,8 @@ if [ "x$version_installed" != "x" -a "$version_installed" != "none" ] || [ -f "$
         unchattr_files
         uninstall_run "uninstall" "n" "n"
         save_user_files_to_log "$default_dir"
-        save_user_files_to_log "$(dirname $default_dir)/atc"
-        save_user_files_to_log "$(dirname $default_dir)/fwkacllib"
+        save_user_files_to_log "$(dirname "$default_dir")/atc"
+        save_user_files_to_log "$(dirname "$default_dir")/fwkacllib"
         install_run "install"
         exit_install_log 0
     fi
