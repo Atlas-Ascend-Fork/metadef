@@ -13,10 +13,10 @@
 # metadef 编译环境依赖检查脚本
 #
 # 仓库:   https://gitcode.com/cann/metadef
-# 依据:   https://gitcode.com/cann/metadef/blob/master/docs/build.md
+# 依据:   https://gitcode.com/cann/metadef/blob/master/docs/zh/build.md
 # 用法:   bash scripts/check_env.sh
 #
-# 本脚本所有检查项和版本约束严格来源于 docs/build.md，
+# 本脚本所有检查项和版本约束严格来源于 docs/zh/build.md，
 # 如 build.md 更新，请同步修改本脚本顶部的版本变量。
 # ==============================================================================
 
@@ -35,7 +35,7 @@ WARNING_COUNT=0
 PASS_COUNT=0
 
 # ==============================================================================
-# 版本要求 (严格来源于 docs/build.md, 请勿随意修改)
+# 版本要求 (严格来源于 docs/zh/build.md, 请勿随意修改)
 #
 # build.md 原文:
 #   - GCC >= 7.3.x
@@ -167,7 +167,7 @@ echo ""
 echo "=================================================================="
 echo "  metadef 编译环境依赖检查"
 echo "  仓库: 项目源码仓库（metadef 模块）"
-echo "  依据: docs/build.md"
+echo "  依据: docs/zh/build.md"
 echo "  时间: $(date '+%Y-%m-%d %H:%M:%S')"
 # 输出系统信息：uname -s 获取内核名称，uname -m 获取硬件架构
 echo "  系统: $(uname -s) $(uname -m)"
@@ -668,7 +668,7 @@ fi
 echo ""
 echo "=================================================================="
 echo "  metadef 环境检查完成"
-echo "  依据: https://gitcode.com/cann/metadef/blob/master/docs/build.md"
+echo "  依据: https://gitcode.com/cann/metadef/blob/master/docs/zh/build.md"
 echo "=================================================================="
 echo ""
 
@@ -712,7 +712,7 @@ if [ $ERROR_COUNT -gt 0 ]; then
     echo "    安装: ./Ascend-cann-toolkit_xxx_linux-xxx.run --full"
     echo "    环境: source /usr/local/Ascend/cann/set_env.sh"
     echo ""
-    echo "  详细说明: docs/build.md"
+    echo "  详细说明: docs/zh/build.md"
     echo ""
     exit 1
 elif [ $WARNING_COUNT -gt 0 ]; then
