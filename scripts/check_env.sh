@@ -239,12 +239,12 @@ fi
 # build.md: GCC >= 7.3.x (无上限)
 print_header "2. GCC/G++ [build.md: >= $REQUIRED_GCC_MIN]"
 
-if check_command gcc; then
-    # -dumpversion may report only the major version; use the full version for
-    # the 7.3 minimum, with a fallback for compilers without this option.
-    if ! GCC_RAW=$(gcc -dumpfullversion 2>/dev/null) || [ -z "$GCC_RAW" ]; then
-        GCC_RAW=$(gcc -dumpversion)
-    fi
+if ! check_command gcc; then
+    log_error "未安装 GCC (build.md 要求 >= $REQUIRED_GCC_MIN)"
+    pkg_install_hint "build-essential" "gcc gcc-c++"
+# -dumpversion may report only the major version; prefer the full version.
+elif { GCC_RAW=$(gcc -dumpfullversion 2>/dev/null) && [ -n "$GCC_RAW" ]; } ||
+    { GCC_RAW=$(gcc -dumpversion 2>/dev/null) && [ -n "$GCC_RAW" ]; }; then
     # 提取标准化版本号：调用extract_version函数将原始版本转为x.x.x格式（如 11 → 11.0.0）
     GCC_VER=$(extract_version "$GCC_RAW")
     log_info "gcc 版本: $GCC_RAW → $GCC_VER"
@@ -261,16 +261,15 @@ if check_command gcc; then
         esac
     fi
 else
-    log_error "未安装 GCC (build.md 要求 >= $REQUIRED_GCC_MIN)"
-    pkg_install_hint "build-essential" "gcc gcc-c++"
+    log_error "无法查询 GCC 版本"
 fi
 
-if check_command g++; then
-    # Keep the displayed compiler version accurate when -dumpversion is major-only.
-    if ! GPP_RAW=$(g++ -dumpfullversion 2>/dev/null) || [ -z "$GPP_RAW" ]; then
-        GPP_RAW=$(g++ -dumpversion)
-    fi
-    # 提取标准化版本号：调用extract_version函数将原始版本转为x.x.x格式（如 11 → 11.0.0）
+if ! check_command g++; then
+    log_error "未安装 G++"
+    pkg_install_hint "g++" "gcc-c++"
+# Keep the displayed compiler version accurate when -dumpversion is major-only.
+elif { GPP_RAW=$(g++ -dumpfullversion 2>/dev/null) && [ -n "$GPP_RAW" ]; } ||
+    { GPP_RAW=$(g++ -dumpversion 2>/dev/null) && [ -n "$GPP_RAW" ]; }; then
     GPP_VER=$(extract_version "$GPP_RAW")
     if version_ge "$GPP_VER" "$REQUIRED_GCC_MIN"; then
         log_pass "G++ $GPP_VER (>= $REQUIRED_GCC_MIN)"
@@ -279,8 +278,7 @@ if check_command g++; then
         pkg_install_hint "g++" "gcc-c++"
     fi
 else
-    log_error "未安装 G++"
-    pkg_install_hint "g++" "gcc-c++"
+    log_error "无法查询 G++ 版本"
 fi
 
 # ==================== 3. Python3 ====================
